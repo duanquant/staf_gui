@@ -1,0 +1,45 @@
+<div class="container-fluid test-list-category">  
+  <div class="col-12 px-3 pb-4 pt-4">
+      <div class="row">
+          <div class="page-title flex-shrink-0 order-0">
+              <h4>{{ pageTitle }}</h4>
+          </div>
+      </div>
+      <div class="row align-items-center">
+          <div class="col-lg-12">
+              <div>
+                  <div class="row">
+                      <p-table [value]="currentRunList" responsiveLayout="scroll">
+                          <ng-template pTemplate="header">
+                              <tr>
+                                  <th>Fixture</th>
+                                  <th>Created Time</th>
+                                  <th>User</th>
+                                  <th>Run name</th>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-product>
+                              <tr>
+                                <td>{{product.fixture_name}}</td>
+                                <td>{{product.date | date:"dd MMM YYYY h:mm a"}}</td>
+                                <td>{{product.user}}</td>
+                                <td>
+                                    <a
+                                    [routerLink]="['../test_run/', product.test_run_name]"
+                                    class="nav-item run-link" routerLinkActive="active">
+                                        {{product.test_run_name}}
+                                    </a>
+                                </td>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="emptymessage" let-columns>
+                            <tr class="no-data"><td colspan="4"><i class="fa-solid fa-ban"></i>No data found !</td></tr>
+                          </ng-template>
+                      </p-table>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+<p-toast></p-toast>

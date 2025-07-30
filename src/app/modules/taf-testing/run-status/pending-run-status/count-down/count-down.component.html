@@ -1,0 +1,39 @@
+<div class="row mt-2" *ngIf="validDataBlue">
+    <div class="col-lg-6">
+        <span class="pb-2">Reservation starts in</span>
+    </div>
+    <div class="col-lg-6">
+        <div class="timer">
+            <span id="days" style="color:blue;"> {{daysToDday}} </span><label style="color:blue;">Day(s)</label>
+            <span id="hours" style="color:blue;"> {{hoursToDday}} </span><label style="color:blue;">Hrs</label> 
+            <span id="minutes" style="color:blue;"> {{minutesToDday}} </span><label style="color:blue;">Min</label>
+            <span id="seconds" style="color:blue;"> {{secondsToDday}} </span><label style="color:blue;">S</label> 
+        </div>
+    </div>
+</div>
+<div class="row mt-2" *ngIf="validDataGreen">
+    <div class="col-lg-6">
+        <span class="pb-2">Reservation ends in</span>
+    </div>
+    <div class="col-lg-6">
+        <div class="timer">
+            <span id="days" style="color:green;"> {{daysToDday}} </span><label style="color:green;">Day(s)</label>
+            <span id="hours" style="color:green;"> {{hoursToDday}} </span><label style="color:green;">Hrs</label> 
+            <span id="minutes" style="color:green;"> {{minutesToDday}} </span><label style="color:green;">Min</label>
+            <span id="seconds" style="color:green;"> {{secondsToDday}} </span><label style="color:green;">S</label> 
+        </div>
+    </div>
+</div>
+<div class="row mt-2" *ngIf="validDataRed">
+    <div class="col-lg-6">
+        <span class="pb-2">Reservation already finished</span>
+    </div>
+    <div class="col-lg-6">
+        <div class="timer">
+            <span id="days" style="color:red;"> {{daysToDday}} </span><label style="color:red;">Day(s)</label>
+            <span id="hours" style="color:red;"> {{hoursToDday}} </span><label style="color:red;">Hrs</label> 
+            <span id="minutes" style="color:red;"> {{minutesToDday}} </span><label style="color:red;">Min</label>
+            <span id="seconds" style="color:red;"> {{secondsToDday}} </span><label style="color:red;">S</label> 
+        </div>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+<p-toast></p-toast>
+<staf-pending-run-status *ngIf="(runStatus=='PENDING')" [created_by]="created_by" [testId]="test_id" [run_name]="run_name" (testRunEvent)="testRun($event)" [reservation_id]="reservation_id"></staf-pending-run-status>
+<staf-current-run-status *ngIf="(runStatus=='PROGRESS')" [created_by]="created_by" [testId]="test_id" [runName]="run_name" [debugMode]="debugMode" [estTime]="estTime" (testRunEvent)="testRun($event)" (refreshData)="getRunStatus(run_name)"></staf-current-run-status>
+<staf-completed-run-status *ngIf="(runStatus=='COMPLETED' || runStatus=='STOP' || runStatus=='FAILED')" [run_name]="run_name" [runStatus]="runStatus" [test_id]="test_id" [reservation_id]="reservation_id"></staf-completed-run-status>

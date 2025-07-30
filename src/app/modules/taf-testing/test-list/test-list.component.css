@@ -1,0 +1,8 @@
+.add-test {
+  background-color: #006e78;
+  border-radius: 0%;
+}
+.add-test:hover {
+  background-color: #00575f;
+  border-radius: 0%;
+}

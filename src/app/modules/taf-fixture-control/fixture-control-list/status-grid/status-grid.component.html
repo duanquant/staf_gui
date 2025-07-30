@@ -1,0 +1,42 @@
+<div class="container-fluid test-list-category mb-5 mt-2">
+    <div class="col-12">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <div class="px-3 pb-5 pt-4">
+                    <div class="row mb-3">
+                        <div class="page-title flex-shrink-0 order-0">
+                            <h4>{{ pageTitle }}</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <p-table [value]="fixtureList" responsiveLayout="scroll">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>Fixture</th>
+                                    <th>Status</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-product>
+                                <tr>
+                                    <td>
+                                        <a routerLink="/fixture-control/history/{{product.fixture_id}}" class="nav-item run-link"
+                                            routerLinkActive="active">
+                                            {{product.label}}
+                                        </a>
+                                    </td>
+                                    <td *ngIf="product.is_available"><i class="fa-solid fa-circle-check fa-xl" pTooltip="Available"
+                                            style="color:green;"></i></td>
+                                    <td *ngIf="!product.is_available"><i class="fa-solid fa-circle-xmark fa-xl"
+                                            pTooltip="In use ({{product.user}})" style="color:red;"></i></td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage" let-columns>
+                                <tr><td colspan="2">No data</td></tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

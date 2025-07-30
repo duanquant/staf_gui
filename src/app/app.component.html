@@ -1,0 +1,5 @@
+<staf-header [hidden]="router.url === '/login'"></staf-header>
+<!-- <button mat-raised-button *ngIf="!loginDisplay" (click)="login()">Login</button> -->
+<div class="container">
+    <router-outlet *ngIf="!isIframe"></router-outlet>
+</div>

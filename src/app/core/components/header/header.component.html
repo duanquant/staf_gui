@@ -1,0 +1,59 @@
+<!-- 
+<div class="ui inverted top fixed menu">
+  <div class="ui container">
+    <a routerLink="/" class="header item">
+      Okta Login for STAF
+    </a>
+    <a class="item" *ngIf="!(authStateService.authState$ | async)?.isAuthenticated" routerLink="/login">Login</a>
+    <a id="logout-button" \class="item" *ngIf="(authStateService.authState$ | async)?.isAuthenticated" (click)="logout()">Logout</a>
+  </div>
+</div> -->
+<header class="px-5 main-header" *ngIf="authService.isAuthenticated$ | async">
+  <div class="container-fluid position-relative">
+    <div class="row p-2" >
+      <div class="col-2">
+        <nav class="navbar navbar-expand-lg navbar-dark home-logo float-start">
+          <div id="navbar-menu" class="navbar-collapse float-xs-none">
+            <div class="navbar-nav">
+              <a *ngIf="(selectedModule === 'staf')"
+                routerLink="/staf"
+                class="nav-item"
+                routerLinkActive="active">
+                <i class="fa fa-home fa-2xl home-icon" aria-hidden="true"></i>
+              </a> 
+              <a *ngIf="(selectedModule != 'staf')"
+              routerLink="/fixture-control"
+              class="nav-item"
+              routerLinkActive="active">
+              <i class="fa fa-home fa-2xl home-icon" aria-hidden="true"></i>
+            </a>
+            </div>
+          </div>
+        </nav>
+        <a class="navbar-title float-end">
+          <img src="assets/images/logo-impinj.png" />
+        </a>
+      </div>
+     <div class="col-3"></div>
+     <div class="col-4">
+      <p-selectButton class="show-home" [options]="moduleList" [(ngModel)]="selectedModule" optionLabel="label" optionValue="value" (click)="showHome()"></p-selectButton>
+     </div>
+     <div class="col-2">
+      <i class="fa-solid fa-user user-avatar"></i>
+      <h5 class="user-name">{{user_name}}</h5>
+    </div>
+      <div class="col-1">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+          <div id="navbar-menu" class="navbar-collapse float-xs-none">
+            <div class="navbar-nav logout-div logout" (click)="logout()">
+              <a class="nav-item menu_links logout-link">
+                <i class="fa-solid fa-sign-out home-icon logout"></i>
+                <p>Logout</p>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>

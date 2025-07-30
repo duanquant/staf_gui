@@ -1,0 +1,34 @@
+.home-icon {
+  color: #173f66;
+  padding-top: 17px;
+  cursor: pointer;
+}
+.home-icon:hover {
+  color: #545759;
+}
+.main-header {
+  box-shadow: -4px 5px 14px -5px #173f66;
+  background-color: #edf0f3;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+.home-logo {
+  top: 6px;
+}
+.logout {
+  margin-left: 7px;
+  font-size: 25px;
+}
+.logout-link {
+  font-size: small;
+  /* text-decoration: none; */
+  color: #545759;
+  text-decoration: none;
+}
+.logout-div {
+  top: -10px;
+  left: 0px;
+  position: absolute;
+  cursor: pointer;
+}

@@ -1,0 +1,84 @@
+<div class="container-fluid test-list-category mb-2">  
+    <div class="col-12 ">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <div class="px-3 pb-5 pt-4">
+                    <div class="row mb-3">
+                        <div class="page-title flex-shrink-0 order-0">
+                            <h4>{{ pageTitle }}</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <p-tabView>
+                            <p-tabPanel header="My Reservations">
+                                
+                                <p-table #myResTable [value]="reservationList" [lazy]="true" (onLazyLoad)="getMyReservationList($event)"
+                        responsiveLayout="scroll" dataKey="id" [paginator]="myTotalRecords === 0? false: true" [rows]="rows"
+                        [totalRecords]="myTotalRecords" [loading]="loading" 
+                        currentPageReportTemplate="Showing {first} to {last} of {{myTotalRecords}} entries" [showCurrentPageReport]="myTotalRecords === 0? false: true">  
+                                    <ng-template pTemplate="header">
+                                    <tr>
+                                        <th>Fixture</th>
+                                        <th>Start</th>
+                                        <th>End</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-product>
+                                    <tr>
+                                        <td>{{product.fixture}}</td>
+                                        <td>{{product.reserved_from | date:"dd MMM YYYY h:mm a"}}</td>
+                                        <td>{{product.reserved_to | date:"dd MMM YYYY h:mm a"}}</td>
+                                        <td *ngIf="product.reservation_type"></td>
+                                        <td *ngIf="(!product.reservation_type && !product.testActive)">
+                                            <i class="fa-solid fa-trash-can del-icon" (click)="deleteReservation(product.id,product.reserved_from)"></i>
+                                        </td>
+                                        <td *ngIf="(!product.reservation_type && product.testActive)">
+                                            <button type="button" class="btn btn-primary active"
+                                            (click)="releaseReservation(product.id,product.reserved_from,product.reserved_to)">
+                                            Release
+                                            </button>
+                                        </td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="emptymessage" let-columns>
+                                        <tr><td colspan="4">No data</td></tr>
+                                    </ng-template>
+                                </p-table>
+                            </p-tabPanel>
+                            <p-tabPanel header="Other Reservations">
+                                
+                                <p-table #otherResTable [value]="otherReservationList" [lazy]="true" (onLazyLoad)="getOtherReservationList($event)"
+                        responsiveLayout="scroll" dataKey="id" [paginator]="otherTotalRecords === 0? false: true" [rows]="rows"
+                        [totalRecords]="otherTotalRecords" [loading]="loading" 
+                        currentPageReportTemplate="Showing {first} to {last} of {{otherTotalRecords}} entries" [showCurrentPageReport]="otherTotalRecords === 0? false: true"> 
+                                    <ng-template pTemplate="header">
+                                    <tr>
+                                        <th>Fixture</th>
+                                        <th>User</th>
+                                        <th>Start</th>
+                                        <th>End</th>
+                                    </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-product>
+                                    <tr>
+                                        <td>{{product.fixture}}</td>
+                                        <td>{{product.user_name}}</td>
+                                        <td>{{product.reserved_from  | date:"dd MMM YYYY h:mm a"}}</td>
+                                        <td>{{product.reserved_to | date:"dd MMM YYYY h:mm a"}}</td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="emptymessage" let-columns>
+                                        <tr><td colspan="4">No data</td></tr>
+                                    </ng-template>
+                                </p-table>
+                            </p-tabPanel>
+                        </p-tabView>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p-confirmDialog [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
+<p-toast></p-toast>

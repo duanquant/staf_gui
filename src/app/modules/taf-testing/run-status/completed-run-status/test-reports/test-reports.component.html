@@ -1,0 +1,16 @@
+<div class="card pt-4 pb-5">
+    <h5 class="px-5">Reports</h5>
+   <ul *ngFor="let row of reports">
+       <ng-container *ngIf="row.url">
+            <hr class="seperator-line">
+            <li>
+                <button pButton type="button" class="p-button-link" style="text-align: left;" 
+                label="{{row.name}}" (click)="download(row.url)"></button>
+            </li>
+       </ng-container>
+   </ul>
+</div>
+
+<p-confirmDialog [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text">
+</p-confirmDialog>
+<p-toast></p-toast>

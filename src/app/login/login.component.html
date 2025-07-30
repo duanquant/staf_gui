@@ -1,0 +1,21 @@
+<ng-container *ngIf="!loginDisplay === true; else loading_temp">
+  <!-- {{!loginDisplay}} -->
+  <!-- <P>HVBBFVFDVBJDFJBDJBJDFBNJFBNJDFBJDFNBJNDJBNJDFNBJDNFJBN</P> -->
+  <div class="row screen-center">
+    <div class="loader">
+      <div *ngIf="loading" class="spinner-grow text-info" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+    <!-- <button [hidden]="true" #autoClickButton type="button" class="btn btn-primary active" (click)="signIn()"> Login with SSO </button> -->
+    <!-- <button *ngIf="!loginDisplay" type="button" class="btn btn-primary active" (click)="signIn()"> Login with SSO </button> -->
+  </div>
+</ng-container>
+
+<ng-template #loading_temp>
+  <!-- <P>LOLOLOOLOOOOLOLOLOOOOLLOL OOOOOOO LOOOOOOLOOLLOO LLOLOOLOLOLOLOOLOLLOLOOLLOL</P> -->
+  <!-- {{!loginDisplay}} -->
+  <div class="row screen-center">
+    <h3> Please wait... </h3>
+  </div>
+</ng-template>

@@ -1,0 +1,34 @@
+export interface TestModel {
+  fixtureId?: string;
+  fixtureName?: string;
+  supportedTestId?: string;
+  supportedTestName?: string;
+  supportedTestDesc?: string;
+  supportedTestGroup?: string;
+  readerId?: string;
+  readerName?: string;
+  // readerGroup?: string;
+  regionId?: string;
+  regionName?: string;
+  runName?: string;
+  runComment?: string;
+  rfModeId?: string;
+  rfModeName?: string;
+  channelId?: string;
+  channelName?: string;
+  powerId?: string;
+  powerName?: string;
+  timesId?: string;
+  timesName?: string;
+  blfId?: string;
+  blfName?: string;
+  versionId?: string;
+  versionName?: string;
+  testOverride?: boolean;
+  debug_mode?: boolean;
+  is_saved?: boolean;
+  profile_name?: string;
+  autoReserve?: boolean;
+  reservationId?: null;
+  rfrLogLevel?: string;
+}

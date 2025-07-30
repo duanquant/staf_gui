@@ -1,0 +1,97 @@
+<div class="container-fluid test-list-category mb-2">  
+    <div class="col-12 ">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <div class="px-3 pb-5 pt-4">
+                    <div class="row mb-3"></div>
+                    <div class="row">
+                        <p-tabView>
+                            <p-tabPanel header="Completed Runs">
+                                <p-table [value]="completedRunList" [lazy]="true" (onLazyLoad)="loadCompletedRun($event)"
+                                    responsiveLayout="scroll" dataKey="id" [paginator]="completeTotalRecords === 0? false: true" [rows]="rows"
+                                    [totalRecords]="completeTotalRecords" [loading]="loading"
+                                    currentPageReportTemplate="Showing {first} to {last} of {{completeTotalRecords}} entries" [showCurrentPageReport]="completeTotalRecords === 0? false: true">
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th pSortableColumn="fixture_name">Fixture
+                                            </th>
+                                            <th pSortableColumn="date">Executed Date
+                                            </th>
+                                            <th pSortableColumn="user">User<p-sortIcon field="user"></p-sortIcon>
+                                            </th>
+                                            <th pSortableColumn="test_run_name">Run name<p-sortIcon field="test_run_name"></p-sortIcon>
+                                            </th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-product>
+                                        <tr>
+                                            <td>{{product.fixture_name}}</td>
+                                            <td>{{product.date | date:"dd MMM YYYY"}}</td>
+                                            <td>{{product.user}}</td>
+                                            <td>
+                                                <a
+                                                [routerLink]="['../test_run/', product.test_run_name]"
+                                                class="nav-item run-link" routerLinkActive="active">
+                                                    {{product.test_run_name}}
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <span *ngIf="product.test_run_status === 'COMPLETED'">Completed</span>
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="emptymessage" let-columns>
+                                        <tr class="no-data"><td colspan="5"><i class="fa-solid fa-ban"></i>No data found !</td></tr>
+                                    </ng-template>
+                                </p-table>
+                            </p-tabPanel>
+                            <p-tabPanel header="Failed and Stopped Runs">
+                                <p-table [value]="failedStoppedRunList" [lazy]="true" (onLazyLoad)="loadFailedStoppedRun($event)"
+                                    responsiveLayout="scroll" dataKey="id" [paginator]="totalRecords === 0? false: true" [rows]="rows"
+                                    [totalRecords]="totalRecords" [loading]="loading"
+                                    currentPageReportTemplate="Showing {first} to {last} of {{totalRecords}} entries" [showCurrentPageReport]="totalRecords === 0? false: true">
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th pSortableColumn="fixture_name">Fixture
+                                            </th>
+                                            <th pSortableColumn="date">Executed Date
+                                            </th>
+                                            <th pSortableColumn="user">User<p-sortIcon field="user"></p-sortIcon>
+                                            </th>
+                                            <th pSortableColumn="test_run_name">Run name<p-sortIcon field="test_run_name"></p-sortIcon>
+                                            </th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-product>
+                                        <tr>
+                                            <td>{{product.fixture_name}}</td>
+                                            <td>{{product.date | date:"dd MMM YYYY"}}</td>
+                                            <td>{{product.user}}</td>
+                                            <td>
+                                                <a
+                                                [routerLink]="['../test_run/', product.test_run_name]"
+                                                class="nav-item run-link" routerLinkActive="active">
+                                                    {{product.test_run_name}}
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <span *ngIf="product.test_run_status === 'FAILED'">Failed</span>
+                                                <span *ngIf="product.test_run_status === 'STOP'">Stopped</span>
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="emptymessage" let-columns>
+                                        <tr class="no-data"><td colspan="5"><i class="fa-solid fa-ban"></i>No data found !</td></tr>
+                                    </ng-template>
+                                </p-table>
+                            </p-tabPanel>
+                        </p-tabView>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p-toast></p-toast>

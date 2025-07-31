@@ -91,6 +91,50 @@ export class TestAddComponent implements OnInit {
   selectedVersionId!: any;
   selectedrfrLogLevelId!: any;
 
+  // new add:
+  fixtures = ['STAF - VT - SD', 'STAF - VT - 8H', 'STAF - MR - SD', 'STAF - SR - SD'];
+  supportingTests = ['VT Test']; // add more later
+  regions = ['FGX', 'EU1', 'EU2'];
+
+  selectedFixture: string = '';
+  selectedSupportingTest: string = '';
+  selectedRegion: string = '';
+
+  gateways = [
+  { id: 1, name: 'Gateway 1', ip: '192.168.0.1', interferer: false, enabled: true },
+  { id: 2, name: 'Gateway 2', ip: '192.168.0.2', interferer: false, enabled: true },
+  { id: 3, name: 'Gateway 3', ip: '192.168.0.3', interferer: false, enabled: false },
+  { id: 4, name: 'Gateway 4', ip: '192.168.0.4', interferer: false, enabled: false },
+  { id: 5, name: 'Gateway 5', ip: '192.168.0.5', interferer: false, enabled: false },
+  { id: 6, name: 'Gateway 6', ip: '192.168.0.6', interferer: false, enabled: false },
+  { id: 7, name: 'Gateway 7', ip: '192.168.0.7', interferer: false, enabled: false },
+  { id: 8, name: 'Gateway 8', ip: '192.168.0.8', interferer: false, enabled: false },
+  { id: 9, name: 'Gateway 9', ip: '192.168.0.9', interferer: false, enabled: false },
+  { id: 10, name: 'Gateway 10', ip: '192.168.0.10', interferer: false, enabled: false },
+  { id: 11, name: 'Gateway 11', ip: '192.168.0.11', interferer: false, enabled: false },
+  { id: 12, name: 'Gateway 12', ip: '192.168.0.12', interferer: false, enabled: false },
+  { id: 13, name: 'Gateway 13', ip: '192.168.0.13', interferer: false, enabled: false },
+  { id: 14, name: 'Gateway 14', ip: '192.168.0.14', interferer: false, enabled: false },
+  { id: 15, name: 'Gateway 15', ip: '192.168.0.15', interferer: true, enabled: false },
+];
+
+// device
+deviceModes: string[] = [];
+deviceTxPowers: string[] = [];
+deviceChannels: string[] = [];
+
+// interferer
+interferenceModes: string[] = [];
+interferenceTxPowers: string[] = [];
+interferenceChannels: string[] = [];
+
+// dropdown options
+modes = ['Mode A', 'Mode B', 'Mode C'];
+txPowers = ['Low', 'Medium', 'High'];
+channels = ['Ch 1', 'Ch 2', 'Ch 3'];
+
+
+
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -110,6 +154,46 @@ export class TestAddComponent implements OnInit {
     this.tokenData = this.authenticationService.decodeJwtToken();
     this.user_id = this.tokenData.identity;
   }
+
+  // new add:
+  nextClick() {
+    if (!this.selectedFixture || !this.selectedSupportingTest || !this.selectedRegion) {
+      this.messageService.add({
+        severity: 'warn',
+        summary: 'Missing Fields',
+        detail: 'Please fill out all fields.'
+      });
+      return;
+    }
+    this.activeIndex++;
+  }
+
+  onGatewayContinue() {
+    // all rows have enabled set (true/false), so just proceed.
+    this.activeIndex++; 
+  }
+
+  onStep5Continue() {
+    if (
+      this.deviceModes.length &&
+      this.deviceTxPowers.length &&
+      this.deviceChannels.length &&
+      this.interferenceModes.length &&
+      this.interferenceTxPowers.length &&
+      this.interferenceChannels.length
+    ) {
+      this.activeIndex++;
+    } else {
+      this.messageService.add({
+        severity: 'warn',
+        summary: 'Missing Fields',
+        detail: 'Please fill out all fields for both Device and Interferer.'
+      });
+    }
+  }
+
+
+
   getFixtures() {
     this.showFixtureList = false;
     this.loading = true;

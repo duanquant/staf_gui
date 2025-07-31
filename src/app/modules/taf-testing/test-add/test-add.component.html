@@ -8,44 +8,171 @@
                     </div>
                 </div>
                 <div class="col-lg-12  px-5 pb-5 pt-4 mt-3 mb-5 add-test-sub-category">
-                    <div *ngIf="activeIndex == 0" class="pt-4 div-info">
-                        <p>Select a Fixture to continue.</p>
+                    
+                    <!-- new add: test page 1 -->
+                    <div *ngIf="activeIndex == 0" class="row pt-4">
+                        
+                        <div class="col-md-4">
+                            <p><strong>1. Choose Fixture:</strong></p>
+                            <p-dropdown 
+                            [options]="fixtures" 
+                            [(ngModel)]="selectedFixture" 
+                            placeholder="Select Fixture">
+                            </p-dropdown>
+                        </div>
+
+                        <div class="col-md-4">
+                            <p><strong>2. Choose Supporting Test:</strong></p>
+                            <p-dropdown 
+                            [options]="supportingTests" 
+                            [(ngModel)]="selectedSupportingTest" 
+                            placeholder="Select Test">
+                            </p-dropdown>
+                        </div>
+
+                        <div class="col-md-4">
+                            <p><strong>3. Choose Region:</strong></p>
+                            <p-dropdown 
+                            [options]="regions" 
+                            [(ngModel)]="selectedRegion" 
+                            placeholder="Select Region">
+                            </p-dropdown>
+                        </div>
+
+                        <div class="col-12 text-end pt-4">
+                            <p-button 
+                            label="Continue" 
+                            icon="pi pi-chevron-right" 
+                             (onClick)="nextClick()"
+                             [disabled]="!selectedFixture || !selectedSupportingTest || !selectedRegion">
+                            </p-button>
+                        </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-6"  *ngIf="activeIndex > 0">
+
+                    
+                    <!-- new add: test page 2 (gateway table) -->
+                    <div *ngIf="activeIndex == 1" class="row pt-4">
+                        <div class="gateway-table">
+                            <h3>Choose Gateway:</h3>
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th>ON/OFF</th>
+                                    <th>Gateway</th>
+                                    <th>IP Address</th>
+                                    <th>Interferer</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr *ngFor="let g of gateways">
+                                    <td>
+                                    <p-inputSwitch [(ngModel)]="g.enabled"></p-inputSwitch>
+                                    </td>
+                                    <td>{{ g.name }}</td>
+                                    <td>{{ g.ip }}</td>
+                                    <td>{{ g.interferer ? 'YES' : 'NO' }}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <button pButton label="Continue" (click)="onGatewayContinue()"></button>
+                        </div>
+                    </div>
+
+                    <div *ngIf="activeIndex === 2" class="test-step step-5">
+                        <h3>New Test Run</h3>
+
+                        <!-- Device (DUT) Section -->
+                        <div class="device-section">
+                            <h4>Device</h4>
+                            <div class="row mb-3">
+                            <p-multiSelect 
+                                [options]="modes" 
+                                [(ngModel)]="deviceModes" 
+                                placeholder="Choose Mode(s)">
+                            </p-multiSelect>
+                            <p-multiSelect 
+                                [options]="txPowers" 
+                                [(ngModel)]="deviceTxPowers" 
+                                placeholder="Choose Tx Power">
+                            </p-multiSelect>
+                            <p-multiSelect 
+                                [options]="channels" 
+                                [(ngModel)]="deviceChannels" 
+                                placeholder="Choose Channel(s)">
+                            </p-multiSelect>
+                            </div>
+                        </div>
+
+                        <!-- Interferer Section -->
+                        <div class="interferer-section">
+                            <h4>Interference</h4>
+                            <div class="row mb-3">
+                            <p-multiSelect 
+                                [options]="modes" 
+                                [(ngModel)]="interferenceModes" 
+                                placeholder="Choose Mode(s)">
+                            </p-multiSelect>
+                            <p-multiSelect 
+                                [options]="txPowers" 
+                                [(ngModel)]="interferenceTxPowers" 
+                                placeholder="Choose Tx Power">
+                            </p-multiSelect>
+                            <p-multiSelect 
+                                [options]="channels" 
+                                [(ngModel)]="interferenceChannels" 
+                                placeholder="Choose Channel(s)">
+                            </p-multiSelect>
+                            </div>
+                        </div>
+
+                        <!-- Continue Button -->
+                        <p-button 
+                            label="Continue" 
+                            icon="pi pi-chevron-right" 
+                            (onClick)="onStep5Continue()"
+                            [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length 
+                                    || !interferenceModes.length || !interferenceTxPowers.length || !interferenceChannels.length">
+                        </p-button>
+                        </div>
+
+
+
+
+                    <div class="row mt-2" *ngIf="activeIndex > 20">
+                        <div class="col-lg-6"  *ngIf="activeIndex > 20">
                             <label class="mb-2">Selected Fixture</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.fixtureName" [disabled]="true">
                         </div>
-                        <div class="col-lg-6"  *ngIf="activeIndex > 0">
+                        <div class="col-lg-6"  *ngIf="activeIndex > 20">
                             <label class="mb-2">Selected Test</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.supportedTestName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2"  *ngIf="activeIndex > 0">
-                        <div class="col-lg-6" *ngIf="activeIndex > 0">
+                    <div class="row mt-2"  *ngIf="activeIndex > 20">
+                        <div class="col-lg-6" *ngIf="activeIndex > 20">
                             <label class="mb-2">Selected Reader</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerName" [disabled]="true">
                             <!-- <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerGroup+','+testDetails.readerName" [disabled]="true">  -->
                         </div>
-                        <div class="col-lg-6" *ngIf="activeIndex > 0">
+                        <div class="col-lg-6" *ngIf="activeIndex > 20">
                             <label class="mb-2">Selected Region</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.regionName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-6" *ngIf="activeIndex > 1">
+                    <div class="row mt-2" *ngIf="activeIndex > 20">
+                        <div class="col-lg-6" *ngIf="activeIndex > 21">
                             <label class="mb-2">Selected RF Modes</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.rfModeName" [disabled]="true">
                             <!-- <textarea class="w-100 form-control" [rows]="2" pInputTextarea [disabled]="true">{{testDetails.rfModeName}}</textarea> -->
                         </div>
-                        <div class="col-lg-6" *ngIf="activeIndex > 1">
+                        <div class="col-lg-6" *ngIf="activeIndex > 21">
                             <label class="mb-2">Selected Channels</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.channelName" [disabled]="true">
                             <!-- <textarea class="w-100 form-control" [rows]="2" pInputTextarea [disabled]="true">{{testDetails.channelName}}</textarea> -->
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-6" *ngIf="activeIndex > 1">
+                    <div class="row mt-2" *ngIf="activeIndex > 20">
+                        <div class="col-lg-6" *ngIf="activeIndex > 21">
                             <label class="mb-2">Selected Tx Powers (dBm)</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.powerName" [disabled]="true">
                         </div>
@@ -53,18 +180,18 @@
                             <label class="mb-2">Selected FW Version</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.versionName" [disabled]="true">
                         </div> -->
-                        <div class="col-lg-6" *ngIf="testDetails.timesName && activeIndex > 1">
+                        <div class="col-lg-6" *ngIf="testDetails.timesName && activeIndex > 21">
                             <label class="mb-2">Selected T1 Times</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.timesName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-6" *ngIf="testDetails.blfName && activeIndex > 1">
+                    <div class="row mt-2" *ngIf="activeIndex > 20">
+                        <div class="col-lg-6" *ngIf="testDetails.blfName && activeIndex > 21">
                             <label class="mb-2">Selected BLF Errors</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.blfName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row" *ngIf="activeIndex > 0">
+                    <div class="row" *ngIf="activeIndex > 20">
                         <div class="col-lg-12 align-items-center px-5 pt-4" *ngIf="activeIndex > 4 && testDetails.debug_mode">
                             <div class="row">
                                 <div class="col-lg-6 px-2 pb-1 pt-1">
@@ -80,14 +207,14 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-12" *ngIf="testDetails.is_saved && activeIndex > 1">
+                    <div class="row mt-2" *ngIf="activeIndex > 20">
+                        <div class="col-lg-12" *ngIf="testDetails.is_saved && activeIndex > 21">
                             <label class="mb-2">Profile Name</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.profile_name" [disabled]="true">
                         </div>
                         <div class="col-lg-12"></div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                    <div class="row mt-2" *ngIf="activeIndex > 20">
                         <div class="col-lg-12" *ngIf="activeIndex > 2">
                             <label for="runName" class="mb-2">Run Name</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.runName" [disabled]="true">
@@ -235,7 +362,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 1)">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 21)">
                     <form [formGroup]="channelForm">
                         <div class="row pt-4">
                             <div class="row align-items-center px-5 pb-3 pt-4">
@@ -460,7 +587,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 2)">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 22)">
                     <form [formGroup]="runNameForm">
                         <div class="row pb-3 pt-4">
                             <div class="pt-4  align-items-center">
@@ -510,7 +637,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 3)">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 23)">
                     <form [formGroup]="reservationForm">
                         <div class="row pt-4">
                             <div class="row align-items-center px-5 pb-5 pt-4">

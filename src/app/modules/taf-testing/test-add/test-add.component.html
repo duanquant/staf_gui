@@ -77,63 +77,88 @@
                             <button pButton label="Continue" (click)="onGatewayContinue()"></button>
                         </div>
                     </div>
-
+                    
+                    <!-- new add: test page 3 -->
                     <div *ngIf="activeIndex === 2" class="test-step step-5">
                         <h3>New Test Run</h3>
 
-                        <!-- Device (DUT) Section -->
-                        <div class="device-section">
+                        <!-- working device section -->
+                        <div class="section-block">
                             <h4>Device</h4>
-                            <div class="row mb-3">
-                            <p-multiSelect 
-                                [options]="modes" 
-                                [(ngModel)]="deviceModes" 
-                                placeholder="Choose Mode(s)">
-                            </p-multiSelect>
-                            <p-multiSelect 
-                                [options]="txPowers" 
-                                [(ngModel)]="deviceTxPowers" 
-                                placeholder="Choose Tx Power">
-                            </p-multiSelect>
-                            <p-multiSelect 
-                                [options]="channels" 
-                                [(ngModel)]="deviceChannels" 
-                                placeholder="Choose Channel(s)">
-                            </p-multiSelect>
+                            <div class="form-row">
+                            <div class="form-group">
+                                <p><strong>1. Choose Mode(s):</strong></p>
+                                <p-multiSelect
+                                [options]="modes"
+                                [(ngModel)]="deviceModes"
+                                placeholder="Select Mode(s)">
+                                </p-multiSelect>
+                            </div>
+
+                            <div class="form-group">
+                                <p><strong>2. Choose Tx Power:</strong></p>
+                                <p-multiSelect
+                                [options]="txPowers"
+                                [(ngModel)]="deviceTxPowers"
+                                placeholder="Select Tx Power">
+                                </p-multiSelect>
+                            </div>
+
+                            <div class="form-group">
+                                <p><strong>3. Choose Channels:</strong></p>
+                                <p-multiSelect
+                                [options]="channels"
+                                [(ngModel)]="deviceChannels"
+                                placeholder="Select Channels">
+                                </p-multiSelect>
+                            </div>
                             </div>
                         </div>
 
-                        <!-- Interferer Section -->
-                        <div class="interferer-section">
+                        <!-- interference section -->
+                        <div class="section-block">
                             <h4>Interference</h4>
-                            <div class="row mb-3">
-                            <p-multiSelect 
-                                [options]="modes" 
-                                [(ngModel)]="interferenceModes" 
-                                placeholder="Choose Mode(s)">
-                            </p-multiSelect>
-                            <p-multiSelect 
-                                [options]="txPowers" 
-                                [(ngModel)]="interferenceTxPowers" 
-                                placeholder="Choose Tx Power">
-                            </p-multiSelect>
-                            <p-multiSelect 
-                                [options]="channels" 
-                                [(ngModel)]="interferenceChannels" 
-                                placeholder="Choose Channel(s)">
-                            </p-multiSelect>
+                            <div class="form-row">
+                            <div class="form-group">
+                                <p><strong>1. Choose Mode(s):</strong></p>
+                                <p-multiSelect
+                                [options]="modes"
+                                [(ngModel)]="interferenceModes"
+                                placeholder="Select Mode(s)">
+                                </p-multiSelect>
+                            </div>
+
+                            <div class="form-group">
+                                <p><strong>2. Choose Tx Power:</strong></p>
+                                <p-multiSelect
+                                [options]="txPowers"
+                                [(ngModel)]="interferenceTxPowers"
+                                placeholder="Select Tx Power">
+                                </p-multiSelect>
+                            </div>
+
+                            <div class="form-group">
+                                <p><strong>3. Choose Channels:</strong></p>
+                                <p-multiSelect
+                                [options]="channels"
+                                [(ngModel)]="interferenceChannels"
+                                placeholder="Select Channels">
+                                </p-multiSelect>
+                            </div>
                             </div>
                         </div>
 
-                        <!-- Continue Button -->
-                        <p-button 
-                            label="Continue" 
-                            icon="pi pi-chevron-right" 
+                        <!-- continue button -->
+                        <div class="text-end pt-4">
+                            <p-button
+                            label="Continue"
+                            icon="pi pi-chevron-right"
                             (onClick)="onStep5Continue()"
-                            [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length 
+                            [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length
                                     || !interferenceModes.length || !interferenceTxPowers.length || !interferenceChannels.length">
-                        </p-button>
+                            </p-button>
                         </div>
+                    </div>
 
 
 

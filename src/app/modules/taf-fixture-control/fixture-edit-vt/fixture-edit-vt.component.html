@@ -1,0 +1,51 @@
+<div class="container">
+  <h3>Fixture Creation Details</h3>
+  <div class="mb-3">
+    <strong>Fixture:</strong> {{ fixture.name }} <br>
+    <strong>Test Bench Version:</strong> {{ fixture.testBenchVersion }} <br>
+    <strong>Supported Tests:</strong>
+    <ul>
+      <li *ngFor="let test of fixture.supportedTests">{{ test }}</li>
+    </ul>
+  </div>
+
+  <h4>Tag Details</h4>
+  <input type="file" (change)="handleFileUpload($event)" accept=".csv" />
+
+  <h4 class="mt-4">Gateways</h4>
+  <div class="d-flex justify-content-between mb-2">
+    <input type="text" [(ngModel)]="searchQuery" placeholder="Search by name" class="form-control w-50" />
+    
+    <select [(ngModel)]="selectedRegion" class="form-select w-25">
+      <option *ngFor="let region of regions" [value]="region">{{ region }}</option>
+    </select>
+  </div>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Region</th>
+        <th>Gateway</th>
+        <th>IP Address</th>
+        <th>Interferer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let reader of filterGateways()">
+        <td>{{ reader.region }}</td>
+        <td>{{ reader.name }}</td>
+        <td>
+          <input type="text" [(ngModel)]="reader.ip" class="form-control" />
+        </td>
+        <td>
+          <p-toggleButton 
+            [(ngModel)]="reader.interferer" 
+            onLabel="Yes" offLabel="No">
+          </p-toggleButton>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button pButton label="← Back to all fixtures" class="mt-3" (click)="goBack()"></button>
+</div>

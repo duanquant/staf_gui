@@ -92,7 +92,7 @@ export class TestAddComponent implements OnInit {
   selectedrfrLogLevelId!: any;
 
   // new add:
-  fixtures = ['STAF - VT - SD', 'STAF - VT - 8H', 'STAF - MR - SD', 'STAF - SR - SD'];
+  fixtures = ['STAF - VT - SD', 'STAF - VT - BH', 'STAF - MR - SD', 'STAF - SR - SD'];
   supportingTests = ['VT Test']; // add more later
   regions = ['FGX', 'EU1', 'EU2'];
 

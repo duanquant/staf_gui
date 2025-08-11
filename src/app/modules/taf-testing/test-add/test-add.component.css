@@ -24,3 +24,16 @@
 .gateway-table th {
   background-color: #f4f4f4;
 }
+
+.section-block {
+  margin-bottom: 2rem;
+}
+.form-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.form-group {
+  flex: 1;
+  min-width: 250px;
+}

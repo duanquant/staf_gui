@@ -1,0 +1,9 @@
+.card-header {
+  cursor: pointer;
+}
+.card-header i {
+  transition: transform 0.2s ease;
+}
+.card-header:hover {
+  background-color: #f8f9fa;
+}

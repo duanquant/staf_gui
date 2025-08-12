@@ -43,7 +43,7 @@
       <strong>Reader Switches</strong> <br>
       <div *ngFor="let row of readerSwitchRows; let i = index">
         <div class="card mb-2">
-          <div class="card-header d-flex justify-content-between" (click)="toggleCollapse(i)">
+          <div class="card-header d-flex justify-content-between" (click)="toggleCollapseReaderSwitchRows(i)">
             <strong>Location {{ row.location }}</strong>
             <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
           </div>
@@ -80,8 +80,41 @@
       </div>
 
       <strong>Antenna Switches</strong> <br>
-      <div>
-
+      <div *ngFor="let row of antennaSwitchRows; let i = index">
+        <div class="card mb-2">
+          <div class="card-header d-flex justify-content-between" (click)="toggleCollapseAntennaSwitchRows(i)">
+            <strong>Location {{ row.location }}</strong>
+            <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
+          </div>
+          <div class="card-body" *ngIf="row.expanded">
+            <div class="row">
+              <div class="col-md-4">
+                <p><strong>Name:</strong> {{ row.name }}</p>
+                <p><strong>IP Address:</strong>
+                  <input [(ngModel)]="row.ip" class="form-control" />
+                </p>
+              </div>
+              <div class="col-md-8">
+                <table class="table table-sm">
+                  <thead>
+                    <tr><th>Port</th><th>Region</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let port of row.ports">
+                      <td>{{ port.number }}</td>
+                      <td>
+                        <select [(ngModel)]="port.reader" class="form-select">
+                          <option [ngValue]="null">-- select region --</option>
+                          <option *ngFor="let reader of readers" [value]="reader.name">{{ reader.name }}</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </p-tabPanel>
   </p-tabView>

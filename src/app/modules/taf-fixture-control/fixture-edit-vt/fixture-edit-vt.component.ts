@@ -24,28 +24,6 @@ export class FixtureEditVTComponent {
   regions: string[] = [];
   gateways: any[] = [];
 
-  /* original static:
-  fixture = {
-    name: 'STAF - VT - SD',
-    testBenchVersion: 'test-bench-version',
-    supportedTests: ['Time Position', 'Read Rate', 'Cycle Time', 'Unique Tags']
-  };
-
-  tagFile: File | null = null;
-
-  selectedRegion = 'FGX';
-  searchQuery = '';
-
-  regions = ['FGX', 'EU1', 'EU2', 'JP'];
-
-  gateways = Array.from({ length: 15 }, (_, i) => ({
-    region: 'FGX',
-    name: `Reader-${i + 1}`,
-    ip: `192.168.1.${i + 1}`,
-    interferer: false
-  }));
-  */
-
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -56,7 +34,7 @@ export class FixtureEditVTComponent {
     const routeParam = this.route.snapshot.paramMap.get('name');
     if (routeParam) this.fixtureName = routeParam;
     this.loadFixtureDetails();
-    this.loadReaders();
+    this.loadAllReaders();
   }
 
   loadFixtureDetails(): void {
@@ -70,36 +48,38 @@ export class FixtureEditVTComponent {
     });
   }
 
-  loadReaders(): void {
-    // parameter is fixtureID, not fixtureName
-    this.fixtureService.getReaders(this.fixtureID).subscribe({
-      next: data => {
-        this.gateways = data;
-        this.regions = [...new Set(data.map((r: any) => r.region))];
-        if (!this.selectedRegion && this.regions.length > 0) {
-          this.selectedRegion = this.regions[0];
-        }
-      },
-      error: err => {
-        console.error('Failed to load readers:', err);
+  loadSupportedTests(): void {
+    this.fixtureService.getSupportedTests(this.fixtureName).subscribe({
+      next: (tests) => {
+        this.fixture.supportedTests = tests;
       }
     });
   }
 
-  /* original static:
-  handleFileUpload(event: any) {
-    const file = event.target.files?.[0];
-    if (file) this.tagFile = file;
+  loadAllReaders(): void {
+    this.fixtureService.getAllFixtureReaders().subscribe({
+      next: (readers) => {
+        // filter readers to this fixture
+        const mine = (readers || []).filter((r: any) => r.fixture_id === 2);
+
+        // map to UI model
+        this.gateways = mine.map((r: any) => ({
+          id: r.id,
+          region: r.additional_info?.region ?? 'Unknown',
+          name: r.name,
+          ip: r.hostaddress ?? '',
+          interferer: (r.additional_info?.dut_or_interferer || '').toLowerCase() === 'interferer'
+        }))
+      }
+    })
   }
 
-  goBack() {
-    this.router.navigate(['/fixture-control']);
-  }
-
+  /* 
   toggleInterferer(reader: any) {
     reader.interferer = !reader.interferer;
   }
   */
+
   handleFileUpload(event: any): void {
     const file = event.target.files?.[0];
     if (file) {
@@ -113,7 +93,7 @@ export class FixtureEditVTComponent {
     }
   }
 
-  /* original static:
+  /* 
   filterGateways(): any[] {
     return this.gateways.filter(g =>
       g.region === this.selectedRegion &&

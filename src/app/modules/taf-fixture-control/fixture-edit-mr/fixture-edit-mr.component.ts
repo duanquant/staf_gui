@@ -1,4 +1,3 @@
-// fixture-edit-mr.component.ts
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -26,7 +25,7 @@ export class FixtureEditMRComponent {
 
   readerSwitchRows = Array.from({ length: 4 }, (_, i) => ({
     location: i + 1,
-    switchType: 'GOPT',
+    switchType: 'SP6T',
     name: `Switch-${i + 1}`,
     ip: '',
     expanded: false,
@@ -36,8 +35,23 @@ export class FixtureEditMRComponent {
     }))
   }));
 
-  toggleCollapse(index: number) {
+  toggleCollapseReaderSwitchRows(index: number) {
     this.readerSwitchRows[index].expanded = !this.readerSwitchRows[index].expanded;
+  }
+
+  antennaSwitchRows = Array.from({ length: 4 }, (_, i) => ({
+    location: i + 1,
+    name: `Switch-${i + 1}`,
+    ip: '',
+    expanded: false,
+    ports: Array.from({ length: 2 }, (_, j) => ({
+      number: j + 1,
+      reader: null
+    }))
+  }));
+
+  toggleCollapseAntennaSwitchRows(index: number) {
+    this.antennaSwitchRows[index].expanded = !this.antennaSwitchRows[index].expanded;
   }
 
   handleFileUpload(event: any) {

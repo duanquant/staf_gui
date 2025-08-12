@@ -1,3 +1,3 @@
-# TAF GUI Boilerplate
+# STAF GUI
 
-TAF GUI boilerplate
+STAF GUI Frontend

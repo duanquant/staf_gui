@@ -30,22 +30,50 @@ export class FixtureControlService {
     return this.http.put<any>(`${this.baseUrl}/admin/api/fixture_readers/${id}`, partial);
   }
 
-  getSupportedTests(name: string): Observable<any[]> {
-    const params = new HttpParams().set('fixture', name);
-    return this.http.get<any[]>('/executor/api/tests_supported', { params }).pipe(
-      map((groups: any[]) => {
-        // groups is typically [{ id, value, items: [{ key,label,description }, ...] }, ...]
-        // flatten to an array of labels, adjust as you prefer
-        const tests: string[] = [];
-        (groups || []).forEach(g => (g.items || []).forEach((it: any) => tests.push(it.label)));
-        return tests;
-      })
-    );
-  }
-
   uploadTags(fixtureName: string, file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
     return this.http.post(`${this.baseUrl}/${encodeURIComponent(fixtureName)}/upload-tags`, formData);
+  }
+
+  getAllFixtureReaderSwitches(): Observable<any[]> {
+    return this.http
+      .get<{ data: any[] }>(`${this.baseUrl}/admin/api/fixture_reader_switches`)
+      .pipe(map(resp => resp?.data ?? []));
+  }
+
+  getFixtureReaderSwitchPath(): Observable<any[]> {
+    return this.http
+      .get<{ data: any[] }>(`${this.baseUrl}/admin/api/fixture_reader_switch_paths`)
+      .pipe(map(resp => resp?.data ?? []));
+  }
+
+  // get port --> reader assignments for a specific switch
+  getFixtureReaderSwitchPaths(readerSwitchId: number): Observable<any[]> {
+    const params = new HttpParams().set('reader_switch_id', String(readerSwitchId));
+    return this.http
+      .get<{ data: any[] }>(`${this.baseUrl}/admin/api/fixture_reader_switch_paths`, { params })
+      .pipe(map(r => r?.data ?? []));
+  }
+
+  // update switch fields like IP
+  updateFixtureReaderSwitch(id: number, partial: any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/admin/api/fixture_reader_switches/${id}`, partial);
+  }
+
+  // upsert a single port mapping (adjust when backend endpoint is ready)
+  upsertSwitchPath(readerSwitchId: number, body: { port: number; reader_id: number | null }) {
+    // if backend exposes a dedicated endpoint, swap this URL
+    return this.http.put(
+      `${this.baseUrl}/admin/api/fixture_reader_switch_paths/${readerSwitchId}`,
+      body
+    );
+  }
+
+  // API does not exist yet
+  getRFSwitchType(): Observable<any[]> {
+    return this.http
+      .get<{ data: any[] }>(`${this.baseUrl}/admin/api/fixture_reader_switches`) // fix this
+      .pipe(map(resp => resp?.data ?? []));
   }
 }

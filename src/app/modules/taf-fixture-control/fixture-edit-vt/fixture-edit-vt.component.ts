@@ -9,12 +9,18 @@ import { FixtureControlService } from 'src/app/services/fixture-control.service'
 })
 
 export class FixtureEditVTComponent {
-  fixtureName = 'STAF - VT - SD';
-  fixtureID = 2;
-  fixture: any = {
+  fixtureName = '';
+  fixtureID = 1;
+  // loading = true;
+
+  fixture: {
+    name: string;
+    testBenchVersion: string;
+    supportedTests: string[];
+  } = {
     name: '',
     testBenchVersion: '',
-    supportedTests: []
+    supportedTests: [],
   };
 
   tagFile: File | null = null;
@@ -31,7 +37,7 @@ export class FixtureEditVTComponent {
   ) {}
 
   ngOnInit(): void {
-    const routeParam = this.route.snapshot.paramMap.get('name');
+    const routeParam = this.route.snapshot.paramMap.get('name') ?? '';
     if (routeParam) this.fixtureName = routeParam;
     this.loadFixtureDetails();
     this.loadAllReaders();
@@ -40,7 +46,14 @@ export class FixtureEditVTComponent {
   loadFixtureDetails(): void {
     this.fixtureService.getFixtureDetails(this.fixtureID).subscribe({
       next: data => {
-        this.fixture = data;
+        // { name, test_bench_version, test_types: [{id, name}, ...], ... }
+        this.fixture = {
+          name: data?.name ?? this.fixtureName,
+          testBenchVersion: data?.test_bench_version ?? '',
+          supportedTests: Array.isArray(data?.test_types)
+            ? data.test_types.map((t: any) => t?.name).filter(Boolean)
+            : [],
+        };
       },
       error: err => {
         console.error('Failed to load fixture details:', err);
@@ -48,30 +61,42 @@ export class FixtureEditVTComponent {
     });
   }
 
-  loadSupportedTests(): void {
-    this.fixtureService.getSupportedTests(this.fixtureName).subscribe({
-      next: (tests) => {
-        this.fixture.supportedTests = tests;
+  loadAllReaders(): void {
+    this.fixtureService.getAllFixtureReaders().subscribe({
+      next: (rows) => {
+        // filter readers to this fixture
+        const mine = (rows || []).filter((r: any) => r.fixture_id === this.fixtureID);
+
+        // map readers → gateways
+        this.gateways = mine.map((r: any) => ({
+          id: r.id,
+          // <-- map to an array of names
+          regions: Array.isArray(r?.reader?.regions)
+            ? r.reader.regions.map((t: any) => t?.name).filter(Boolean)
+            : [],
+          location: r?.location_id ?? null,
+          name: r.name ?? '(unnamed)',
+          ip: r.hostaddress ?? '',
+          interferer: r?.is_interferer === true,
+        }));
+
+        // build unique region list for the filter dropdown
+        const regionSet = new Set<string>();
+        this.gateways.forEach(g => (g.regions || []).forEach((nm: string) => regionSet.add(nm)));
+        this.regions = Array.from(regionSet).sort();
+      },
+      error: (err) => {
+        console.error('Failed to load readers:', err);
       }
     });
   }
 
-  loadAllReaders(): void {
-    this.fixtureService.getAllFixtureReaders().subscribe({
-      next: (readers) => {
-        // filter readers to this fixture
-        const mine = (readers || []).filter((r: any) => r.fixture_id === 2);
-
-        // map to UI model
-        this.gateways = mine.map((r: any) => ({
-          id: r.id,
-          region: r.additional_info?.region ?? 'Unknown',
-          name: r.name,
-          ip: r.hostaddress ?? '',
-          interferer: (r.additional_info?.dut_or_interferer || '').toLowerCase() === 'interferer'
-        }))
-      }
-    })
+  filterGateways(): any[] {
+    const q = (this.searchQuery || '').toLowerCase();
+    return this.gateways.filter(g =>
+      (!this.selectedRegion || (g.regions || []).includes(this.selectedRegion)) &&
+      (!q || (g.name || '').toLowerCase().includes(q))
+    );
   }
 
   /* 
@@ -91,21 +116,6 @@ export class FixtureEditVTComponent {
         }
       });
     }
-  }
-
-  /* 
-  filterGateways(): any[] {
-    return this.gateways.filter(g =>
-      g.region === this.selectedRegion &&
-      g.name.toLowerCase().includes(this.searchQuery.toLowerCase())
-    );
-  }
-  */
-  filterGateways(): any[] {
-    return this.gateways.filter(g =>
-      (!this.selectedRegion || g.region === this.selectedRegion) &&
-      (!this.searchQuery || g.name.toLowerCase().includes(this.searchQuery.toLowerCase()))
-    );
   }
 
   goBack(): void {

@@ -17,7 +17,7 @@ import {FixtureControlListingService} from 'src/app/core/services/fixture-contro
   providers: [ConfirmationService, MessageService, DatePipe],
 })
 export class TestAddComponent implements OnInit {
-  pageTitleExecutor = 'STAF test executor';
+  pageTitleExecutor = 'STAF Test Executor';
   activeIndex = 0;
   testDetails: TestModel = {};
   loading = false;
@@ -93,7 +93,7 @@ export class TestAddComponent implements OnInit {
 
   // new add:
   fixtures = ['STAF - VT - SD', 'STAF - VT - BH', 'STAF - MR - SD', 'STAF - SR - SD'];
-  supportingTests = ['VT Test']; // add more later
+  supportingTests = ['VT Test', 'SR Test']; // add more later
   regions = ['FGX', 'EU1', 'EU2'];
 
   selectedFixture: string = '';
@@ -116,23 +116,38 @@ export class TestAddComponent implements OnInit {
   { id: 13, name: 'Gateway 13', ip: '192.168.0.13', interferer: false, enabled: false },
   { id: 14, name: 'Gateway 14', ip: '192.168.0.14', interferer: false, enabled: false },
   { id: 15, name: 'Gateway 15', ip: '192.168.0.15', interferer: true, enabled: false },
-];
+  ];
 
-// device
-deviceModes: string[] = [];
-deviceTxPowers: string[] = [];
-deviceChannels: string[] = [];
+  // device
+  deviceModes: string[] = [];
+  deviceTxPowers: string[] = [];
+  deviceChannels: string[] = [];
+  deviceInventoryTypes: string[] = [];
+  deviceSearchTargets: string[] = [];
+  deviceSessions: string[] = [];
+  deviceQAlgos: string[] = [];
+  deviceRXFilterControls: string[] = [];
+  deviceBeamConfigurations: string[] = [];
+  deviceCaptureDurations: string[] = [];
+  deviceTagReports: string[] = [];
 
-// interferer
-interferenceModes: string[] = [];
-interferenceTxPowers: string[] = [];
-interferenceChannels: string[] = [];
+  // interferer
+  // interferenceModes: string[] = [];
+  // interferenceTxPowers: string[] = [];
+  // interferenceChannels: string[] = [];
 
-// dropdown options
-modes = ['Mode A', 'Mode B', 'Mode C'];
-txPowers = ['Low', 'Medium', 'High'];
-channels = ['Ch 1', 'Ch 2', 'Ch 3'];
-
+  // dropdown options
+  modes = ['Mode A', 'Mode B', 'Mode C'];
+  txPowers = ['10.0dBm', '20.0dBm', '30.0dBm'];
+  channels = ['EU1', 'EU2', 'JP', 'Hopping'];
+  inventoryTypes = ['EPC: {}', 'SRC: {}'];
+  searchTargets = ['inventory=6'];
+  sessions = ['session=2'];
+  qAlgos = ['AcquireModeConfig=0, AcquireTrackModeConfig=0, AcquireTerminateModeConfig=0'];
+  rxFilterControls = ['Legacy'];
+  beamConfigurations = ['8, 3, 4, 5'];
+  captureDurations = [];
+  tagReports = ['Cycle Time', 'Read Rate', 'True Positive'];
 
 
   constructor(
@@ -168,6 +183,10 @@ channels = ['Ch 1', 'Ch 2', 'Ch 3'];
     this.activeIndex++;
   }
 
+  backClick() {
+    this.activeIndex--;
+  }
+
   onGatewayContinue() {
     // all rows have enabled set (true/false), so just proceed.
     this.activeIndex++; 
@@ -178,19 +197,51 @@ channels = ['Ch 1', 'Ch 2', 'Ch 3'];
       this.deviceModes.length &&
       this.deviceTxPowers.length &&
       this.deviceChannels.length &&
-      this.interferenceModes.length &&
-      this.interferenceTxPowers.length &&
-      this.interferenceChannels.length
+      this.deviceInventoryTypes.length &&
+      this.deviceSearchTargets.length &&
+      this.deviceSessions.length &&
+      this.deviceQAlgos.length &&
+      this.deviceRXFilterControls.length &&
+      this.deviceBeamConfigurations.length &&
+      this.deviceCaptureDurations.length &&
+      this.deviceTagReports.length
     ) {
       this.activeIndex++;
     } else {
       this.messageService.add({
         severity: 'warn',
         summary: 'Missing Fields',
-        detail: 'Please fill out all fields for both Device and Interferer.'
+        detail: 'Please fill out all fields.'
       });
     }
   }
+
+  // static
+  readers = Array.from({ length: 30 }, (_, i) => ({
+    region: this.regions[i % this.regions.length],
+    name: `R80${i + 1}`,
+    ip: ''
+  }));
+  // reader selection switch
+  readerSelectionSwitchRow = Array.from({ length: 1 }, (_, i) => ({
+    location: i + 1,
+    switchType: 'SP4T',
+    name: `Switch-${i + 1}`,
+    ip: '',
+    expanded: false,
+    ports: Array.from({ length: 4 }, (_, j) => ({
+      number: j + 1,
+      reader: null
+    }))
+  }));
+
+  toggleCollapseReaderSelectionSwitchRow(index: number) {
+    this.readerSelectionSwitchRow[index].expanded = !this.readerSelectionSwitchRow[index].expanded;
+  }
+
+
+
+
 
 
 

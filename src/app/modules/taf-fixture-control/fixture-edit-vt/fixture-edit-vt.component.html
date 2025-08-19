@@ -17,7 +17,8 @@
     <input type="text" [(ngModel)]="searchQuery" placeholder="Search by name" class="form-control w-50" />
     
     <select [(ngModel)]="selectedRegion" class="form-select w-25">
-      <option *ngFor="let region of regions" [value]="region">{{ region }}</option>
+      <option value="">All regions</option>
+      <option *ngFor="let region of regions" [ngValue]="region">{{ region }}</option>
     </select>
   </div>
 
@@ -25,6 +26,7 @@
     <thead>
       <tr>
         <th>Region</th>
+        <th>Location</th>
         <th>Gateway</th>
         <th>IP Address</th>
         <th>Interferer</th>
@@ -32,17 +34,32 @@
     </thead>
     <tbody>
       <tr *ngFor="let reader of filterGateways()">
-        <td>{{ reader.region }}</td>
+        <td>
+           <ng-container *ngIf="reader.regions?.length; else noRegion">
+            {{ reader.regions.join(', ') }}
+          </ng-container>
+          <ng-template #noRegion>Unknown</ng-template>
+        </td>
+
+        <td>{{ reader.location ?? '—' }}</td>
+
         <td>{{ reader.name }}</td>
+
         <td>
           <input type="text" [(ngModel)]="reader.ip" class="form-control" />
         </td>
+
         <td>
           <p-toggleButton 
             [(ngModel)]="reader.interferer" 
             onLabel="Yes" offLabel="No">
           </p-toggleButton>
         </td>
+      </tr>
+
+      <!-- "no results" row -->
+      <tr *ngIf="!filterGateways()?.length">
+        <td colspan="5" class="text-center text-muted">No gateways match your filters.</td>
       </tr>
     </tbody>
   </table>

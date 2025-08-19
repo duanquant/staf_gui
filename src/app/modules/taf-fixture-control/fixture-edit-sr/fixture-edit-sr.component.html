@@ -16,8 +16,10 @@
     <p-tabPanel header="Readers">
       <div class="d-flex justify-content-between mb-2">
         <input type="text" [(ngModel)]="searchQuery" placeholder="Search by name" class="form-control w-50" />
+        
         <select [(ngModel)]="selectedRegion" class="form-select w-25">
-          <option *ngFor="let region of regions" [value]="region">{{ region }}</option>
+          <option value="">All regions</option>
+          <option *ngFor="let region of regions" [ngValue]="region">{{ region }}</option>
         </select>
       </div>
 
@@ -25,15 +27,40 @@
         <thead>
           <tr>
             <th>Region</th>
+            <th>Location</th>
             <th>Reader</th>
             <th>IP Address</th>
+            <th>Interferer</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let reader of filterReaders()">
-            <td>{{ reader.region }}</td>
+            <td>
+              <ng-container *ngIf="reader.regions?.length; else noRegion">
+                {{ reader.regions.join(', ') }}
+              </ng-container>
+              <ng-template #noRegion>Unknown</ng-template>
+            </td>
+
+            <td>{{ reader.location ?? '—' }}</td>
+
             <td>{{ reader.name }}</td>
-            <td><input [(ngModel)]="reader.ip" class="form-control" /></td>
+
+            <td>
+              <input type="text" [(ngModel)]="reader.ip" class="form-control" />
+            </td>
+
+            <td>
+              <p-toggleButton 
+                [(ngModel)]="reader.interferer" 
+                onLabel="Yes" offLabel="No">
+              </p-toggleButton>
+            </td>
+          </tr>
+
+          <!-- "no results" row -->
+          <tr *ngIf="!filterReaders()?.length">
+            <td colspan="5" class="text-center text-muted">No gateways match your filters.</td>
           </tr>
         </tbody>
       </table>
@@ -41,21 +68,27 @@
 
     <p-tabPanel header="RFSW">
       <strong>Reader Switches</strong> <br>
+
       <div *ngFor="let row of readerSwitchRows; let i = index">
         <div class="card mb-2">
-          <div class="card-header d-flex justify-content-between" (click)="toggleCollapse(i)">
-            <strong>Location {{ row.location }}</strong>
+          <div class="card-header d-flex justify-content-between" (click)="toggleCollapse(i)" style="cursor:pointer">
+            <strong>Location {{ row.location }}: {{ row.name }}</strong>
             <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
           </div>
+
           <div class="card-body" *ngIf="row.expanded">
             <div class="row">
+
+              <!-- left -->
               <div class="col-md-4">
                 <p><strong>Switch Type:</strong> {{ row.switchType }}</p>
                 <p><strong>Name:</strong> {{ row.name }}</p>
                 <p><strong>IP Address:</strong>
-                  <input [(ngModel)]="row.ip" class="form-control" />
+                  <input [(ngModel)]="row.ip" class="form-control" (blur)="saveSwitchIP(row)" />
                 </p>
               </div>
+
+              <!-- right -->
               <div class="col-md-8">
                 <table class="table table-sm">
                   <thead>
@@ -65,22 +98,24 @@
                     <tr *ngFor="let port of row.ports">
                       <td>{{ port.number }}</td>
                       <td>
-                        <select [(ngModel)]="port.reader" class="form-select">
+                        <select [(ngModel)]="port.readerId" class="form-select" (change)="savePort(row, port)">
                           <option [ngValue]="null">-- select reader --</option>
-                          <option *ngFor="let reader of readers" [value]="reader.name">{{ reader.name }}</option>
+                          <option *ngFor="let reader of readers" [value]="reader.masterReaderId">{{ reader.name }}</option>
                         </select>
                       </td>
                     </tr>
                   </tbody>
                 </table>
+
+                <button pButton label="Save" (click)="saveSwitchRow(i)"></button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <strong>Reader Selection Switch</strong> <br>
-      <div *ngFor="let row of readerSelectionSwitchRow; let i = index">
+      <strong>Switch Selection Switch</strong> <br>
+      <div *ngFor="let row of switchSelectionSwitchRow; let i = index">
         <div class="card mb-2">
           <div class="card-header d-flex justify-content-between" (click)="toggleCollapseReaderSelectionSwitchRow(i)">
             <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>

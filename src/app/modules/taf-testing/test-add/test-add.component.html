@@ -42,7 +42,6 @@
                         <div class="col-12 text-end pt-4">
                             <p-button 
                             label="Continue" 
-                            icon="pi pi-chevron-right" 
                              (onClick)="nextClick()"
                              [disabled]="!selectedFixture || !selectedSupportingTest || !selectedRegion">
                             </p-button>
@@ -74,7 +73,14 @@
                                 </tr>
                                 </tbody>
                             </table>
-                            <button pButton label="Continue" (click)="onGatewayContinue()"></button>
+                        </div>
+                        <div class="row pt-4">
+                            <div class="col text-start">
+                                <button pButton label="Back" (click)="backClick()"></button>
+                            </div>
+                            <div class="col text-end">
+                                <button pButton label="Continue" (click)="onGatewayContinue()"></button>
+                            </div>
                         </div>
                     </div>
                     
@@ -82,81 +88,300 @@
                     <div *ngIf="activeIndex === 2" class="test-step step-5">
                         <h3>New Test Run</h3>
 
-                        <!-- working device section -->
+                        <!-- working device section (including interference) -->
                         <div class="section-block">
-                            <h4>Device</h4>
+                            <br>
+                            <h4>Device Configuration</h4>
                             <div class="form-row">
-                            <div class="form-group">
-                                <p><strong>1. Choose Mode(s):</strong></p>
-                                <p-multiSelect
-                                [options]="modes"
-                                [(ngModel)]="deviceModes"
-                                placeholder="Select Mode(s)">
-                                </p-multiSelect>
-                            </div>
+                                <div class="form-group">
+                                    <p><strong>1. Choose Mode(s):</strong></p>
+                                    <p-multiSelect
+                                    [options]="modes"
+                                    [(ngModel)]="deviceModes"
+                                    placeholder="Select Mode(s)">
+                                    </p-multiSelect>
+                                </div>
 
-                            <div class="form-group">
-                                <p><strong>2. Choose Tx Power:</strong></p>
-                                <p-multiSelect
-                                [options]="txPowers"
-                                [(ngModel)]="deviceTxPowers"
-                                placeholder="Select Tx Power">
-                                </p-multiSelect>
-                            </div>
+                                <div class="form-group">
+                                    <p><strong>2. Choose Tx Power:</strong></p>
+                                    <p-multiSelect
+                                    [options]="txPowers"
+                                    [(ngModel)]="deviceTxPowers"
+                                    placeholder="Select Tx Power">
+                                    </p-multiSelect>
+                                </div>
 
-                            <div class="form-group">
-                                <p><strong>3. Choose Channels:</strong></p>
-                                <p-multiSelect
-                                [options]="channels"
-                                [(ngModel)]="deviceChannels"
-                                placeholder="Select Channels">
-                                </p-multiSelect>
+                                <div class="form-group">
+                                    <p><strong>3. Choose Channels:</strong></p>
+                                    <p-multiSelect
+                                    [options]="channels"
+                                    [(ngModel)]="deviceChannels"
+                                    placeholder="Select Channels">
+                                    </p-multiSelect>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- part 2 -->
+                        <div class="section-block">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <p><strong>4. Inventory Type:</strong></p>
+                                    <p-multiSelect
+                                    [options]="inventoryTypes"
+                                    [(ngModel)]="deviceInventoryTypes"
+                                    placeholder="Select Inventory Type">
+                                    </p-multiSelect>
+                                </div>
+
+                                <div class="form-group">
+                                    <p><strong>5. Search Target:</strong></p>
+                                    <p-multiSelect
+                                    [options]="searchTargets"
+                                    [(ngModel)]="deviceSearchTargets"
+                                    placeholder="Select Tx Power">
+                                    </p-multiSelect>
+                                </div>
+
+                                <div class="form-group">
+                                    <p><strong>6. Session:</strong></p>
+                                    <p-multiSelect
+                                    [options]="sessions"
+                                    [(ngModel)]="deviceSessions"
+                                    placeholder="Select Channels">
+                                    </p-multiSelect>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- part 3 -->
+                        <div class="section-block">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <p><strong>7. Q-Algo:</strong></p>
+                                    <p-multiSelect
+                                    [options]="qAlgos"
+                                    [(ngModel)]="deviceQAlgos"
+                                    placeholder="Select Mode(s)">
+                                    </p-multiSelect>
+                                </div>
+
+                                <div class="form-group">
+                                    <p><strong>8. rxFilterControl:</strong></p>
+                                    <p-multiSelect
+                                    [options]="rxFilterControls"
+                                    [(ngModel)]="deviceRXFilterControls"
+                                    placeholder="Select Tx Power">
+                                    </p-multiSelect>
+                                </div>
+
+                                <div class="form-group">
+                                    <p><strong>9. Beam Configuration:</strong></p>
+                                    <p-multiSelect
+                                    [options]="beamConfigurations"
+                                    [(ngModel)]="deviceBeamConfigurations"
+                                    placeholder="Select Channels">
+                                    </p-multiSelect>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- part 4 -->
+                        <div class="section-block">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <p><strong>10. Capture Duration:</strong></p>
+                                    <p-multiSelect
+                                    [options]="captureDurations"
+                                    [(ngModel)]="deviceCaptureDurations"
+                                    placeholder="Select Mode(s)">
+                                    </p-multiSelect>
+                                </div>
+
+                                <div class="form-group">
+                                    <p><strong>11. Tag Report:</strong></p>
+                                    <p-multiSelect
+                                    [options]="tagReports"
+                                    [(ngModel)]="deviceTagReports"
+                                    placeholder="Select Tx Power">
+                                    </p-multiSelect>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- continue & back button -->
+                        <div class="row pt-4">
+                            <div class="col text-start">
+                                <button pButton label="Back" (click)="backClick()"></button>
+                            </div>
+                            <div class="col text-end">
+                                <p-button
+                                label="Continue"
+                                (onClick)="onStep5Continue()"
+                                [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length">
+                                </p-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- new add: test page 4 (edit operation configuration) -->
+                    <div *ngIf="activeIndex === 3" class="test-step step-6">
+                        <strong>Reader Operation</strong> <br>
+                        <div *ngFor="let row of readerSelectionSwitchRow; let i = index">
+                            <div class="card mb-2">
+                            <div class="card-header d-flex justify-content-between" (click)="toggleCollapseReaderSelectionSwitchRow(i)">
+                                <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
+                            </div>
+                            <div class="card-body" *ngIf="row.expanded">
+                                <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Switch Type:</strong> {{ row.switchType }}</p>
+                                    <p><strong>Name:</strong> {{ row.name }}</p>
+                                    <p><strong>IP Address:</strong>
+                                    <input [(ngModel)]="row.ip" class="form-control" />
+                                    </p>
+                                </div>
+                                <div class="col-md-8">
+                                    <table class="table table-sm">
+                                    <thead>
+                                        <tr><th>Port</th><th>Switch</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let port of row.ports">
+                                        <td>{{ port.number }}</td>
+                                        <td>
+                                            <select [(ngModel)]="port.reader" class="form-select">
+                                            <option [ngValue]="null">-- select switch --</option>
+                                            <option *ngFor="let reader of readers" [value]="reader.name">{{ reader.name }}</option>
+                                            </select>
+                                        </td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </div>
+                                </div>
                             </div>
                             </div>
                         </div>
 
-                        <!-- interference section -->
-                        <div class="section-block">
-                            <h4>Interference</h4>
-                            <div class="form-row">
-                            <div class="form-group">
-                                <p><strong>1. Choose Mode(s):</strong></p>
-                                <p-multiSelect
-                                [options]="modes"
-                                [(ngModel)]="interferenceModes"
-                                placeholder="Select Mode(s)">
-                                </p-multiSelect>
+                        <strong>Beam / VT</strong> <br>
+                        <div *ngFor="let row of readerSelectionSwitchRow; let i = index">
+                            <div class="card mb-2">
+                            <div class="card-header d-flex justify-content-between" (click)="toggleCollapseReaderSelectionSwitchRow(i)">
+                                <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
                             </div>
-
-                            <div class="form-group">
-                                <p><strong>2. Choose Tx Power:</strong></p>
-                                <p-multiSelect
-                                [options]="txPowers"
-                                [(ngModel)]="interferenceTxPowers"
-                                placeholder="Select Tx Power">
-                                </p-multiSelect>
-                            </div>
-
-                            <div class="form-group">
-                                <p><strong>3. Choose Channels:</strong></p>
-                                <p-multiSelect
-                                [options]="channels"
-                                [(ngModel)]="interferenceChannels"
-                                placeholder="Select Channels">
-                                </p-multiSelect>
+                            <div class="card-body" *ngIf="row.expanded">
+                                <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Switch Type:</strong> {{ row.switchType }}</p>
+                                    <p><strong>Name:</strong> {{ row.name }}</p>
+                                    <p><strong>IP Address:</strong>
+                                    <input [(ngModel)]="row.ip" class="form-control" />
+                                    </p>
+                                </div>
+                                <div class="col-md-8">
+                                    <table class="table table-sm">
+                                    <thead>
+                                        <tr><th>Port</th><th>Switch</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let port of row.ports">
+                                        <td>{{ port.number }}</td>
+                                        <td>
+                                            <select [(ngModel)]="port.reader" class="form-select">
+                                            <option [ngValue]="null">-- select switch --</option>
+                                            <option *ngFor="let reader of readers" [value]="reader.name">{{ reader.name }}</option>
+                                            </select>
+                                        </td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </div>
+                                </div>
                             </div>
                             </div>
                         </div>
 
-                        <!-- continue button -->
-                        <div class="text-end pt-4">
-                            <p-button
-                            label="Continue"
-                            icon="pi pi-chevron-right"
-                            (onClick)="onStep5Continue()"
-                            [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length
-                                    || !interferenceModes.length || !interferenceTxPowers.length || !interferenceChannels.length">
-                            </p-button>
+                        <strong>Data Capture</strong> <br>
+                        <div *ngFor="let row of readerSelectionSwitchRow; let i = index">
+                            <div class="card mb-2">
+                            <div class="card-header d-flex justify-content-between" (click)="toggleCollapseReaderSelectionSwitchRow(i)">
+                                <i class="pi" [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
+                            </div>
+                            <div class="card-body" *ngIf="row.expanded">
+                                <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Switch Type:</strong> {{ row.switchType }}</p>
+                                    <p><strong>Name:</strong> {{ row.name }}</p>
+                                    <p><strong>IP Address:</strong>
+                                    <input [(ngModel)]="row.ip" class="form-control" />
+                                    </p>
+                                </div>
+                                <div class="col-md-8">
+                                    <table class="table table-sm">
+                                    <thead>
+                                        <tr><th>Port</th><th>Switch</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let port of row.ports">
+                                        <td>{{ port.number }}</td>
+                                        <td>
+                                            <select [(ngModel)]="port.reader" class="form-select">
+                                            <option [ngValue]="null">-- select switch --</option>
+                                            <option *ngFor="let reader of readers" [value]="reader.name">{{ reader.name }}</option>
+                                            </select>
+                                        </td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- continue & back button     FIX THE CONTINUE CRITERIA BELOW -->
+                        <div class="row pt-4">
+                            <div class="col text-start">
+                                <button pButton label="Back" (click)="backClick()"></button>
+                            </div>
+                            <div class="col text-end">
+                                <p-button
+                                label="Continue"
+                                (onClick)="onStep5Continue()"
+                                [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length">
+                                </p-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- new add: test page 5 -->
+                    <div *ngIf="activeIndex === 4" class="row pt-4">
+                        <div class="col-md-4">
+                            <p><strong>Choose Report Type:</strong></p>
+                            <p-dropdown 
+                            [options]="fixtures" 
+                            [(ngModel)]="selectedFixture" 
+                            placeholder="Select Fixture">
+                            </p-dropdown>
+                        </div>
+
+                        <div class="col-md-4">
+                            <strong>Save Test as Profile:</strong>
+                        </div>
+
+                        <!-- continue & back button     FIX THE CONTINUE CRITERIA BELOW -->
+                        <div class="row pt-4">
+                            <div class="col text-start">
+                                <button pButton label="Back" (click)="backClick()"></button>
+                            </div>
+                            <div class="col text-end">
+                                <p-button
+                                label="Continue"
+                                (onClick)="onStep5Continue()"
+                                [disabled]="!deviceModes.length || !deviceTxPowers.length || !deviceChannels.length">
+                                </p-button>
+                            </div>
                         </div>
                     </div>
 
@@ -246,7 +471,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 0) && showFixtureList">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 20) && showFixtureList">
                     <form [formGroup]="fixtureForm">
                         <div class="row pt-4">
                             <div class="col-lg-6 px-5 pb-3 pt-4">

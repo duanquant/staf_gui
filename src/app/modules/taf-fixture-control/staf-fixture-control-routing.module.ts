@@ -22,7 +22,7 @@ const routes: Routes = [
   },
   {
     path: 'calendar/:fixtureId',
-    component: FixtureHistoryComponent,
+    component: ReservationCalendarComponent,
     canActivate: [AuthenticationGuard],
   },
 

@@ -17,7 +17,7 @@ export class ExecutorService {
     });
   }
   getFixtureList() {
-    return this.http.get(`${environment.baseUrl}/executor/api/fixtures_supported`);
+    return this.http.get(`${environment.baseUrl}/admin/api/fixtures`);
   }
   getSupportedTest(fixtureId: any) {
     return this.http.get(`${environment.baseUrl}/executor/api/tests_supported`, {
@@ -25,13 +25,13 @@ export class ExecutorService {
     });
   }
   getReader(testId: any, fixtureId: any) {
-    return this.http.get(`${environment.baseUrl}/executor/api/readers`, {
+    return this.http.get(`${environment.baseUrl}/admin/api/fixture_readers`, {
       'params': {'test': testId, 'fixture': fixtureId},
     });
   }
   getRegion(testId: any, readerId: any, fixtureId: any) {
-    return this.http.get(`${environment.baseUrl}/executor/api/regions`, {
-      'params': {'test': testId, 'reader': readerId, 'fixture': fixtureId},
+    return this.http.get(`${environment.baseUrl}/admin/api/regions`, {
+      // 'params': {'test': testId, 'reader': readerId, 'fixture': fixtureId},
     });
   }
   getRunName(data: any) {

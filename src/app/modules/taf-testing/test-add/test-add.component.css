@@ -37,3 +37,8 @@
   flex: 1;
   min-width: 250px;
 }
+
+.p-multiselect option {
+  max-width: 100px;
+  overflow: hidden !important;
+}

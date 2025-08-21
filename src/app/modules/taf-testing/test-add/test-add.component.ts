@@ -118,6 +118,9 @@ export class TestAddComponent implements OnInit {
   { id: 15, name: 'Gateway 15', ip: '192.168.0.15', interferer: true, enabled: false },
   ];
 
+  customInputEnabled: boolean = false;
+  customInput: string = "";
+
   // device
   deviceModes: string[] = [];
   deviceTxPowers: string[] = [];
@@ -131,22 +134,23 @@ export class TestAddComponent implements OnInit {
   deviceCaptureDurations: string[] = [];
   deviceTagReports: string[] = [];
 
-  // interferer
-  // interferenceModes: string[] = [];
-  // interferenceTxPowers: string[] = [];
-  // interferenceChannels: string[] = [];
-
   // dropdown options
   modes = ['Mode A', 'Mode B', 'Mode C'];
   txPowers = ['10.0dBm', '20.0dBm', '30.0dBm'];
   channels = ['EU1', 'EU2', 'JP', 'Hopping'];
-  inventoryTypes = ['EPC: {}', 'SRC: {}'];
+  inventoryTypes = [
+    'EPC: {SCC_CR: 3, SCC_PROTECTION: 2, SCC_ID: 3, SCC_CODE: 1}', 
+    'SRC: {SCC_CR: 2, SCC_PROTECTION: 2, SCC_ID: 0, SCC_CODE: 1}',
+    'ID16: {SCC_CR: 1, SCC_PROTECTION: 2, SCC_ID: 0, SCC_CODE: 1}',
+    'ID32: {SCC_CR: 0, SCC_PROTECTION: 2, SCC_ID: 0, SCC_CODE: 1}',
+    'FULL: {SCC_CR: 2, SCC_PROTECTION: 2, SCC_ID: 3, SCC_CODE: 1}',
+  ];
   searchTargets = ['inventory=6'];
   sessions = ['session=2'];
   qAlgos = ['AcquireModeConfig=0, AcquireTrackModeConfig=0, AcquireTerminateModeConfig=0'];
   rxFilterControls = ['Legacy'];
   beamConfigurations = ['8, 3, 4, 5'];
-  captureDurations = [];
+  captureDurations = null;
   tagReports = ['Cycle Time', 'Read Rate', 'True Positive'];
 
 
@@ -192,19 +196,11 @@ export class TestAddComponent implements OnInit {
     this.activeIndex++; 
   }
 
-  onStep5Continue() {
+  onGatewayConfigContinue() {
     if (
       this.deviceModes.length &&
       this.deviceTxPowers.length &&
-      this.deviceChannels.length &&
-      this.deviceInventoryTypes.length &&
-      this.deviceSearchTargets.length &&
-      this.deviceSessions.length &&
-      this.deviceQAlgos.length &&
-      this.deviceRXFilterControls.length &&
-      this.deviceBeamConfigurations.length &&
-      this.deviceCaptureDurations.length &&
-      this.deviceTagReports.length
+      this.deviceChannels.length
     ) {
       this.activeIndex++;
     } else {
@@ -222,21 +218,30 @@ export class TestAddComponent implements OnInit {
     name: `R80${i + 1}`,
     ip: ''
   }));
-  // reader selection switch
-  readerSelectionSwitchRow = Array.from({ length: 1 }, (_, i) => ({
-    location: i + 1,
-    switchType: 'SP4T',
-    name: `Switch-${i + 1}`,
-    ip: '',
-    expanded: false,
-    ports: Array.from({ length: 4 }, (_, j) => ({
-      number: j + 1,
-      reader: null
-    }))
+
+  // operation configuration sections
+  gatewayConfigRow1 = Array.from({ length: 1 }, (_, i) => ({
+    expanded: false
   }));
 
-  toggleCollapseReaderSelectionSwitchRow(index: number) {
-    this.readerSelectionSwitchRow[index].expanded = !this.readerSelectionSwitchRow[index].expanded;
+  toggleCollapseGatewayConfigRow1(index: number) {
+    this.gatewayConfigRow1[index].expanded = !this.gatewayConfigRow1[index].expanded;
+  }
+
+  gatewayConfigRow2 = Array.from({ length: 1 }, (_, i) => ({
+    expanded: false
+  }));
+
+  toggleCollapseGatewayConfigRow2(index: number) {
+    this.gatewayConfigRow2[index].expanded = !this.gatewayConfigRow2[index].expanded;
+  }
+
+  gatewayConfigRow3 = Array.from({ length: 1 }, (_, i) => ({
+    expanded: false
+  }));
+
+  toggleCollapseGatewayConfigRow3(index: number) {
+    this.gatewayConfigRow3[index].expanded = !this.gatewayConfigRow3[index].expanded;
   }
 
 
@@ -244,7 +249,7 @@ export class TestAddComponent implements OnInit {
 
 
 
-
+  // ORIGINAL BELOW
   getFixtures() {
     this.showFixtureList = false;
     this.loading = true;
@@ -253,7 +258,8 @@ export class TestAddComponent implements OnInit {
       .pipe(take(1))
       .subscribe({
         next: (data: any) => {
-          this.fixtureList = <any[]>data;
+          this.fixtureList = <any[]>data.data;
+          console.log(this.fixtureList)
           this.initializeForm(0);
           this.loading = false;
         },

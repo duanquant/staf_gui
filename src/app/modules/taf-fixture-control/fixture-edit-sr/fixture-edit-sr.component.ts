@@ -34,7 +34,7 @@ interface SwitchRow {
 
 export class FixtureEditSRComponent {
   fixtureName = '';
-  fixtureID = 3; // hardcoded
+  fixtureID = 1; // hardcoded
   
   fixture: {
     name: string;

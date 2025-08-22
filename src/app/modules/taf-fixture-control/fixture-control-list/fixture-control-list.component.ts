@@ -32,7 +32,7 @@ export class FixtureControlListComponent {
     } else if (fixtureName.includes('SR')) {
       return ['/fixture-control/edit-sr', fixtureName];
     } else {
-      return ['/fixture-control/edit-vt', fixtureName]; // fallback
+      return null; // fallback: do nothing
     }
 }
 

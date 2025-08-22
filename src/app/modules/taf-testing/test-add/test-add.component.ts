@@ -114,8 +114,6 @@ export class TestAddComponent implements OnInit {
   { id: 11, name: 'Gateway 11', ip: '192.168.0.11', interferer: false, enabled: false },
   { id: 12, name: 'Gateway 12', ip: '192.168.0.12', interferer: false, enabled: false },
   { id: 13, name: 'Gateway 13', ip: '192.168.0.13', interferer: false, enabled: false },
-  { id: 14, name: 'Gateway 14', ip: '192.168.0.14', interferer: false, enabled: false },
-  { id: 15, name: 'Gateway 15', ip: '192.168.0.15', interferer: true, enabled: false },
   ];
 
   customInputEnabled: boolean = false;

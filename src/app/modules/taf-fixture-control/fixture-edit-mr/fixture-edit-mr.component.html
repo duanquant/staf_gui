@@ -45,14 +45,30 @@
 
             <td>{{ reader.name }}</td>
 
-            <td>
-              <input type="text" [(ngModel)]="reader.ip" class="form-control" />
+            <td class="ip-cell">
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  type="text"
+                  class="form-control"
+                  [readonly]="!reader.isEditing"
+                  [(ngModel)]="reader.tempIp"
+                />
+                <button
+                  pButton
+                  type="button"
+                  class="p-button-rounded p-button-text"
+                  [disabled]="reader.saving"
+                  [icon]="reader.saving ? 'pi pi-spin pi-spinner' : (reader.isEditing ? 'pi pi-check' : 'pi pi-pencil')"
+                  (click)="reader.isEditing ? saveIp(reader) : startEditIp(reader)"
+                  title="{{ reader.isEditing ? 'Save' : 'Edit' }}"
+                ></button>
+              </div>
             </td>
           </tr>
 
           <!-- "no results" row -->
           <tr *ngIf="!filterReaders()?.length">
-            <td colspan="5" class="text-center text-muted">No gateways match your filters.</td>
+            <td colspan="5" class="text-center text-muted">No readers match your filters.</td>
           </tr>
         </tbody>
       </table>

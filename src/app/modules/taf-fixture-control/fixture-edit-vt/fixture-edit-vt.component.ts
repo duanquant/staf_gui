@@ -59,6 +59,19 @@ export class FixtureEditVTComponent {
       }
     });
   }
+  
+  handleFileUpload(event: any): void {
+    const file = event.target.files?.[0];
+    if (file) {
+      this.fixtureService.uploadTags(this.fixtureName, file).subscribe({
+        next: () => alert('Tag file uploaded successfully.'),
+        error: err => {
+          console.error('Upload failed:', err);
+          alert('Failed to upload tag file.');
+        }
+      });
+    }
+  }
 
   loadAllReaders(): void {
     this.fixtureService.getAllFixtureReaders().subscribe({
@@ -167,19 +180,6 @@ export class FixtureEditVTComponent {
         alert('Failed to save interferer status.');
       }
     });
-  }
-
-  handleFileUpload(event: any): void {
-    const file = event.target.files?.[0];
-    if (file) {
-      this.fixtureService.uploadTags(this.fixtureName, file).subscribe({
-        next: () => alert('Tag file uploaded successfully.'),
-        error: err => {
-          console.error('Upload failed:', err);
-          alert('Failed to upload tag file.');
-        }
-      });
-    }
   }
 
   goBack(): void {

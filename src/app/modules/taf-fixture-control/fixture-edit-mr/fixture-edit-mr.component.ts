@@ -52,7 +52,18 @@ export class FixtureEditMRComponent {
   selectedRegion = '';
   searchQuery = '';
   regions: string[] = [];
-  readersTable: any[] = [];
+
+  readersTable: Array<{
+    id: number;                 // fixture_reader.id
+    regions: string[];
+    location: number | null;
+    name: string;
+    ip: string;                 // persisted IP
+    // IP editing state
+    tempIp: string;
+    isEditing: boolean;
+    saving: boolean;
+  }> = [];
 
   // dropdown options used in RFSW tab
   readers: ReaderOption[] = [];
@@ -98,7 +109,7 @@ export class FixtureEditMRComponent {
     const file = event.target.files[0];
     if (file) {
       console.log('File uploaded:', file.name);
-      // handle upload logic
+      // handle upload logic FIX LATER
     }
   }
 
@@ -126,13 +137,18 @@ export class FixtureEditMRComponent {
         this.readers = items;
 
         // for readers tab table
-        this.readersTable = items.map(i => ({
-          id: i.fixtureReaderId,
-          regions: i.regions,
-          location: i['location'],
-          name: i.name,
-          ip: i.ip,
-        }));
+        this.readersTable = items.map((i) => ({
+            id: i.fixtureReaderId,
+            regions: i.regions,
+            location: i.location,
+            name: i.name,
+            ip: i.ip,
+            // IP edit state
+            tempIp: i.ip,
+            isEditing: false,
+            saving: false,
+          }));
+        
         this.makeRegionList();
       },
       error: err => console.error('Failed to load readers:', err)
@@ -145,6 +161,38 @@ export class FixtureEditMRComponent {
       (!this.selectedRegion || (g.regions || []).includes(this.selectedRegion)) &&
       (!q || (g.name || '').toLowerCase().includes(q))
     );
+  }
+
+  startEditIp(row: any) {
+    row.tempIp = row.ip;
+    row.isEditing = true;
+  }
+
+  saveIp(row: any) {
+    // normalize + short-circuit if unchanged
+    const newIp = (row.tempIp || '').trim();
+    if (newIp === row.ip) {
+      row.isEditing = false;
+      return;
+    }
+
+    row.saving = true;
+    console.log(row.id, newIp);
+    this.fixtureService.updateFixtureReader(row.id, { hostaddress: newIp }).subscribe({
+      next: () => {
+        row.ip = newIp;
+        row.isEditing = false;
+        row.saving = false;
+      },
+      error: (err) => {
+        console.error('Failed to save IP:', err);
+        // revert
+        row.tempIp = row.ip;
+        row.isEditing = false;
+        row.saving = false;
+        alert('Failed to save IP address.');
+      }
+    });
   }
 
   // RFSW tab

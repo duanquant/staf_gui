@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FixtureControlService } from 'src/app/services/fixture-control.service';
 
 @Component({
-  selector: 'app-fixture-edit',
+  selector: 'staf-fixture-edit-vt',
   templateUrl: './fixture-edit-vt.component.html',
   styleUrls: ['./fixture-edit-vt.component.css']
 })

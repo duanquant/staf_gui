@@ -10,11 +10,14 @@ import { FixtureEditMRComponent } from './fixture-edit-mr/fixture-edit-mr.compon
 import { FixtureEditSRComponent } from './fixture-edit-sr/fixture-edit-sr.component';
 
 const routes: Routes = [
+  // landing page: fixture control page home:
   {
     path: '',
     component: FixtureControlListComponent,
     canActivate: [AuthenticationGuard],
   },
+
+  // fixture availability
   {
     path: 'history/:fixtureId',
     component: FixtureHistoryComponent,
@@ -26,12 +29,7 @@ const routes: Routes = [
     canActivate: [AuthenticationGuard],
   },
 
-  // new add:
-  {
-    path: '',
-    component: FixtureControlListComponent,
-    canActivate: [AuthenticationGuard],
-  },
+  // fixture details
   {
     path: 'edit-vt/:name',
     component: FixtureEditVTComponent,
@@ -47,8 +45,6 @@ const routes: Routes = [
     component: FixtureEditSRComponent,
     canActivate: [AuthenticationGuard],
   },
-
-  
 
 ];
 

@@ -11,11 +11,13 @@ export interface TestModel {
   regionId?: string;
   regionName?: string;
   runName?: string;
-  runComment?: string;
+  runComment?: string; // JSON format string
   rfModeId?: string;
   rfModeName?: string;
   channelId?: string;
   channelName?: string;
+  gateWayId?: number[];
+  gateWayName?: string;
   powerId?: string;
   powerName?: string;
   timesId?: string;
@@ -24,11 +26,25 @@ export interface TestModel {
   blfName?: string;
   versionId?: string;
   versionName?: string;
-  testOverride?: boolean;
-  debug_mode?: boolean;
   is_saved?: boolean;
   profile_name?: string;
   autoReserve?: boolean;
   reservationId?: null;
   rfrLogLevel?: string;
+  customInputEnabled?: boolean;
+  inventoryTypes?: string[];
+  inventoryTypesName?: string;
+  searchTargets?: string[];
+  searchTargetsName?: string;
+  sessions?: string[];
+  sessionsName?: string;
+  qAlgos?: string[];
+  qAlgosName?: string;
+  rxFilterControls?: string[];
+  rxFilterControlsName?: string;
+  beamConfigurations?: string[];
+  beamConfigurationsName?: string;
+  captureDurations?: number;
+  tagReports?: string[];
+  tagReportsName?: string;
 }

@@ -12,7 +12,7 @@ export class ExecutorService {
   constructor(private http: HttpClient) {}
 
   getProfileDetails(profile_name: string) {
-    return this.http.get(`${environment.baseUrl}/staf_runner/profile_view`, {
+    return this.http.get(`${environment.baseUrl}/taf_runner/profile_view`, {
       'params': {'profile_name': profile_name},
     });
   }
@@ -25,13 +25,13 @@ export class ExecutorService {
     });
   }
   getReader(testId: any, fixtureId: any) {
-    return this.http.get(`${environment.baseUrl}/admin/api/fixture_readers`, {
+    return this.http.get(`${environment.baseUrl}/executor/api/readers`, {
       'params': {'test': testId, 'fixture': fixtureId},
     });
   }
   getRegion(testId: any, readerId: any, fixtureId: any) {
-    return this.http.get(`${environment.baseUrl}/admin/api/regions`, {
-      // 'params': {'test': testId, 'reader': readerId, 'fixture': fixtureId},
+    return this.http.get(`${environment.baseUrl}/executor/api/regions`, {
+      'params': {'test': testId, 'reader': readerId, 'fixture': fixtureId},
     });
   }
   getRunName(data: any) {
@@ -75,7 +75,7 @@ export class ExecutorService {
   }
   createRun(testData: TestModel, test_overrides: any) {
     const payload = this.setTestData(testData, test_overrides);
-    return this.http.post(`${environment.baseUrl}/staf_runner/run`, payload);
+    return this.http.post(`${environment.baseUrl}/taf_runner/run`, payload);
   }
   setTestData(data: TestModel, test_overrides: any) {
     return {
@@ -93,7 +93,6 @@ export class ExecutorService {
       'fw_version': data.versionId,
       'comments': data.runComment ? data.runComment : '',
       'reader': data.readerId,
-      'debug_mode': data.debug_mode,
       'is_saved': data.is_saved,
       'profile_name': data.profile_name,
       'reservation_id': data.reservationId,
@@ -116,18 +115,6 @@ export class ExecutorService {
     return arr;
   }
 
-  formatTestOverrides(form: FormGroup, list: any) {
-    const arr: any = [];
-    list.forEach((data: any) => {
-      arr.push({
-        key: data.key,
-        value: form.controls[data.key].value,
-        label: data.label,
-      });
-    });
-    return arr;
-  }
-
   isEmpty(arr: any) {
     if (arr.length && arr[0].items.length) {
       return arr;
@@ -146,10 +133,10 @@ export class ExecutorService {
     });
   }
   testSuiteRun(data: any) {
-    return this.http.post(`${environment.baseUrl}/staf_runner/test_suit`, data);
+    return this.http.post(`${environment.baseUrl}/taf_runner/test_suit`, data);
   }
   testSuiteLog(id: any) {
-    return this.http.get(`${environment.baseUrl}/staf_runner/test_suit`, {
+    return this.http.get(`${environment.baseUrl}/taf_runner/test_suit`, {
       'params': {'suit_id': id},
     });
   }

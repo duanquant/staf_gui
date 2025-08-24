@@ -8,446 +8,194 @@
                     </div>
                 </div>
                 <div class="col-lg-12  px-5 pb-5 pt-4 mt-3 mb-5 add-test-sub-category">
-
-                    <!-- new add: test page 1 -->
-                    <div *ngIf="activeIndex == 0" class="row pt-4">
-                        <h3>New Test Run</h3> <br><br>
-
-                        <div class="col-md-4">
-                            <p><strong>1. Fixture:</strong></p>
-                            <p-dropdown [options]="fixtures" [(ngModel)]="selectedFixture" placeholder="Select Fixture">
-                            </p-dropdown>
-                        </div>
-
-                        <div class="col-md-4">
-                            <p><strong>2. Supporting Test:</strong></p>
-                            <p-dropdown [options]="supportingTests" [(ngModel)]="selectedSupportingTest"
-                                placeholder="Select Test">
-                            </p-dropdown>
-                        </div>
-
-                        <div class="col-md-4">
-                            <p><strong>3. Region:</strong></p>
-                            <p-dropdown [options]="regions" [(ngModel)]="selectedRegion" placeholder="Select Region">
-                            </p-dropdown>
-                        </div>
-
-                        <div class="col-12 text-end pt-4">
-                            <p-button label="Continue" (onClick)="nextClick()"
-                                [disabled]="!selectedFixture || !selectedSupportingTest || !selectedRegion">
-                            </p-button>
-                        </div>
+                    <div *ngIf="activeIndex == 0" class="pt-4 div-info">
+                        <p>Select a Fixture to continue.</p>
                     </div>
-
-
-                    <!-- new add: test page 2 (gateway table) -->
-                    <div *ngIf="activeIndex == 1" class="row pt-4">
-                        <div class="gateway-table">
-                            <h3>Choose Gateway:</h3>
-                            <br>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>ON/OFF</th>
-                                        <th>Gateway</th>
-                                        <th>IP Address</th>
-                                        <th>Interferer</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let g of gateways">
-                                        <td>
-                                            <p-inputSwitch [(ngModel)]="g.enabled"></p-inputSwitch>
-                                        </td>
-                                        <td>{{ g.name }}</td>
-                                        <td>{{ g.ip }}</td>
-                                        <td>{{ g.interferer ? 'YES' : 'NO' }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <br>
-                        </div>
-
-                        <div class="row pt-4">
-                            <div class="col text-start">
-                                <button pButton label="Back" (click)="backClick()"></button>
-                            </div>
-                            <div class="col text-end">
-                                <button pButton label="Continue" (click)="onGatewayContinue()"></button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- new add: test page 3 -->
-                    <div *ngIf="activeIndex === 2" class="row pt-4">
-                        <h3>Device Configuration</h3>
-
-                        <!-- toggle for input reader configuration (json format only), IN PROGRESS -->
-                        <div class="align-items-center">
-                            <br>
-                            <p-inputSwitch [(ngModel)]="customInputEnabled"></p-inputSwitch>
-                            <span class="ms-2">Input custom data (JSON format only) for gateway configuration</span>
-
-                            <!-- show input only when toggle is ON -->
-                            <div class="row mt-3" *ngIf="customInputEnabled">
-                                <div>
-                                    <textarea [(ngModel)]="customInput"
-                                        placeholder="Custom Input Reader Configuration (JSON)"
-                                        class="w-100 form-control" rows="6">
-                                    </textarea>
-
-                                    <!-- validation messages-->
-                                    <small class="p-error input-error" *ngIf="!customInput">
-                                        Reader configuration input (JSON format only) is required
-                                    </small>
-                                    <small class="p-error" *ngIf="customInput.trim() === '' && customInput !== ''">
-                                        <span>Empty white space not allowed.</span><br>
-                                        Please use a different name.
-                                    </small>
-                                </div>
-                            </div>
-
-                            <!-- ahow this when toggle is OFF -->
-                            <div class="row mt-3" *ngIf="!customInputEnabled">
-
-                                <!-- working device section (including interference) -->
-                                <div class="section-block">
-                                    <br>
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <p><strong>1. Mode(s):</strong></p>
-                                            <p-multiSelect class="fixed-ms" [options]="modes" [(ngModel)]="deviceModes"
-                                                placeholder="Select Mode(s)"
-                                                [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                            </p-multiSelect>
-                                        </div>
-
-                                        <div class="form-group">
-                                            <p><strong>2. Tx Power:</strong></p>
-                                            <p-multiSelect class="fixed-ms" [options]="txPowers"
-                                                [(ngModel)]="deviceTxPowers" placeholder="Select Tx Power"
-                                                [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                            </p-multiSelect>
-                                        </div>
-
-                                        <div class="form-group">
-                                            <p><strong>3. Channels:</strong></p>
-                                            <p-multiSelect class="fixed-ms" [options]="channels"
-                                                [(ngModel)]="deviceChannels" placeholder="Select Channels"
-                                                [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                            </p-multiSelect>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- row 2 -->
-                                <strong>Inventories</strong>
-                                <div *ngFor="let row of gatewayConfigRow1; let i = index">
-                                    <div class="card mb-2">
-                                        <div class="card-header d-flex justify-content-between"
-                                            (click)="toggleCollapseGatewayConfigRow1(i)">
-                                            <i class="pi"
-                                                [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
-                                        </div>
-                                        <div class="card-body" *ngIf="row.expanded">
-                                            <div class="section-block">
-                                                <div class="form-row">
-                                                    <div class="form-group">
-                                                        <p><strong>4. Inventory Type:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="inventoryTypes"
-                                                            [(ngModel)]="deviceInventoryTypes"
-                                                            placeholder="Select Inventory Type"
-                                                            [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                                        </p-multiSelect>
-                                                    </div>
-
-                                                    <div class="form-group">
-                                                        <p><strong>5. Search Target:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="searchTargets"
-                                                            [(ngModel)]="deviceSearchTargets"
-                                                            placeholder="Select Search Target"
-                                                            [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                                        </p-multiSelect>
-                                                    </div>
-
-                                                    <div class="form-group">
-                                                        <p><strong>6. Session:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="sessions"
-                                                            [(ngModel)]="deviceSessions" placeholder="Select Session"
-                                                            [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                                        </p-multiSelect>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <br><br><br>
-
-                                <!-- row 3 -->
-                                <strong>Q-Algo, Gain & Filter, Antenna</strong>
-                                <div *ngFor="let row of gatewayConfigRow2; let i = index">
-                                    <div class="card mb-2">
-                                        <div class="card-header d-flex justify-content-between"
-                                            (click)="toggleCollapseGatewayConfigRow2(i)">
-                                            <i class="pi"
-                                                [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
-                                        </div>
-                                        <div class="card-body" *ngIf="row.expanded">
-                                            <div class="section-block">
-                                                <div class="form-row">
-                                                    <div class="form-group">
-                                                        <p><strong>7. Q-Algo:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="qAlgos"
-                                                            [(ngModel)]="deviceQAlgos" placeholder="Select qAlfo"
-                                                            [panelStyle]="{ width: '180px', maxHeight: '240px' }">
-                                                        </p-multiSelect>
-                                                    </div>
-
-                                                    <div class="form-group">
-                                                        <p><strong>8. rxFilterControl:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="rxFilterControls"
-                                                            [(ngModel)]="deviceRXFilterControls"
-                                                            placeholder="Select rxFilterControl"
-                                                            [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                                        </p-multiSelect>
-                                                    </div>
-
-                                                    <div class="form-group">
-                                                        <p><strong>9. Beam Configuration:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="beamConfigurations"
-                                                            [(ngModel)]="deviceBeamConfigurations"
-                                                            placeholder="Select Beam Configuration"
-                                                            [panelStyle]="{ width: '280px', maxHeight: '240px' }">
-                                                        </p-multiSelect>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <br><br><br>
-
-                                <!-- row 4 -->
-                                <strong>Data Capture</strong> <br>
-                                <div *ngFor="let row of gatewayConfigRow3; let i = index">
-                                    <div class="card mb-2">
-                                        <div class="card-header d-flex justify-content-between"
-                                            (click)="toggleCollapseGatewayConfigRow3(i)">
-                                            <i class="pi"
-                                                [ngClass]="{ 'pi-chevron-down': row.expanded, 'pi-chevron-right': !row.expanded }"></i>
-                                        </div>
-                                        <div class="card-body" *ngIf="row.expanded">
-                                            <div class="section-block">
-                                                <div class="form-row">
-                                                    <div class="form-group">
-                                                        <p><strong>10. Capture Duration:</strong></p>
-                                                        <input type="number" class="form-control"
-                                                            [(ngModel)]="deviceCaptureDurations"
-                                                            placeholder="Enter Seconds" min="0" />
-                                                    </div>
-
-                                                    <div class="form-group">
-                                                        <p><strong>11. Tag Report:</strong></p>
-                                                        <p-multiSelect class="fixed-ms" [options]="tagReports"
-                                                            [(ngModel)]="deviceTagReports"
-                                                            placeholder="Select Tag Reports">
-                                                        </p-multiSelect>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="align-items-center">
-                            <br>
-                            <p-inputSwitch formControlName="testSave"
-                                (onChange)="onTestSaveChange($event)"></p-inputSwitch>
-                            Save this test as a Profile
-                            <div class="row" *ngIf="testDetails.is_saved">
-                                <div>
-                                    <input type="text" placeholder="Profile name" class="w-100 form-control" pInputText
-                                        formControlName="profileName" [ngClass]="{'invalid-field':channelForm.get('profileName')?.touched &&
-                                                channelForm.get('profileName')?.hasError('required')}">
-                                    <small class="p-error name-error" *ngIf="channelForm.get('profileName')?.touched &&
-                                                    channelForm.get('profileName')?.hasError('required')">
-                                        Profile name is required
-                                    </small>
-                                    <small class="p-error" *ngIf="channelForm.get('profileName')?.touched &&
-                                                    !validProfileName">
-                                        <span>{{validProfileNameMsg}}</span><br> Please use a
-                                        different name.
-                                    </small>
-                                    <small class="p-error" *ngIf="channelForm.get('profileName')?.hasError('pattern')">
-                                        <span>Empty white space not allowed.</span><br> Please use a
-                                        different name.
-                                    </small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <br>
-
-                        <!-- continue & back button -->
-                        <div class="row pt-4">
-                            <div class="col text-start">
-                                <button pButton label="Back" (click)="backClick()"></button>
-                            </div>
-                            <div class="col text-end">
-                                <p-button label="Continue" (onClick)="onGatewayConfigContinue()">
-                                </p-button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- new add: test page 4 -->
-                    <div *ngIf="activeIndex === 3" class="row pt-4">
-                        <h3>title</h3>
-
-                        <!-- reservation, schedule -->
-                         
-
-                        <!-- continue & back button -->
-                        <div class="row pt-4">
-                            <div class="col text-start">
-                                <button pButton label="Back" (click)="backClick()"></button>
-                            </div>
-                            <div class="col text-end">
-                                <p-button label="Continue" (onClick)="onGatewayConfigContinue()">
-                                </p-button>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-
-                    <!-- ORIGINAL BELOW (edited active indexes by +20)-->
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
-                        <div class="col-lg-6" *ngIf="activeIndex > 20">
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                        <div class="col-lg-6"  *ngIf="activeIndex > 0">
                             <label class="mb-2">Selected Fixture</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.fixtureName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.fixtureName" [disabled]="true">
                         </div>
-                        <div class="col-lg-6" *ngIf="activeIndex > 20">
+                        <div class="col-lg-6"  *ngIf="activeIndex > 0">
                             <label class="mb-2">Selected Test</label>
-                            <input type="text" class="w-100 form-control" pInputText
-                                [value]="testDetails.supportedTestName" [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.supportedTestName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
-                        <div class="col-lg-6" *ngIf="activeIndex > 20">
+                    <div class="row mt-2"  *ngIf="activeIndex > 0">
+                        <div class="col-lg-6" *ngIf="activeIndex > 0">
                             <label class="mb-2">Selected Reader</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerName" [disabled]="true">
                             <!-- <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerGroup+','+testDetails.readerName" [disabled]="true">  -->
                         </div>
-                        <div class="col-lg-6" *ngIf="activeIndex > 20">
+                        <div class="col-lg-6" *ngIf="activeIndex > 0">
                             <label class="mb-2">Selected Region</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.regionName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.regionName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
-                        <div class="col-lg-6" *ngIf="activeIndex > 21">
+                    <div class="row mt-2"  *ngIf="activeIndex > 0">
+                
+                        <div class="col-lg-12" *ngIf="activeIndex > 0">
+                            <label class="mb-2">Selected Gateways</label>
+                            <div class="selected-gateways-table-container" style="background-color: #f8f9fa; border: 1px solid #ced4da; border-radius: 0.375rem; padding: 0.75rem;">
+                                <table class="table table-sm table-borderless mb-0" *ngIf="getSelectedGateways().length > 0; else noGateways">
+                                    <thead>
+                                        <tr>
+                                            <th width="30%">Name</th>
+                                            <th width="30%">IP Address</th>
+                                            <th width="20%">Interferer</th>
+                                            <th width="20%">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let gateway of getSelectedGateways()">
+                                            <td>{{ gateway.name }}</td>
+                                            <td>{{ gateway.ip }}</td>
+                                            <td>
+                                                <span class="badge badge-sm" 
+                                                      [class.bg-warning]="gateway.interferer" 
+                                                      [class.bg-success]="!gateway.interferer">
+                                                    {{ gateway.interferer ? 'Yes' : 'No' }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-sm" 
+                                                      [class.bg-success]="gateway.enabled" 
+                                                      [class.bg-secondary]="!gateway.enabled">
+                                                    {{ gateway.enabled ? 'Enabled' : 'Disabled' }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <ng-template #noGateways>
+                                    <span class="text-muted">No gateways selected</span>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                        <div class="col-lg-6" *ngIf="activeIndex > 1 && !customInputEnabled">
                             <label class="mb-2">Selected RF Modes</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.rfModeName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.rfModeName" [disabled]="true">
                             <!-- <textarea class="w-100 form-control" [rows]="2" pInputTextarea [disabled]="true">{{testDetails.rfModeName}}</textarea> -->
                         </div>
-                        <div class="col-lg-6" *ngIf="activeIndex > 21">
+                        <div class="col-lg-6" *ngIf="activeIndex > 1 && !customInputEnabled">
                             <label class="mb-2">Selected Channels</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.channelName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.channelName" [disabled]="true">
                             <!-- <textarea class="w-100 form-control" [rows]="2" pInputTextarea [disabled]="true">{{testDetails.channelName}}</textarea> -->
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
-                        <div class="col-lg-6" *ngIf="activeIndex > 21">
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                        <div class="col-lg-6" *ngIf="activeIndex > 1 && !customInputEnabled">
                             <label class="mb-2">Selected Tx Powers (dBm)</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.powerName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.powerName" [disabled]="true">
                         </div>
                         <!-- <div class="col-lg-6" *ngIf="activeIndex > 5">
                             <label class="mb-2">Selected FW Version</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.versionName" [disabled]="true">
                         </div> -->
-                        <div class="col-lg-6" *ngIf="testDetails.timesName && activeIndex > 21">
+                        <div class="col-lg-6" *ngIf="testDetails.timesName && activeIndex > 1 && !customInputEnabled">
                             <label class="mb-2">Selected T1 Times</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.timesName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.timesName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
-                        <div class="col-lg-6" *ngIf="testDetails.blfName && activeIndex > 21">
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                        <div class="col-lg-6" *ngIf="testDetails.blfName && activeIndex > 1 && !customInputEnabled">
                             <label class="mb-2">Selected BLF Errors</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.blfName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.blfName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row" *ngIf="activeIndex > 20">
-                        <div class="col-lg-12 align-items-center px-5 pt-4"
-                            *ngIf="activeIndex > 4 && testDetails.debug_mode">
-                            <div class="row">
-                                <div class="col-lg-6 px-2 pb-1 pt-1">
-                                    <label class="mb-2">Selected Log Level</label>
-                                    <input type="text" class="w-100 form-control" pInputText
-                                        [value]="testDetails.rfrLogLevel" [disabled]="true">
-                                </div>
-                            </div>
-                            <div class="row" *ngFor="let testDefault of testRawdata.test_overrides_raw_data">
-                                <div class="col-lg-6 px-2 pb-1 pt-1">
-                                    <input type="text" class="w-100 form-control" pInputText [value]="testDefault.value"
-                                        [disabled]="true">
-                                </div>
-                                <div class="col-lg-6 pt-2">{{testDefault.label}}</div>
-                            </div>
+                    <div class="row mt-2" *ngIf="activeIndex > 1">
+                        <div class="col-lg-4" *ngIf="testDetails.inventoryTypesName && !customInputEnabled">
+                            <label class="mb-2">Selected Inventory Types</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.inventoryTypesName" [disabled]="true">
+                        </div>
+                        <div class="col-lg-4" *ngIf="testDetails.searchTargetsName && !customInputEnabled">
+                            <label class="mb-2">Selected Search Targets</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.searchTargetsName" [disabled]="true">
+                        </div>
+                        <div class="col-lg-4" *ngIf="testDetails.sessionsName && !customInputEnabled">
+                            <label class="mb-2">Selected Sessions</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.sessionsName" [disabled]="true">
                         </div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
-                        <div class="col-lg-12" *ngIf="testDetails.is_saved && activeIndex > 21">
+                    <div class="row mt-2" *ngIf="activeIndex > 1">
+                        <div class="col-lg-4" *ngIf="testDetails.qAlgosName && !customInputEnabled">
+                            <label class="mb-2">Selected Q Algorithms</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.qAlgosName" [disabled]="true">
+                        </div>
+                        <div class="col-lg-4" *ngIf="testDetails.rxFilterControlsName && !customInputEnabled">
+                            <label class="mb-2">Selected RX Filter Controls</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.rxFilterControlsName" [disabled]="true">
+                        </div>
+                        <div class="col-lg-4" *ngIf="testDetails.beamConfigurationsName && !customInputEnabled">
+                            <label class="mb-2">Selected Beam Configurations</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.beamConfigurationsName" [disabled]="true">
+                        </div>
+                    </div>
+                    <div class="row mt-2" *ngIf="activeIndex > 1">
+                        <div class="col-lg-6" *ngIf="testDetails.captureDurations && !customInputEnabled">
+                            <label class="mb-2">Selected Capture Durations</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.captureDurations" [disabled]="true">
+                        </div>
+                        <div class="col-lg-6" *ngIf="testDetails.tagReportsName && !customInputEnabled">
+                            <label class="mb-2">Selected Tag Reports</label>
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.tagReportsName" [disabled]="true">
+                        </div>
+                    </div>
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                        <div class="col-lg-12" *ngIf="testDetails.is_saved && activeIndex > 1">
                             <label class="mb-2">Profile Name</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.profile_name"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.profile_name" [disabled]="true">
                         </div>
                         <div class="col-lg-12"></div>
                     </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 20">
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
                         <div class="col-lg-12" *ngIf="activeIndex > 2">
                             <label for="runName" class="mb-2">Run Name</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.runName"
-                                [disabled]="true">
+                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.runName" [disabled]="true">
+                        </div>
+                    </div>
+                    <div class="row mt-2" *ngIf="activeIndex > 0">
+                        <div class="col-lg-12" *ngIf="activeIndex > 1 && testDetails.runComment && customInputEnabled">
+                            <label class="mb-2">Run Comments (JSON)</label>
+                            <textarea class="w-100 form-control font-monospace" [rows]="3" 
+                                      [value]="testDetails.runComment" [disabled]="true" 
+                                      style="resize: none; background-color: #f8f9fa;"></textarea>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category"
-                    *ngIf="(activeIndex == 20) && showFixtureList">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 0) && showFixtureList">
                     <form [formGroup]="fixtureForm">
                         <div class="row pt-4">
                             <div class="col-lg-6 px-5 pb-3 pt-4">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <label for="fixtureId" class="mb-2">Select Fixture<span
-                                                class="text-danger">*</span></label>
-                                        <p-dropdown id="fixtureId" placeholder="Select Fixture"
-                                            styleClass="p-mb-2 p-mb-md-0 w-100" emptyFilterMessage="Not found"
-                                            [group]="true" [options]="fixtureList" optionValue="id" optionLabel="name"
-                                            formControlName="fixtureId" [(ngModel)]="selectedFixtureId"
-                                            (ngModelChange)="getSupportedTestList()" [ngClass]="{'invalid-field':fixtureForm.get('fixtureId')?.touched &&
+                                        <label for="fixtureId" class="mb-2">Select Fixture<span class="text-danger">*</span></label>
+                                        <p-dropdown
+                                        id="fixtureId"
+                                        placeholder="Select Fixture"
+                                        styleClass="p-mb-2 p-mb-md-0 w-100"
+                                        emptyFilterMessage="Not found"
+                                        [options]="fixtureList"
+                                        optionValue="id" optionLabel="name"
+                                        formControlName="fixtureId"
+                                        [(ngModel)]="selectedFixtureId"
+                                        (ngModelChange)="getSupportedTestList()"
+                                        [ngClass]="{'invalid-field':fixtureForm.get('fixtureId')?.touched &&
                                         fixtureForm.get('fixtureId')?.hasError('required')}"
-                                            (onChange)="resetSupportedTestFields()">
-                                            <ng-template let-group pTemplate="group">
-                                                <div class="flex align-items-center">
-                                                    <span>{{group.value}}</span>
-                                                </div>
-                                            </ng-template>
+                                        (onChange)="resetSupportedTestFields()"
+                                        >
+                                        <ng-template let-group pTemplate="group">
+                                            <div class="flex align-items-center">
+                                                <span>{{group.value}}</span>
+                                            </div>
+                                        </ng-template>
                                         </p-dropdown>
-                                        <small class="p-error" *ngIf="fixtureForm.get('fixtureId')?.touched &&
+                                        <small
+                                        class="p-error" *ngIf="fixtureForm.get('fixtureId')?.touched &&
                                         fixtureForm.get('fixtureId')?.hasError('required')">
-                                            Fixture is required
+                                        Fixture is required
                                         </small>
                                     </div>
                                 </div>
@@ -455,26 +203,28 @@
                             <div class="col-lg-6 px-5 pb-3 pt-4">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <label for="supportedTestId" class="mb-2">Supported Test<span
-                                                class="text-danger">*</span></label>
-                                        <p-cascadeSelect id="supportedTestId" name="supportedTestId"
-                                            placeholder="Select Supported Test" styleClass="p-mb-2 p-mb-md-0 w-100"
-                                            emptyFilterMessage="Not found" [options]="supportedTestList"
-                                            optionValue="key" optionLabel="label" formControlName="supportedTestId"
-                                            [(ngModel)]="selectedSupportedTestId" (ngModelChange)="getReaderList()"
+                                        <label for="supportedTestId" class="mb-2">Supported Test<span class="text-danger">*</span></label>
+                                        <p-dropdown
+                                            id="supportedTestId" name="supportedTestId"
+                                            placeholder="Select Supported Test"
+                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                            emptyFilterMessage="Not found"
+                                            [options]="supportedTestList"
+                                            optionValue="id" optionLabel="name"
+                                            formControlName="supportedTestId"
+                                            [(ngModel)]="selectedSupportedTestId"
+                                            (ngModelChange)="getRegionList()"
                                             [ngClass]="{'invalid-field':fixtureForm.get('supportedTestId')?.touched &&
                                             fixtureForm.get('supportedTestId')?.hasError('required')}"
-                                            (onChange)="resetReaderFields()" optionGroupLabel="value"
-                                            optionGroupValue="id" [optionGroupChildren]="['items']">
-                                            <ng-template pTemplate="option" let-option>
-                                                <div class="test-item">
-                                                    <span>{{option.value || option.label}}</span>
-                                                    <i *ngIf="option.description"
-                                                        class="fa-solid fa-circle-question float:right;"
-                                                        pTooltip="{{option.description}}" tooltipPosition="top"></i>
-                                                </div>
-                                            </ng-template>
-                                        </p-cascadeSelect>
+                                            (onChange)="resetRegionFields()"
+                                            >
+                                            <ng-template let-group pTemplate="group">
+                                            <div class="flex align-items-center">
+                                                <span>{{group.value}}</span>
+                                            </div>
+                                        </ng-template>
+                                        
+                                        </p-dropdown>
                                         <!-- <small
                                             class="p-error" *ngIf="fixtureForm.touched &&
                                             fixtureForm.get('supportedTestId')?.hasError('required')">
@@ -486,15 +236,48 @@
                             <div class="col-lg-6 px-5 pb-3 pt-4">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <label for="readerId" class="mb-2">Reader Model/SKU<span
-                                                class="text-danger">*</span></label>
-                                        <p-dropdown id="readerId" placeholder="Select Reader Model/SKU"
-                                            styleClass="p-mb-2 p-mb-md-0 w-100" emptyFilterMessage="Not found"
-                                            [group]="true" [options]="readerList" optionValue="key" optionLabel="label"
-                                            formControlName="readerId" [(ngModel)]="selectedReaderId"
-                                            (ngModelChange)="getRegionList()" [ngClass]="{'invalid-field':fixtureForm.get('readerId')?.touched &&
+                                        <label for="regionId" class="mb-2">Region<span class="text-danger">*</span></label>
+                                        <p-dropdown
+                                            id="regionId"
+                                            placeholder="Select Region"
+                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                            emptyFilterMessage="Not found"
+                                            [options]="regionList"
+                                            optionValue="id" optionLabel="name"
+                                            formControlName="regionId"
+                                            [(ngModel)]="selectedRegionId"
+                                            [ngClass]="{'invalid-field':fixtureForm.get('regionId')?.touched &&
+                                            fixtureForm.get('regionId')?.hasError('required')}"
+                                            (onChange)="resetFields()"
+                                            >
+                                        </p-dropdown>
+                                        <!-- <small
+                                            class="p-error" *ngIf="fixtureForm.get('regionId')?.touched &&
+                                            fixtureForm.get('regionId')?.hasError('required')">
+                                            Region is required
+                                        </small> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 px-5 pb-3 pt-4">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-12">
+                                        <label for="readerId" class="mb-2">Reader Model/SKU<span class="text-danger">*</span></label>
+                                        <p-dropdown
+                                            id="readerId"
+                                            placeholder="Select Reader Model/SKU"
+                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                            emptyFilterMessage="Not found"
+                                            [group]="true"
+                                            [options]="readerList"
+                                            optionValue="key" optionLabel="label"
+                                            formControlName="readerId"
+                                            [(ngModel)]="selectedReaderId"
+                                            (ngModelChange)="getRegionList()"
+                                            [ngClass]="{'invalid-field':fixtureForm.get('readerId')?.touched &&
                                             fixtureForm.get('readerId')?.hasError('required')}"
-                                            (onChange)="resetRegionFields()">
+                                            (onChange)="resetRegionFields()"
+                                            >
                                             <ng-template let-group pTemplate="group">
                                                 <div class="flex align-items-center">
                                                     <span>{{group.value}}</span>
@@ -509,26 +292,88 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-6 px-5 pb-3 pt-4">
+                            
+
+                            <!-- Gateway Selection Table -->
+                            <div class="col-lg-12 px-5 pb-3 pt-4">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <label for="regionId" class="mb-2">Region<span
-                                                class="text-danger">*</span></label>
-                                        <p-dropdown id="regionId" placeholder="Select Region"
-                                            styleClass="p-mb-2 p-mb-md-0 w-100" emptyFilterMessage="Not found"
-                                            [options]="regionList" optionValue="key" optionLabel="label"
-                                            formControlName="regionId" [(ngModel)]="selectedRegionId" [ngClass]="{'invalid-field':fixtureForm.get('regionId')?.touched &&
-                                            fixtureForm.get('regionId')?.hasError('required')}"
-                                            (onChange)="resetFields()">
-                                        </p-dropdown>
-                                        <!-- <small
-                                            class="p-error" *ngIf="fixtureForm.get('regionId')?.touched &&
-                                            fixtureForm.get('regionId')?.hasError('required')">
-                                            Region is required
-                                        </small> -->
+                                        <label class="mb-3">Select Gateway(s)<span class="text-danger">*</span></label>
+                                        <div class="gateway-table-container">
+                                            <table class="table table-striped table-hover">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th width="5%">Select</th>
+                                                        <th width="20%">Name</th>
+                                                        <th width="25%">IP Address</th>
+                                                        <th width="15%">Interferer</th>
+                                                        <th width="15%">Status</th>
+                                                        <th width="20%">Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let gateway of gateways" 
+                                                        [class.table-success]="isGatewaySelected(gateway.id)">
+                                                        <td>
+                                                            <input 
+                                                                type="checkbox" 
+                                                                [checked]="isGatewaySelected(gateway.id)"
+                                                                [id]="'gateway-' + gateway.id"
+                                                                class="form-check-input"
+                                                                (change)="onGatewayCheckboxChangeEvent(gateway.id, $event)">
+                                                        </td>
+                                                        <td>
+                                                            <label [for]="'gateway-' + gateway.id" 
+                                                                   style="cursor: pointer;">
+                                                                {{ gateway.name }}
+                                                            </label>
+                                                        </td>
+                                                        <td>{{ gateway.ip }}</td>
+                                                        <td>
+                                                            <span class="badge" 
+                                                                  [class.bg-warning]="gateway.interferer" 
+                                                                  [class.bg-success]="!gateway.interferer">
+                                                                {{ gateway.interferer ? 'Yes' : 'No' }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge" 
+                                                                  [class.bg-success]="gateway.enabled" 
+                                                                  [class.bg-secondary]="!gateway.enabled">
+                                                                {{ gateway.enabled ? 'Enabled' : 'Disabled' }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <button *ngIf="!isGatewaySelected(gateway.id)" 
+                                                                    type="button" 
+                                                                    class="btn btn-sm btn-outline-primary me-2"
+                                                                    (click)="onGatewayCheckboxChange(gateway.id, true)">
+                                                                Select
+                                                            </button>
+                                                            <button *ngIf="isGatewaySelected(gateway.id)" 
+                                                                    type="button" 
+                                                                    class="btn btn-sm btn-outline-danger me-2"
+                                                                    (click)="onGatewayCheckboxChange(gateway.id, false)">
+                                                                Deselect
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <small class="p-error" 
+                                               *ngIf="fixtureForm.get('selectedGatewayIds')?.touched && fixtureForm.get('selectedGatewayIds')?.hasError('required')">
+                                            Please select at least one gateway
+                                        </small>
+                                        <div class="mt-2" *ngIf="getSelectedGatewayIds().length > 0">
+                                            <small class="text-info">
+                                                Selected: {{ getSelectedGatewayNames() }}
+                                            </small>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+                            
                         </div>
                         <div class="row">
                             <div class="col-lg-6 pt-4">
@@ -536,187 +381,381 @@
                             <div class="col-6">
                                 <div *ngIf="loading" class="spinner-border text-info" role="status">
                                 </div>
-                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start"
-                                    [disabled]="!fixtureForm.valid" (click)="nextPage()">Continue</button>
+                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start" [disabled]="!fixtureForm.valid" (click)="nextPage()">Continue</button>
                             </div>
                         </div>
                     </form>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 21)">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 1)">
                     <form [formGroup]="channelForm">
                         <div class="row pt-4">
                             <div class="row align-items-center px-5 pb-3 pt-4">
-                                <div class="row   px-5 pb-3 pt-4">
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <label for="rfModeId" class="mb-2">RF Modes</label>
-                                            <p-multiSelect id="rfModeId" placeholder="Select RF Modes"
-                                                [options]="rfModeList" [filter]="false"
-                                                styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                emptyFilterMessage="No RF Modes found" optionValue="key"
-                                                optionLabel="label" [group]="true" formControlName="rfModeId"
-                                                [(ngModel)]="selectedRfModeId" [ngClass]="{'invalid-field':channelForm.get('rfModeId')?.touched &&
-                                            channelForm.get('rfModeId')?.hasError('required')}">
-                                                <ng-template let-group pTemplate="group">
-                                                    <div class="flex align-items-center">
-                                                        <span>{{group.value}}</span>
-                                                    </div>
-                                                </ng-template>
-                                            </p-multiSelect>
-                                            <small class="p-error" *ngIf="channelForm.get('rfModeId')?.touched &&
-                                                channelForm.get('rfModeId')?.hasError('required')">
-                                                RF Mode is required
+                                <!-- Custom Input Toggle -->
+                                <div class="row px-5 pb-3 pt-4">
+                                    <div class="col-lg-12 align-items-center">
+                                        <p-inputSwitch formControlName="customInputEnabled" (onChange)="onCustomInputChange($event)"></p-inputSwitch>
+                                        <span class="ms-2">Enable Custom Input (Run Comments)</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="row px-5 pb-3 pt-4">
+                                    <!-- Show Run Comments when customInputEnabled is true -->
+                                    <div *ngIf="customInputEnabled" class="row">
+                                        <div class="col-lg-9">
+                                            <label class="mb-2">Run Comments (JSON format)</label>
+                                            <textarea [rows]="5" [cols]="30" placeholder="Enter JSON comments here" pInputTextarea
+                                            formControlName="runComment"
+                                            [ngClass]="{'invalid-field': channelForm.get('runComment')?.touched && 
+                                            channelForm.get('runComment')?.hasError('invalidJson')}"
+                                            class="w-100 form-control font-monospace"></textarea>
+                                            <small class="p-error" *ngIf="channelForm.get('runComment')?.touched && 
+                                            channelForm.get('runComment')?.hasError('invalidJson')">
+                                                <i class="fa fa-exclamation-triangle"></i> Invalid JSON format. Please enter valid JSON or leave empty.
+                                            </small>
+                                            <small class="text-success" *ngIf="channelForm.get('runComment')?.value && validJsonComment">
+                                                <i class="fa fa-check-circle"></i> Valid JSON format
+                                            </small>
+                                            <small class="text-info d-block mt-1" *ngIf="!channelForm.get('runComment')?.value">
+                                                <i class="fa fa-info-circle"></i> Enter comments in JSON format, example available in "Insert Example" button
                                             </small>
                                         </div>
-                                        <div class="col-lg-3">
-                                            <label for="channelId" class="mb-2">Channels</label>
-                                            <p-multiSelect id="channelId" placeholder="Select Channels"
-                                                [options]="channelList" [filter]="false"
-                                                styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                emptyFilterMessage="No Channels found" optionValue="key"
-                                                optionLabel="label" [group]="true" formControlName="channelId"
-                                                [(ngModel)]="selectedChannelId" [ngClass]="{'invalid-field':channelForm.get('channelId')?.touched &&
-                                            channelForm.get('channelId')?.hasError('required')}">
-                                                <ng-template let-group pTemplate="group">
-                                                    <div class="flex align-items-center">
-                                                        <span>{{group.value}}</span>
-                                                    </div>
-                                                </ng-template>
-                                            </p-multiSelect>
-                                            <small class="p-error" *ngIf="channelForm.get('channelId')?.touched &&
-                                                channelForm.get('channelId')?.hasError('required')">
-                                                Channel is required
-                                            </small>
+                                        <div class="col-lg-3 d-flex align-items-end flex-column gap-2">
+                                            <button type="button" class="btn btn-outline-secondary btn-sm" 
+                                                    (click)="formatJson()" 
+                                                    [disabled]="!channelForm.get('runComment')?.value || !validJsonComment"
+                                                    title="Format JSON">
+                                                <i class="fa fa-code"></i> Format JSON
+                                            </button>
+                                            <button type="button" class="btn btn-outline-info btn-sm" 
+                                                    (click)="insertExampleJson()"
+                                                    title="Insert example JSON">
+                                                <i class="fa fa-lightbulb"></i> Example
+                                            </button>
                                         </div>
-                                        <div class="col-lg-3">
-                                            <label for="powerId" class="mb-2">Tx Powers (dBm)</label>
-                                            <p-multiSelect id="powerId" placeholder="Select Tx Powers (dBm)"
-                                                [options]="powerList" [group]="true" [filter]="false"
-                                                styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                emptyFilterMessage="No Tx Powers (dBm) found" optionValue="key"
-                                                optionLabel="label" formControlName="powerId"
-                                                [(ngModel)]="selectedPowerId" [ngClass]="{'invalid-field':channelForm.get('powerId')?.touched &&
-                                            channelForm.get('powerId')?.hasError('required')}">
-                                                <ng-template let-group pTemplate="group">
-                                                    <div class="flex align-items-center">
-                                                        <span>{{group.value}}</span>
-                                                    </div>
-                                                </ng-template>
-                                            </p-multiSelect>
-                                            <small class="p-error" *ngIf="channelForm.get('powerId')?.touched &&
-                                                channelForm.get('powerId')?.hasError('required')">
-                                                Power is required
-                                            </small>
-                                        </div>
-                                        <ng-container *ngIf="isBERTest()">
-                                            <div class="col-lg-3">
-                                                <label for="rfModeId" class="mb-2">T1 Times</label>
-                                                <p-multiSelect id="timesId" placeholder="Select T1 Times"
-                                                    [options]="timesList" [filter]="false" [group]="true"
-                                                    styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                    emptyFilterMessage="No T1 Times found" optionValue="key"
-                                                    optionLabel="label" formControlName="timesId"
-                                                    [(ngModel)]="selectedTimesId" [ngClass]="{'invalid-field':channelForm.get('timesId')?.touched &&
-                                            channelForm.get('timesId')?.hasError('required')}"
-                                                    (onChange)="onTimesChange()">
-                                                    <ng-template let-group pTemplate="group">
-                                                        <div class="flex align-items-center">
-                                                            <span>{{group.value}}</span>
-                                                        </div>
-                                                    </ng-template>
-                                                </p-multiSelect>
-                                                <small class="p-error" *ngIf="channelForm.get('timesId')?.touched &&
-                                                channelForm.get('timesId')?.hasError('required')">
-                                                    T1 Times is required
-                                                </small>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <label for="blfId" class="mb-2">BLF Errors</label>
-                                                <p-multiSelect id="blfId" placeholder="Select BLF Errors"
-                                                    [options]="blfList" [group]="true" [filter]="false"
-                                                    styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                    emptyFilterMessage="No BLF Errors found" optionValue="key"
-                                                    optionLabel="label" formControlName="blfId"
-                                                    [(ngModel)]="selectedBlfId" [ngClass]="{'invalid-field':channelForm.get('blfId')?.touched &&
-                                            channelForm.get('blfId')?.hasError('required')}"
-                                                    (onChange)="onBlfChange()">
-                                                    <ng-template let-group pTemplate="group">
-                                                        <div class="flex align-items-center">
-                                                            <span>{{group.value}}</span>
-                                                        </div>
-                                                    </ng-template>
-                                                </p-multiSelect>
-                                                <small class="p-error" *ngIf="channelForm.get('blfId')?.touched &&
-                                                channelForm.get('blfId')?.hasError('required')">
-                                                    BLF Errors is required
-                                                </small>
-                                            </div>
-                                        </ng-container>
-                                        <div class="row px-0 pb-3 pt-3">
-                                            <div class="col-lg-6 align-items-center px-5 pt-4">
-                                                <p-inputSwitch formControlName="testOverride"
-                                                    (onChange)="onTestOverrideChange($event)"></p-inputSwitch>
-                                                Enable Test Overrides
-
-                                                <ng-container *ngIf="channelForm.controls['testOverride'].value">
-                                                    <div class="row px-0 pb-1 pt-1">
-                                                        <div class="col px-2 pb-1 pt-3">
-                                                            <label for="rfrLogLevelId" class="mb-2">Log Level</label>
-                                                            <p-dropdown id="rfrLogLevelId"
-                                                                placeholder="Select Log Level"
-                                                                styleClass="p-mb-3 p-mb-md-0 w-100"
-                                                                emptyFilterMessage="Not found"
-                                                                [options]="rfrLogLevelList" optionValue="key"
-                                                                optionLabel="key" formControlName="rfrLogLevelId"
-                                                                [(ngModel)]="selectedrfrLogLevelId"></p-dropdown>
+                                    </div>
+                                    
+                                    <!-- Show Channel Form fields when customInputEnabled is false -->
+                                    <div *ngIf="!customInputEnabled">
+                                        <!-- Reader Configuration Collapsible Section -->
+                                        <div class="row mb-3">
+                                            <div class="col-12">
+                                                <div class="card reader-config-card">
+                                                    <div class="card-header reader-config-header" 
+                                                         (click)="toggleReaderConfig()">
+                                                        <div class="d-flex justify-content-between align-items-center">
+                                                            <h6 class="mb-0">
+                                                                <i class="fa fa-cog me-2"></i>Reader Configuration
+                                                            </h6>
+                                                            <i class="fa" 
+                                                               [class.fa-chevron-down]="readerConfigCollapsed" 
+                                                               [class.fa-chevron-up]="!readerConfigCollapsed">
+                                                            </i>
                                                         </div>
                                                     </div>
-                                                    <div class="col px-2 pb-1 pt-3">
-                                                        <div class="row" *ngFor="let testDefault of testDefaultList">
-                                                            <div class="col-lg-6 px-2 pb-1 pt-1">
-                                                                <input type="text" class="w-100 form-control" pInputText
-                                                                    [value]="testDefault.value" [id]="testDefault.key"
-                                                                    [formControlName]="testDefault.key" [ngClass]="{'invalid-field': channelForm.get(testDefault.key)?.touched &&
-                                                            channelForm.get(testDefault.key)?.hasError('required')}" />
+                                                    <div class="card-body reader-config-body" 
+                                                         [style.display]="readerConfigCollapsed ? 'none' : 'block'">
+                                                        <div class="row">
+                                                            <div class="col-lg-3">
+                                                                <label for="rfModeId" class="mb-2">RF Modes</label>
+                                                                <p-multiSelect id="rfModeId"
+                                                                placeholder="Select RF Modes"
+                                                                [options]="rfModeList"
+                                                                [filter]="false"
+                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                                emptyFilterMessage="No RF Modes found"
+                                                                optionValue="key" optionLabel="label"
+                                                                [group]="true"
+                                                                formControlName="rfModeId"
+                                                                [(ngModel)]="selectedRfModeId"
+                                                                [ngClass]="{'invalid-field':channelForm.get('rfModeId')?.touched &&
+                                                                channelForm.get('rfModeId')?.hasError('required')}">
+                                                                <ng-template let-group pTemplate="group">
+                                                                    <div class="flex align-items-center">
+                                                                        <span>{{group.value}}</span>
+                                                                    </div>
+                                                                </ng-template>
+                                                                </p-multiSelect>
+                                                                <small
+                                                                    class="p-error" *ngIf="channelForm.get('rfModeId')?.touched &&
+                                                                    channelForm.get('rfModeId')?.hasError('required')">
+                                                                    RF Mode is required
+                                                                </small>
                                                             </div>
-                                                            <div class="col-lg-6 pt-3">{{ testDefault.label }}</div>
+                                                            <div class="col-lg-3">
+                                                                <label for="channelId" class="mb-2">Channels</label>
+                                                                <p-multiSelect id="channelId"
+                                                                placeholder="Select Channels"
+                                                                [options]="channelList"
+                                                                [filter]="false"
+                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                                emptyFilterMessage="No Channels found"
+                                                                optionValue="key" optionLabel="label"
+                                                                [group]="true"
+                                                                formControlName="channelId"
+                                                                [(ngModel)]="selectedChannelId"
+                                                                [ngClass]="{'invalid-field':channelForm.get('channelId')?.touched &&
+                                                                channelForm.get('channelId')?.hasError('required')}">
+                                                                <ng-template let-group pTemplate="group">
+                                                                    <div class="flex align-items-center">
+                                                                        <span>{{group.value}}</span>
+                                                                    </div>
+                                                                </ng-template>
+                                                                </p-multiSelect>
+                                                                <small
+                                                                    class="p-error" *ngIf="channelForm.get('channelId')?.touched &&
+                                                                    channelForm.get('channelId')?.hasError('required')">
+                                                                    Channel is required
+                                                                </small>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <label for="powerId" class="mb-2">Tx Powers (dBm)</label>
+                                                                <p-multiSelect id="powerId"
+                                                                placeholder="Select Tx Powers (dBm)"
+                                                                [options]="powerList"
+                                                                [group]="true"
+                                                                [filter]="false"
+                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                                emptyFilterMessage="No Tx Powers (dBm) found"
+                                                                optionValue="key" optionLabel="label"
+                                                                formControlName="powerId"
+                                                                [(ngModel)]="selectedPowerId"
+                                                                [ngClass]="{'invalid-field':channelForm.get('powerId')?.touched &&
+                                                                channelForm.get('powerId')?.hasError('required')}">
+                                                                <ng-template let-group pTemplate="group">
+                                                                    <div class="flex align-items-center">
+                                                                        <span>{{group.value}}</span>
+                                                                    </div>
+                                                                </ng-template>
+                                                                </p-multiSelect>
+                                                                <small
+                                                                    class="p-error" *ngIf="channelForm.get('powerId')?.touched &&
+                                                                    channelForm.get('powerId')?.hasError('required')">
+                                                                    Power is required
+                                                                </small>
+                                                            </div>
+                                                            <ng-container *ngIf="isBERTest()">
+                                                                <div class="col-lg-3">
+                                                                <label for="timesId" class="mb-2">T1 Times</label>
+                                                                <p-multiSelect id="timesId"
+                                                                placeholder="Select T1 Times"
+                                                                [options]="timesList"
+                                                                [filter]="false"
+                                                                [group]="true"
+                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                                emptyFilterMessage="No T1 Times found"
+                                                                optionValue="key" optionLabel="label"
+                                                                formControlName="timesId"
+                                                                [(ngModel)]="selectedTimesId"
+                                                                [ngClass]="{'invalid-field':channelForm.get('timesId')?.touched &&
+                                                                channelForm.get('timesId')?.hasError('required')}"
+                                                                (onChange)="onTimesChange()">
+                                                                <ng-template let-group pTemplate="group">
+                                                                    <div class="flex align-items-center">
+                                                                        <span>{{group.value}}</span>
+                                                                    </div>
+                                                                </ng-template>
+                                                                </p-multiSelect>
+                                                                <small
+                                                                    class="p-error" *ngIf="channelForm.get('timesId')?.touched &&
+                                                                    channelForm.get('timesId')?.hasError('required')">
+                                                                    T1 Times is required
+                                                                </small>
+                                                            </div>
+                                                            <div class="col-lg-3">
+                                                                <label for="blfId" class="mb-2">BLF Errors</label>
+                                                                <p-multiSelect id="blfId"
+                                                                placeholder="Select BLF Errors"
+                                                                [options]="blfList"
+                                                                [group]="true"
+                                                                [filter]="false"
+                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                                emptyFilterMessage="No BLF Errors found"
+                                                                optionValue="key" optionLabel="label"
+                                                                formControlName="blfId"
+                                                                [(ngModel)]="selectedBlfId"
+                                                                [ngClass]="{'invalid-field':channelForm.get('blfId')?.touched &&
+                                                                channelForm.get('blfId')?.hasError('required')}"
+                                                                (onChange)="onBlfChange()">
+                                                                <ng-template let-group pTemplate="group">
+                                                                    <div class="flex align-items-center">
+                                                                        <span>{{group.value}}</span>
+                                                                    </div>
+                                                                </ng-template>
+                                                                </p-multiSelect>
+                                                                <small
+                                                                    class="p-error" *ngIf="channelForm.get('blfId')?.touched &&
+                                                                    channelForm.get('blfId')?.hasError('required')">
+                                                                    BLF Errors is required
+                                                                </small>
+                                                            </div>
+                                                            </ng-container>
                                                         </div>
-                                                    </div>
-                                                </ng-container>
-                                            </div>
-                                            <div class="col-lg-6 align-items-center px-5 pt-4">
-                                                <p-inputSwitch formControlName="testSave"
-                                                    (onChange)="onTestSaveChange($event)"></p-inputSwitch>
-                                                Save the test as a Profile
-                                                <div class="row" *ngIf="testDetails.is_saved">
-                                                    <div class="col-9 pt-4">
-                                                        <input type="text" placeholder="Profile name"
-                                                            class="w-100 form-control" pInputText
-                                                            formControlName="profileName" [ngClass]="{'invalid-field':channelForm.get('profileName')?.touched &&
-                                                channelForm.get('profileName')?.hasError('required')}">
-                                                        <small class="p-error name-error" *ngIf="channelForm.get('profileName')?.touched &&
-                                                    channelForm.get('profileName')?.hasError('required')">
-                                                            Profile name is required
-                                                        </small>
-                                                        <small class="p-error" *ngIf="channelForm.get('profileName')?.touched &&
-                                                    !validProfileName">
-                                                            <span>{{validProfileNameMsg}}</span><br> Please use a
-                                                            different name.
-                                                        </small>
-                                                        <small class="p-error"
-                                                            *ngIf="channelForm.get('profileName')?.hasError('pattern')">
-                                                            <span>Empty white space not allowed.</span><br> Please use a
-                                                            different name.
-                                                        </small>
                                                     </div>
                                                 </div>
                                             </div>
+                                        </div>
 
-                                            <div class="debug-text col-lg-12">
-                                                <span class="text-danger"
-                                                    *ngIf="channelForm.controls['testOverride'].value">Warning! Debug
-                                                    Mode.</span>
+                                        <!-- Inventories Configuration Section -->
+                                        <div class="card mt-3 inventories-config-card">
+                                            <div class="card-header inventories-config-header" (click)="toggleInventories()" style="cursor: pointer;">
+                                                <h6 class="mb-0 d-flex justify-content-between align-items-center">
+                                                    <span>Inventories</span>
+                                                    <i class="pi" [ngClass]="inventoriesCollapsed ? 'pi-chevron-down' : 'pi-chevron-up'"></i>
+                                                </h6>
                                             </div>
+                                            <div class="card-body" [ngClass]="{'d-none': inventoriesCollapsed}">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <label for="inventoryTypes" class="mb-2">Inventory Types</label>
+                                                        <p-multiSelect id="inventoryTypes"
+                                                            placeholder="Select Inventory Types"
+                                                            [options]="inventoryTypes"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No Inventory Types found"
+                                                            formControlName="inventoryTypes">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <label for="searchTargets" class="mb-2">Search Targets</label>
+                                                        <p-multiSelect id="searchTargets"
+                                                            placeholder="Select Search Targets"
+                                                            [options]="searchTargets"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No Search Targets found"
+                                                            formControlName="searchTargets">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <label for="sessions" class="mb-2">Sessions</label>
+                                                        <p-multiSelect id="sessions"
+                                                            placeholder="Select Sessions"
+                                                            [options]="sessions"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No Sessions found"
+                                                            formControlName="sessions">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Q-Algo, Gain & Filter, Antenna Configuration Section -->
+                                        <div class="card mt-3 qalgo-config-card">
+                                            <div class="card-header qalgo-config-header" (click)="toggleQAlgo()" style="cursor: pointer;">
+                                                <h6 class="mb-0 d-flex justify-content-between align-items-center">
+                                                    <span>Q-Algo, Gain & Filter, Antenna</span>
+                                                    <i class="pi" [ngClass]="qAlgoCollapsed ? 'pi-chevron-down' : 'pi-chevron-up'"></i>
+                                                </h6>
+                                            </div>
+                                            <div class="card-body" [ngClass]="{'d-none': qAlgoCollapsed}">
+                                                <div class="row">
+                                                    <div class="col-lg-4">
+                                                        <label for="qAlgos" class="mb-2">Q Algorithms</label>
+                                                        <p-multiSelect id="qAlgos"
+                                                            placeholder="Select Q Algorithms"
+                                                            [options]="qAlgos"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No Q Algorithms found"
+                                                            formControlName="qAlgos">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <label for="rxFilterControls" class="mb-2">RX Filter Controls</label>
+                                                        <p-multiSelect id="rxFilterControls"
+                                                            placeholder="Select RX Filter Controls"
+                                                            [options]="rxFilterControls"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No RX Filter Controls found"
+                                                            formControlName="rxFilterControls">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                    <div class="col-lg-4">
+                                                        <label for="beamConfigurations" class="mb-2">Beam Configurations</label>
+                                                        <p-multiSelect id="beamConfigurations"
+                                                            placeholder="Select Beam Configurations"
+                                                            [options]="beamConfigurations"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No Beam Configurations found"
+                                                            formControlName="beamConfigurations">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Data Capture Configuration Section -->
+                                        <div class="card mt-3 data-capture-config-card">
+                                            <div class="card-header data-capture-config-header" (click)="toggleDataCapture()" style="cursor: pointer;">
+                                                <h6 class="mb-0 d-flex justify-content-between align-items-center">
+                                                    <span>Data Capture</span>
+                                                    <i class="pi" [ngClass]="dataCaptureCollapsed ? 'pi-chevron-down' : 'pi-chevron-up'"></i>
+                                                </h6>
+                                            </div>
+                                            <div class="card-body" [ngClass]="{'d-none': dataCaptureCollapsed}">
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+                                                        <label for="captureDurations" class="mb-2">Capture Durations</label>
+                                                        <input type="number" 
+                                                               id="captureDurations"
+                                                               placeholder="Enter duration in seconds"
+                                                               class="w-100 form-control" 
+                                                               pInputText
+                                                               formControlName="captureDurations">
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <label for="tagReports" class="mb-2">Tag Reports</label>
+                                                        <p-multiSelect id="tagReports"
+                                                            placeholder="Select Tag Reports"
+                                                            [options]="tagReports"
+                                                            [filter]="false"
+                                                            styleClass="p-mb-2 p-mb-md-0 w-100"
+                                                            emptyFilterMessage="No Tag Reports found"
+                                                            formControlName="tagReports">
+                                                        </p-multiSelect>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> <!-- End of !customInputEnabled conditional div -->
+                                    <!-- Save as Profile Section -->
+                                    <div class="row">
+                                        <div class="row px-0 pb-3 pt-3">
+                                          <div class="col-lg-6 align-items-center px-5 pt-4">
+                                            <p-inputSwitch formControlName="testSave" (onChange)="onTestSaveChange($event)"></p-inputSwitch>
+                                            Save the test as a Profile
+                                              <div class="row" *ngIf="testDetails.is_saved">
+                                                  <div class="col-9 pt-4">
+                                                      <input type="text" placeholder="Profile name"
+                                                             class="w-100 form-control" pInputText
+                                                             formControlName="profileName"
+                                                             [ngClass]="{'invalid-field':channelForm.get('profileName')?.touched &&
+                                                channelForm.get('profileName')?.hasError('required')}">
+                                                      <small
+                                                              class="p-error name-error" *ngIf="channelForm.get('profileName')?.touched &&
+                                                    channelForm.get('profileName')?.hasError('required')">
+                                                          Profile name is required
+                                                      </small>
+                                                      <small
+                                                              class="p-error" *ngIf="channelForm.get('profileName')?.touched &&
+                                                    !validProfileName">
+                                                          <span>{{validProfileNameMsg}}</span><br> Please use a
+                                                          different name.
+                                                      </small>
+                                                      <small
+                                                              class="p-error"
+                                                              *ngIf="channelForm.get('profileName')?.hasError('pattern')">
+                                                          <span>Empty white space not allowed.</span><br> Please use a
+                                                          different name.
+                                                      </small>
+                                                  </div>
+                                              </div>
+                                          </div>
                                         </div>
                                     </div>
                                 </div>
@@ -724,73 +763,63 @@
                         </div>
                         <div class="row">
                             <div class="col-6">
-                                <button type="button" class="btn btn-primary float-end"
-                                    (click)="prevPage()">Back</button>
+                                <button type="button" class="btn btn-primary float-end" (click)="prevPage()">Back</button>
                             </div>
                             <div class="col-6">
                                 <div *ngIf="loading && loadingRunName" class="spinner-border text-info" role="status">
                                 </div>
-                                <button *ngIf="!loading && !loadingRunName" type="button"
-                                    class="btn btn-primary active float-start" [disabled]="!channelForm.valid"
-                                    (click)="nextPage()">Continue</button>
+                                <button *ngIf="!loading && !loadingRunName" type="button" class="btn btn-primary active float-start" [disabled]="!channelForm.valid" (click)="nextPage()">Continue</button>
                             </div>
                         </div>
                     </form>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 22)">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 2)">
                     <form [formGroup]="runNameForm">
                         <div class="row pb-3 pt-4">
                             <div class="pt-4  align-items-center">
                                 <div class="col-12 m-5">
                                     <div class="row">
                                         <div class="col-9">
-                                            <input type="text" placeholder="Run name" class="w-100 form-control"
-                                                pInputText formControlName="runName" [ngClass]="{'invalid-field':runNameForm.get('runName')?.touched &&
+                                            <input type="text" placeholder="Run name" class="w-100 form-control" pInputText
+                                            formControlName="runName"
+                                            [ngClass]="{'invalid-field':runNameForm.get('runName')?.touched &&
                                             runNameForm.get('runName')?.hasError('required')}">
-                                            <small class="p-error name-error" *ngIf="runNameForm.get('runName')?.touched &&
+                                            <small
+                                                class="p-error name-error" *ngIf="runNameForm.get('runName')?.touched &&
                                                 runNameForm.get('runName')?.hasError('required')">
                                                 Run name is required
                                             </small>
-                                            <small class="p-error" *ngIf="runNameForm.get('runName')?.touched &&
+                                            <small
+                                                class="p-error" *ngIf="runNameForm.get('runName')?.touched &&
                                                 !validRunName">
                                                 <span>{{validRunNameMsg}}</span><br> Please use a different name.
                                             </small>
-                                            <small class="p-error"
-                                                *ngIf="runNameForm.get('runName')?.hasError('pattern')">
-                                                <span>Empty white space not allowed.</span><br> Please use a different
-                                                name.
+                                            <small
+                                                class="p-error" *ngIf="runNameForm.get('runName')?.hasError('pattern')">
+                                                <span>Empty white space not allowed.</span><br> Please use a different name.
                                             </small>
                                         </div>
 
                                         <div class="col-3">
-                                            <button class="btn btn-primary active" (click)="getRunName()">Auto-populate
-                                                run name</button>
+                                            <button class="btn btn-primary active" (click)="getRunName()">Auto-populate run name</button>
                                         </div>
-                                    </div>
-                                    <div class="row pt-4 run-comments">
-                                        <textarea class="col-9" [rows]="5" [cols]="30"
-                                            placeholder="Run Comments (optional)" pInputTextarea
-                                            formControlName="runComment"></textarea>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-6">
-                                <button type="button" class="btn btn-primary float-end"
-                                    (click)="prevPage()">Back</button>
+                                <button type="button" class="btn btn-primary float-end" (click)="prevPage()">Back</button>
                             </div>
                             <div class="col-6">
                                 <div *ngIf="loading" class="spinner-border text-info" role="status">
                                 </div>
-                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start"
-                                    [disabled]="!runNameForm.valid || !validRunName"
-                                    (click)="nextPage()">Continue</button>
+                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start" [disabled]="!runNameForm.valid || !validRunName" (click)="nextPage()">Continue</button>
                             </div>
                         </div>
                     </form>
                 </div>
-                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 23)">
+                <div class="col-lg-12  px-5 pb-5 pt-4 mb-5 add-test-sub-category" *ngIf="(activeIndex == 3)">
                     <form [formGroup]="reservationForm">
                         <div class="row pt-4">
                             <div class="row align-items-center px-5 pb-5 pt-4">
@@ -798,63 +827,45 @@
                                     <div class="row">
                                         <div class="col-lg-12 align-items-center px-5 pt-4">
                                             <div class="pt-4 div-info">
-                                                <p>Toggle on for automatic reservation/toggle off for manual scheduled
-                                                    reservation.</p>
+                                                <p>Toggle on for automatic reservation/toggle off for manual scheduled reservation.</p>
                                             </div>
-                                            <p-inputSwitch formControlName="autoReserve"
-                                                (onChange)="autoReserveChange($event)"></p-inputSwitch>
-                                            <div *ngIf="!viewCalendar">
-                                                <p>Manual reservation.</p>
-                                                <div class="pt-4 div-info">
-                                                    <p>Please select a scheduled reservation from the list below or
-                                                        create a reservation from the calendar</p>
+                                            <p-inputSwitch formControlName="autoReserve" (onChange)="autoReserveChange($event)" ></p-inputSwitch>
+                                                <div *ngIf="!viewCalendar">
+                                                    <p>Manual reservation.</p>
+                                                    <div class="pt-4 div-info">
+                                                        <p>Please select a scheduled reservation from the list below or create a reservation from the calendar</p>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div *ngIf="viewCalendar">
-                                                <p>Auto reservation.</p>
-                                            </div>
+                                                <div *ngIf="viewCalendar">
+                                                    <p>Auto reservation.</p>
+                                                </div>
                                             <div class="px-3 pb-3 pt-4"></div>
                                             <div class="test-list-category mt-3">
                                                 <div class="row m-3">
                                                     <div class="col-sm-4 pt-3"></div>
                                                     <div class="col-sm-8 pt-3">
-                                                        <div *ngIf="loadingReservation" class="spinner-border text-info"
-                                                            role="status">
+                                                        <div *ngIf="loadingReservation" class="spinner-border text-info" role="status">
                                                         </div>
-                                                        <button *ngIf="!loadingReservation" type="button"
-                                                            (click)="showDialog()" class="btn btn-primary active"
-                                                            style="float: right;" [disabled]="viewCalendar">
-                                                            View Calendar
+                                                        <button *ngIf="!loadingReservation" type="button" (click)="showDialog()" class="btn btn-primary active" style="float: right;" [disabled]="viewCalendar">
+                                                        View Calendar
                                                         </button>
-                                                        <p-dialog [(visible)]="visible" (onHide)="cancel()"
-                                                            [style]="{width: '100%', height: '100%'}"
-                                                            [maximizable]="true">
-                                                            <div *ngIf="loadingReservation"
-                                                                class="position-absolute w-100 h-100 d-flex flex-column align-items-center justify-content-center">
-                                                                <div *ngIf="loadingReservation"
-                                                                    class="spinner-border text-info" role="status">
+                                                            <p-dialog [(visible)]="visible" (onHide)="cancel()" [style]="{width: '100%', height: '100%'}" [maximizable]="true">
+                                                                <div *ngIf="loadingReservation" class="position-absolute w-100 h-100 d-flex flex-column align-items-center justify-content-center">
+                                                                    <div *ngIf="loadingReservation" class="spinner-border text-info" role="status">
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                            <app-reservation-calendar
-                                                                *ngIf="showCalendar && loadMyEvents && loadOtherEvents"
-                                                                [user_id]="user_id" [user_name]="user_name"
-                                                                [events]="events"
-                                                                [availabilityStatus]="availabilityStatus"
-                                                                [availabilityFlag]="availabilityFlag"
+                                                                <app-reservation-calendar *ngIf="showCalendar && loadMyEvents && loadOtherEvents" [user_id]="user_id" [user_name]="user_name"
+                                                                [events]="events" [availabilityStatus]="availabilityStatus" [availabilityFlag]="availabilityFlag"
                                                                 [fixture_id]="fixture_id" [fixture_name]="fixture_name">
-                                                            </app-reservation-calendar>
-                                                        </p-dialog>
+                                                                </app-reservation-calendar>
+                                                            </p-dialog>
                                                     </div>
                                                 </div>
                                                 <div class="row m-3">
-                                                    <p-table [value]="reservationList"
-                                                        [(selection)]="selectedReservation" [lazy]="true"
-                                                        responsiveLayout="scroll" dataKey="id"
-                                                        [paginator]="myTotalRecords === 0? false: true" [rows]="rows"
-                                                        [totalRecords]="myTotalRecords" [loading]="loading"
-                                                        currentPageReportTemplate="Showing {first} to {last} of {{myTotalRecords}} entries"
-                                                        [showCurrentPageReport]="myTotalRecords === 0? false: true"
-                                                        [tableStyle]="{'min-width': '50rem'}">
+                                                    <p-table [value]="reservationList" [(selection)]="selectedReservation" [lazy]="true"
+                                        responsiveLayout="scroll" dataKey="id" [paginator]="myTotalRecords === 0? false: true" [rows]="rows"
+                                        [totalRecords]="myTotalRecords" [loading]="loading"
+                                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [showCurrentPageReport]="myTotalRecords === 0? false: true" [tableStyle]="{'min-width': '50rem'}">
                                                         <ng-template pTemplate="header">
                                                             <tr>
                                                                 <th style="width: 4rem"></th>
@@ -862,23 +873,17 @@
                                                                 <th>End</th>
                                                             </tr>
                                                         </ng-template>
-                                                        <ng-template pTemplate="body" let-product>
-                                                            <tr *ngIf="!product.reservation_type">
+                                                        <ng-template pTemplate="body" let-reservation>
+                                                            <tr *ngIf="!reservation.reservation_type">
                                                                 <td>
-                                                                    <p-tableRadioButton [disabled]="futureReservation"
-                                                                        [value]="product"></p-tableRadioButton>
+                                                                    <p-tableRadioButton [disabled]="futureReservation" [value]="reservation"></p-tableRadioButton>
                                                                 </td>
-                                                                <td>{{product.reserved_from | date:"dd MMM YYYY h:mm
-                                                                    a"}}</td>
-                                                                <td>{{product.reserved_to | date:"dd MMM YYYY h:mm a"}}
-                                                                </td>
+                                                                <td [innerText]="reservation.reserved_from | date:'MMM dd, yyyy HH:mm'"></td>
+                                                                <td [innerText]="reservation.reserved_to | date:'MMM dd, yyyy HH:mm'"></td>
                                                             </tr>
                                                         </ng-template>
                                                         <ng-template pTemplate="emptymessage" let-columns>
-                                                            <tr class="no-data">
-                                                                <td colspan="5"><i class="fa-solid fa-ban"></i>No data
-                                                                    found !</td>
-                                                            </tr>
+                                                            <tr class="no-data"><td colspan="5"><i class="fa-solid fa-ban"></i>No data found !</td></tr>
                                                         </ng-template>
                                                     </p-table>
                                                 </div>
@@ -893,15 +898,12 @@
                         </div>
                         <div class="row">
                             <div class="col-6">
-                                <button type="button" class="btn btn-primary float-end"
-                                    (click)="prevPage()">Back</button>
+                                <button type="button" class="btn btn-primary float-end" (click)="prevPage()">Back</button>
                             </div>
                             <div class="col-6">
                                 <div *ngIf="loading" class="spinner-border text-info" role="status">
                                 </div>
-                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start"
-                                    [disabled]="!reservationValid && !selectedReservation"
-                                    (click)="submit()">Schedule</button>
+                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start" [disabled]="!reservationValid && !selectedReservation" (click)="submit()">Schedule</button>
                             </div>
                         </div>
                     </form>
@@ -909,7 +911,6 @@
             </div>
         </div>
     </div>
-</div>
-<p-confirmDialog [style]="{width: '50vw'}" [baseZIndex]="10000"
-    rejectButtonStyleClass="p-button-text"></p-confirmDialog>
-<p-toast></p-toast>
+  </div>
+  <p-confirmDialog [style]="{width: '50vw'}" [baseZIndex]="10000" rejectButtonStyleClass="p-button-text"></p-confirmDialog>
+  <p-toast></p-toast>

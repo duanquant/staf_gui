@@ -25,8 +25,8 @@ export class ExecutorService {
     });
   }
   getReader(testId: any, fixtureId: any) {
-    return this.http.get(`${environment.baseUrl}/executor/api/readers`, {
-      'params': {'test': testId, 'fixture': fixtureId},
+    return this.http.get(`${environment.baseUrl}/admin/api/fixture_readers`, {
+      'params': {'filter_params': JSON.stringify({'region_id': testId, 'fixture_id': fixtureId})},
     });
   }
   getRegion(testId: any, readerId: any, fixtureId: any) {
@@ -41,28 +41,28 @@ export class ExecutorService {
     return this.http.get(`${environment.baseUrl}/executor/api/validate_name`, {'params': nameObj});
   }
   getRFModes(testId: any, readerId: any, regionId: any, fixtureId: any) {
-    return this.http.get(`${environment.baseUrl}/executor/api/rf_modes`, {
-      'params': {'test': testId, 'reader': readerId, 'region': regionId, 'fixture': fixtureId},
+    return this.http.get(`${environment.baseUrl}/executor/api/reader_modes`, {
+      'params': {'filter_params': JSON.stringify({'test': testId, 'readers': readerId, 'regions': regionId, 'fixture': fixtureId})},
     });
   }
   getChannels(testId: any, readerId: any, regionId: any, fixtureId: any) {
     return this.http.get(`${environment.baseUrl}/executor/api/channels`, {
-      'params': {'test': testId, 'reader': readerId, 'region': regionId, 'fixture': fixtureId},
+      'params': {'filter_params': JSON.stringify({'test': testId, 'readers': readerId, 'region_id': regionId, 'fixture': fixtureId})},
     });
   }
   getPowers(testId: any, readerId: any, regionId: any, fixtureId: any) {
     return this.http.get(`${environment.baseUrl}/executor/api/tx_powers`, {
-      'params': {'test': testId, 'reader': readerId, 'region': regionId, 'fixture': fixtureId},
+      'params': {'filter_params': JSON.stringify({'test': testId, 'readers': readerId, 'regions': regionId, 'fixture': fixtureId})},
     });
   }
   getBLF(testId: any, readerId: any, regionId: any, fixtureId: any) {
     return this.http.get(`${environment.baseUrl}/executor/api/blf_errors`, {
-      'params': {'test': testId, 'reader': readerId, 'region': regionId, 'fixture': fixtureId},
+      'params': {'filter_params': JSON.stringify({'test': testId, 'readers': readerId, 'regions': regionId, 'fixture': fixtureId})},
     });
   }
   getTimes(testId: any, readerId: any, regionId: any, fixtureId: any) {
     return this.http.get(`${environment.baseUrl}/executor/api/t1_times`, {
-      'params': {'test': testId, 'reader': readerId, 'region': regionId, 'fixture': fixtureId},
+      'params': {'filter_params': JSON.stringify({'test': testId, 'readers': readerId, 'regions': regionId, 'fixture': fixtureId})},
     });
   }
   getVersion(testId: any, readerId: any, regionId: any, fixtureId: any) {
@@ -80,19 +80,14 @@ export class ExecutorService {
   setTestData(data: TestModel, test_overrides: any) {
     return {
       'test_type': data.supportedTestId,
-      'blf_offset': this.formatMultiple('blf_offset', data.blfId),
-      't1_time': this.formatMultiple('t1_time', data.timesId),
+      'test_type_name': data.supportedTestName,
       'region': data.regionId,
-      'rf_mode': this.formatMultiple('rf_mode', data.rfModeId),
-      'channel': this.formatMultiple('channel', data.channelId),
+      'region_name': data.regionName,
       'fixture': data.fixtureId,
-      'test_overrides': test_overrides,
-      'test_overrides_raw_data': test_overrides,
+      'fixture_name': data.fixtureName,
+      'test_data': data,
       'test_run_name': data.runName,
-      'tx_power': this.formatMultiple('tx_power', data.powerId),
-      'fw_version': data.versionId,
-      'comments': data.runComment ? data.runComment : '',
-      'reader': data.readerId,
+      'additional_info': data.runComment ? data.runComment : '',
       'is_saved': data.is_saved,
       'profile_name': data.profile_name,
       'reservation_id': data.reservationId,
@@ -116,8 +111,8 @@ export class ExecutorService {
   }
 
   isEmpty(arr: any) {
-    if (arr.length && arr[0].items.length) {
-      return arr;
+    if (arr.data && arr.data.length) {
+      return arr.data;
     } else {
       return null;
     }

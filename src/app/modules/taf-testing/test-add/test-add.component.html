@@ -23,11 +23,6 @@
                     </div>
                     <div class="row mt-2"  *ngIf="activeIndex > 0">
                         <div class="col-lg-6" *ngIf="activeIndex > 0">
-                            <label class="mb-2">Selected Reader</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerName" [disabled]="true">
-                            <!-- <input type="text" class="w-100 form-control" pInputText [value]="testDetails.readerGroup+','+testDetails.readerName" [disabled]="true">  -->
-                        </div>
-                        <div class="col-lg-6" *ngIf="activeIndex > 0">
                             <label class="mb-2">Selected Region</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.regionName" [disabled]="true">
                         </div>
@@ -83,26 +78,6 @@
                             <label class="mb-2">Selected Channels</label>
                             <input type="text" class="w-100 form-control" pInputText [value]="testDetails.channelName" [disabled]="true">
                             <!-- <textarea class="w-100 form-control" [rows]="2" pInputTextarea [disabled]="true">{{testDetails.channelName}}</textarea> -->
-                        </div>
-                    </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-6" *ngIf="activeIndex > 1 && !customInputEnabled">
-                            <label class="mb-2">Selected Tx Powers (dBm)</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.powerName" [disabled]="true">
-                        </div>
-                        <!-- <div class="col-lg-6" *ngIf="activeIndex > 5">
-                            <label class="mb-2">Selected FW Version</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.versionName" [disabled]="true">
-                        </div> -->
-                        <div class="col-lg-6" *ngIf="testDetails.timesName && activeIndex > 1 && !customInputEnabled">
-                            <label class="mb-2">Selected T1 Times</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.timesName" [disabled]="true">
-                        </div>
-                    </div>
-                    <div class="row mt-2" *ngIf="activeIndex > 0">
-                        <div class="col-lg-6" *ngIf="testDetails.blfName && activeIndex > 1 && !customInputEnabled">
-                            <label class="mb-2">Selected BLF Errors</label>
-                            <input type="text" class="w-100 form-control" pInputText [value]="testDetails.blfName" [disabled]="true">
                         </div>
                     </div>
                     <div class="row mt-2" *ngIf="activeIndex > 1">
@@ -214,16 +189,10 @@
                                             formControlName="supportedTestId"
                                             [(ngModel)]="selectedSupportedTestId"
                                             (ngModelChange)="getRegionList()"
+                                            (onChange)="resetRegionFields()"
                                             [ngClass]="{'invalid-field':fixtureForm.get('supportedTestId')?.touched &&
                                             fixtureForm.get('supportedTestId')?.hasError('required')}"
-                                            (onChange)="resetRegionFields()"
                                             >
-                                            <ng-template let-group pTemplate="group">
-                                            <div class="flex align-items-center">
-                                                <span>{{group.value}}</span>
-                                            </div>
-                                        </ng-template>
-                                        
                                         </p-dropdown>
                                         <!-- <small
                                             class="p-error" *ngIf="fixtureForm.touched &&
@@ -248,7 +217,8 @@
                                             [(ngModel)]="selectedRegionId"
                                             [ngClass]="{'invalid-field':fixtureForm.get('regionId')?.touched &&
                                             fixtureForm.get('regionId')?.hasError('required')}"
-                                            (onChange)="resetFields()"
+                                            (onChange)="resetReaderFields()"
+                                            (ngModelChange)="getReaderList()"
                                             >
                                         </p-dropdown>
                                         <!-- <small
@@ -259,46 +229,11 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-6 px-5 pb-3 pt-4">
-                                <div class="row align-items-center">
-                                    <div class="col-lg-12">
-                                        <label for="readerId" class="mb-2">Reader Model/SKU<span class="text-danger">*</span></label>
-                                        <p-dropdown
-                                            id="readerId"
-                                            placeholder="Select Reader Model/SKU"
-                                            styleClass="p-mb-2 p-mb-md-0 w-100"
-                                            emptyFilterMessage="Not found"
-                                            [group]="true"
-                                            [options]="readerList"
-                                            optionValue="key" optionLabel="label"
-                                            formControlName="readerId"
-                                            [(ngModel)]="selectedReaderId"
-                                            (ngModelChange)="getRegionList()"
-                                            [ngClass]="{'invalid-field':fixtureForm.get('readerId')?.touched &&
-                                            fixtureForm.get('readerId')?.hasError('required')}"
-                                            (onChange)="resetRegionFields()"
-                                            >
-                                            <ng-template let-group pTemplate="group">
-                                                <div class="flex align-items-center">
-                                                    <span>{{group.value}}</span>
-                                                </div>
-                                            </ng-template>
-                                        </p-dropdown>
-                                        <!-- <small
-                                            class="p-error" *ngIf="fixtureForm.get('readerId')?.touched &&
-                                            fixtureForm.get('readerId')?.hasError('required')">
-                                            Reader Model/SKU is required
-                                        </small> -->
-                                    </div>
-                                </div>
-                            </div>
-                            
 
-                            <!-- Gateway Selection Table -->
-                            <div class="col-lg-12 px-5 pb-3 pt-4">
+<                            <div class="col-lg-12 px-5 pb-3 pt-4">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <label class="mb-3">Select Gateway(s)<span class="text-danger">*</span></label>
+                                        <label class="mb-3">Select Reader(s)<span class="text-danger">*</span></label>
                                         <div class="gateway-table-container">
                                             <table class="table table-striped table-hover">
                                                 <thead class="table-dark">
@@ -307,7 +242,7 @@
                                                         <th width="20%">Name</th>
                                                         <th width="25%">IP Address</th>
                                                         <th width="15%">Interferer</th>
-                                                        <th width="15%">Status</th>
+                                                        <th width="15%">Location</th>
                                                         <th width="20%">Actions</th>
                                                     </tr>
                                                 </thead>
@@ -328,19 +263,19 @@
                                                                 {{ gateway.name }}
                                                             </label>
                                                         </td>
-                                                        <td>{{ gateway.ip }}</td>
+                                                        <td>{{ gateway.hostaddress }}</td>
                                                         <td>
                                                             <span class="badge" 
-                                                                  [class.bg-warning]="gateway.interferer" 
-                                                                  [class.bg-success]="!gateway.interferer">
-                                                                {{ gateway.interferer ? 'Yes' : 'No' }}
+                                                                  [class.bg-warning]="gateway.is_interferer" 
+                                                                  [class.bg-success]="!gateway.is_interferer">
+                                                                {{ gateway.is_interferer ? 'Yes' : 'No' }}
                                                             </span>
                                                         </td>
                                                         <td>
                                                             <span class="badge" 
-                                                                  [class.bg-success]="gateway.enabled" 
-                                                                  [class.bg-secondary]="!gateway.enabled">
-                                                                {{ gateway.enabled ? 'Enabled' : 'Disabled' }}
+                                                                  [class.bg-warning]="!gateway.location" 
+                                                                  [class.bg-success]="gateway.location">
+                                                                {{ gateway.location ? gateway.location.name : 'Unassigned' }}
                                                             </span>
                                                         </td>
                                                         <td>
@@ -460,20 +395,14 @@
                                                                 <p-multiSelect id="rfModeId"
                                                                 placeholder="Select RF Modes"
                                                                 [options]="rfModeList"
-                                                                [filter]="false"
                                                                 styleClass="p-mb-2 p-mb-md-0 w-100"
                                                                 emptyFilterMessage="No RF Modes found"
-                                                                optionValue="key" optionLabel="label"
-                                                                [group]="true"
+                                                                optionValue="id" optionLabel="name"
                                                                 formControlName="rfModeId"
                                                                 [(ngModel)]="selectedRfModeId"
                                                                 [ngClass]="{'invalid-field':channelForm.get('rfModeId')?.touched &&
                                                                 channelForm.get('rfModeId')?.hasError('required')}">
-                                                                <ng-template let-group pTemplate="group">
-                                                                    <div class="flex align-items-center">
-                                                                        <span>{{group.value}}</span>
-                                                                    </div>
-                                                                </ng-template>
+                                                                
                                                                 </p-multiSelect>
                                                                 <small
                                                                     class="p-error" *ngIf="channelForm.get('rfModeId')?.touched &&
@@ -486,20 +415,14 @@
                                                                 <p-multiSelect id="channelId"
                                                                 placeholder="Select Channels"
                                                                 [options]="channelList"
-                                                                [filter]="false"
                                                                 styleClass="p-mb-2 p-mb-md-0 w-100"
                                                                 emptyFilterMessage="No Channels found"
-                                                                optionValue="key" optionLabel="label"
-                                                                [group]="true"
+                                                                optionValue="id" optionLabel="name"
                                                                 formControlName="channelId"
                                                                 [(ngModel)]="selectedChannelId"
                                                                 [ngClass]="{'invalid-field':channelForm.get('channelId')?.touched &&
                                                                 channelForm.get('channelId')?.hasError('required')}">
-                                                                <ng-template let-group pTemplate="group">
-                                                                    <div class="flex align-items-center">
-                                                                        <span>{{group.value}}</span>
-                                                                    </div>
-                                                                </ng-template>
+                                                
                                                                 </p-multiSelect>
                                                                 <small
                                                                     class="p-error" *ngIf="channelForm.get('channelId')?.touched &&
@@ -507,88 +430,6 @@
                                                                     Channel is required
                                                                 </small>
                                                             </div>
-                                                            <div class="col-lg-3">
-                                                                <label for="powerId" class="mb-2">Tx Powers (dBm)</label>
-                                                                <p-multiSelect id="powerId"
-                                                                placeholder="Select Tx Powers (dBm)"
-                                                                [options]="powerList"
-                                                                [group]="true"
-                                                                [filter]="false"
-                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                                emptyFilterMessage="No Tx Powers (dBm) found"
-                                                                optionValue="key" optionLabel="label"
-                                                                formControlName="powerId"
-                                                                [(ngModel)]="selectedPowerId"
-                                                                [ngClass]="{'invalid-field':channelForm.get('powerId')?.touched &&
-                                                                channelForm.get('powerId')?.hasError('required')}">
-                                                                <ng-template let-group pTemplate="group">
-                                                                    <div class="flex align-items-center">
-                                                                        <span>{{group.value}}</span>
-                                                                    </div>
-                                                                </ng-template>
-                                                                </p-multiSelect>
-                                                                <small
-                                                                    class="p-error" *ngIf="channelForm.get('powerId')?.touched &&
-                                                                    channelForm.get('powerId')?.hasError('required')">
-                                                                    Power is required
-                                                                </small>
-                                                            </div>
-                                                            <ng-container *ngIf="isBERTest()">
-                                                                <div class="col-lg-3">
-                                                                <label for="timesId" class="mb-2">T1 Times</label>
-                                                                <p-multiSelect id="timesId"
-                                                                placeholder="Select T1 Times"
-                                                                [options]="timesList"
-                                                                [filter]="false"
-                                                                [group]="true"
-                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                                emptyFilterMessage="No T1 Times found"
-                                                                optionValue="key" optionLabel="label"
-                                                                formControlName="timesId"
-                                                                [(ngModel)]="selectedTimesId"
-                                                                [ngClass]="{'invalid-field':channelForm.get('timesId')?.touched &&
-                                                                channelForm.get('timesId')?.hasError('required')}"
-                                                                (onChange)="onTimesChange()">
-                                                                <ng-template let-group pTemplate="group">
-                                                                    <div class="flex align-items-center">
-                                                                        <span>{{group.value}}</span>
-                                                                    </div>
-                                                                </ng-template>
-                                                                </p-multiSelect>
-                                                                <small
-                                                                    class="p-error" *ngIf="channelForm.get('timesId')?.touched &&
-                                                                    channelForm.get('timesId')?.hasError('required')">
-                                                                    T1 Times is required
-                                                                </small>
-                                                            </div>
-                                                            <div class="col-lg-3">
-                                                                <label for="blfId" class="mb-2">BLF Errors</label>
-                                                                <p-multiSelect id="blfId"
-                                                                placeholder="Select BLF Errors"
-                                                                [options]="blfList"
-                                                                [group]="true"
-                                                                [filter]="false"
-                                                                styleClass="p-mb-2 p-mb-md-0 w-100"
-                                                                emptyFilterMessage="No BLF Errors found"
-                                                                optionValue="key" optionLabel="label"
-                                                                formControlName="blfId"
-                                                                [(ngModel)]="selectedBlfId"
-                                                                [ngClass]="{'invalid-field':channelForm.get('blfId')?.touched &&
-                                                                channelForm.get('blfId')?.hasError('required')}"
-                                                                (onChange)="onBlfChange()">
-                                                                <ng-template let-group pTemplate="group">
-                                                                    <div class="flex align-items-center">
-                                                                        <span>{{group.value}}</span>
-                                                                    </div>
-                                                                </ng-template>
-                                                                </p-multiSelect>
-                                                                <small
-                                                                    class="p-error" *ngIf="channelForm.get('blfId')?.touched &&
-                                                                    channelForm.get('blfId')?.hasError('required')">
-                                                                    BLF Errors is required
-                                                                </small>
-                                                            </div>
-                                                            </ng-container>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -766,9 +607,9 @@
                                 <button type="button" class="btn btn-primary float-end" (click)="prevPage()">Back</button>
                             </div>
                             <div class="col-6">
-                                <div *ngIf="loading && loadingRunName" class="spinner-border text-info" role="status">
+                                <div *ngIf="loading" class="spinner-border text-info" role="status">
                                 </div>
-                                <button *ngIf="!loading && !loadingRunName" type="button" class="btn btn-primary active float-start" [disabled]="!channelForm.valid" (click)="nextPage()">Continue</button>
+                                <button *ngIf="!loading" type="button" class="btn btn-primary active float-start" [disabled]="!channelForm.valid" (click)="nextPage()">Continue</button>
                             </div>
                         </div>
                     </form>

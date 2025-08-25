@@ -96,23 +96,7 @@ export class TestAddComponent implements OnInit {
   selectedrfrLogLevelId!: any;
 
 
-    gateways = [
-  { id: 1, name: 'Gateway 1', ip: '192.168.0.1', interferer: false, enabled: true },
-  { id: 2, name: 'Gateway 2', ip: '192.168.0.2', interferer: false, enabled: true },
-  { id: 3, name: 'Gateway 3', ip: '192.168.0.3', interferer: false, enabled: false },
-  { id: 4, name: 'Gateway 4', ip: '192.168.0.4', interferer: false, enabled: false },
-  { id: 5, name: 'Gateway 5', ip: '192.168.0.5', interferer: false, enabled: false },
-  { id: 6, name: 'Gateway 6', ip: '192.168.0.6', interferer: false, enabled: false },
-  { id: 7, name: 'Gateway 7', ip: '192.168.0.7', interferer: false, enabled: false },
-  { id: 8, name: 'Gateway 8', ip: '192.168.0.8', interferer: false, enabled: false },
-  { id: 9, name: 'Gateway 9', ip: '192.168.0.9', interferer: false, enabled: false },
-  { id: 10, name: 'Gateway 10', ip: '192.168.0.10', interferer: false, enabled: false },
-  { id: 11, name: 'Gateway 11', ip: '192.168.0.11', interferer: false, enabled: false },
-  { id: 12, name: 'Gateway 12', ip: '192.168.0.12', interferer: false, enabled: false },
-  { id: 13, name: 'Gateway 13', ip: '192.168.0.13', interferer: false, enabled: false },
-  { id: 14, name: 'Gateway 14', ip: '192.168.0.14', interferer: false, enabled: false },
-  { id: 15, name: 'Gateway 15', ip: '192.168.0.15', interferer: true, enabled: false },
-  ];
+  gateways:any = [];
 
   inventoryTypes = [
     { label: 'EPC: {SCC_CR: 3, SCC_PROTECTION: 2, SCC_ID: 3, SCC_CODE: 1}', value: 'EPC: {SCC_CR: 3, SCC_PROTECTION: 2, SCC_ID: 3, SCC_CODE: 1}' },
@@ -160,7 +144,6 @@ export class TestAddComponent implements OnInit {
       .subscribe({
         next: (data: any) => {
           this.fixtureList = <any[]>data.data;
-          console.log('fixtureList', this.fixtureList);
           this.initializeForm(0);
           this.loading = false;
         },
@@ -175,9 +158,11 @@ export class TestAddComponent implements OnInit {
       case 0: {
         // Get previously selected gateway IDs from testDetails if available
         const previouslySelectedGatewayIds = this.testDetails.gateWayId || [];
-        
+
+
         this.fixtureForm = new FormGroup({
           fixtureId: new FormControl(this.testDetails.fixtureId, [Validators.required]),
+          
           supportedTestId: new FormControl(this.testDetails.supportedTestId),
           readerId: new FormControl(this.testDetails.readerId),
           regionId: new FormControl(this.testDetails.regionId),
@@ -193,13 +178,17 @@ export class TestAddComponent implements OnInit {
         break;
       }
       case 1: {
+        // Determine if fields should be required based on customInputEnabled
+        const shouldRequireFields = !this.customInputEnabled && !this.testDetails.customInputEnabled;
+        const requiredValidators = shouldRequireFields ? [Validators.required] : [];
+        
         this.channelForm = new FormGroup({
-          rfModeId: new FormControl(this.testDetails.rfModeId, [Validators.required]),
-          channelId: new FormControl(this.testDetails.channelId, [Validators.required]),
-          powerId: new FormControl(this.testDetails.powerId, [Validators.required]),
+          rfModeId: new FormControl(this.testDetails.rfModeId, requiredValidators),
+          channelId: new FormControl(this.testDetails.channelId, requiredValidators),
           testSave: new FormControl(this.testDetails.is_saved),
           customInputEnabled: new FormControl(this.testDetails.customInputEnabled || this.customInputEnabled),
         });
+        
         // Sync customInputEnabled with testDetails
         if (this.testDetails.customInputEnabled !== undefined) {
           this.customInputEnabled = this.testDetails.customInputEnabled;
@@ -212,80 +201,39 @@ export class TestAddComponent implements OnInit {
               Validators.pattern(/^(\s+\S+\s*)*(?!\s).*$/),
             ])
           );
+          }
+          if (this.rfModeList.length === 1 && this.rfModeList.length === 1) {
+            this.selectedRfModeId = [this.rfModeList[0]?.id];
+          } else {
+            const items = this.getDropdownValues(this.rfModeList);
+            this.assignDropdownValues('selectedRfModeId', items);
+          }
+          if (this.channelList.length === 1 && this.channelList.length === 1) {
+            this.selectedChannelId = [this.channelList[0]?.id];
+          } else {
+            const items = this.getDropdownValues(this.channelList);
+            this.assignDropdownValues('selectedChannelId', items);
+          }
+          this.channelForm.addControl('runComment', new FormControl(this.testDetails.runComment, [this.jsonValidator]));
+          this.channelForm.addControl('inventoryTypes', new FormControl(this.testDetails.inventoryTypes || [], ));
+          this.channelForm.addControl('searchTargets', new FormControl(this.testDetails.searchTargets || []));
+          this.channelForm.addControl('sessions', new FormControl(this.testDetails.sessions || []));
+          this.channelForm.addControl('qAlgos', new FormControl(this.testDetails.qAlgos || []));
+          this.channelForm.addControl('rxFilterControls', new FormControl(this.testDetails.rxFilterControls || []));
+          this.channelForm.addControl('beamConfigurations', new FormControl(this.testDetails.beamConfigurations || []));
+          this.channelForm.addControl('captureDurations', new FormControl(this.testDetails.captureDurations || null));
+          this.channelForm.addControl('tagReports', new FormControl(this.testDetails.tagReports || []));
+          break;
         }
-        if (this.rfModeList.length === 1 && this.rfModeList[0]?.items?.length === 1) {
-          this.selectedRfModeId = [this.rfModeList[0]?.items[0]?.key];
-        } else {
-          const items = this.getDropdownValues(this.rfModeList);
-          this.assignDropdownValues('selectedRfModeId', items);
-        }
-        if (this.channelList.length === 1 && this.channelList[0]?.items?.length === 1) {
-          this.selectedChannelId = [this.channelList[0]?.items[0]?.key];
-        } else {
-          const items = this.getDropdownValues(this.channelList);
-          this.assignDropdownValues('selectedChannelId', items);
-        }
-        if (this.powerList.length === 1 && this.powerList[0]?.items?.length === 1) {
-          this.selectedPowerId = [this.powerList[0]?.items[0]?.key];
-        } else {
-          const items = this.getDropdownValues(this.powerList);
-          this.assignDropdownValues('selectedPowerId', items);
-        }
-        if (this.isBERTest()) {
-          this.channelForm.addControl(
-            'blfId',
-            new FormControl(this.testDetails.blfId, [Validators.required])
-          );
-          this.channelForm.addControl(
-            'timesId',
-            new FormControl(this.testDetails.timesId, [Validators.required])
-          );
-        }
-        this.channelForm.addControl('rfrLogLevelId', new FormControl(this.testDetails.rfrLogLevel));
-        this.channelForm.addControl('runComment', new FormControl(this.testDetails.runComment, [this.jsonValidator]));
-        this.channelForm.addControl('inventoryTypes', new FormControl(this.testDetails.inventoryTypes || []));
-        this.channelForm.addControl('searchTargets', new FormControl(this.testDetails.searchTargets || []));
-        this.channelForm.addControl('sessions', new FormControl(this.testDetails.sessions || []));
-        this.channelForm.addControl('qAlgos', new FormControl(this.testDetails.qAlgos || []));
-        this.channelForm.addControl('rxFilterControls', new FormControl(this.testDetails.rxFilterControls || []));
-        this.channelForm.addControl('beamConfigurations', new FormControl(this.testDetails.beamConfigurations || []));
-        this.channelForm.addControl('captureDurations', new FormControl(this.testDetails.captureDurations || null));
-        this.channelForm.addControl('tagReports', new FormControl(this.testDetails.tagReports || []));
-        if (this.timesList?.length === 1 && this.timesList[0]?.items?.length === 1) {
-          this.selectedTimesId = [this.timesList[0]?.items[0]?.key];
-        } else {
-          const items = this.getDropdownValues(this.timesList);
-          this.assignDropdownValues('selectedTimesId', items);
-        }
-        if (this.blfList?.length === 1 && this.blfList[0]?.items?.length === 1) {
-          this.selectedBlfId = [this.blfList[0]?.items[0]?.key];
-        } else {
-          const items = this.getDropdownValues(this.blfList);
-          this.assignDropdownValues('selectedBlfId', items);
-        }
-        if (this.versionList.length === 1 && this.versionList[0]?.items?.length === 1) {
-          this.selectedVersionId = this.versionList[0]?.items[0]?.key;
-        } else {
-          const items = this.getDropdownValues(this.versionList);
-          this.assignDropdownValues('selectedVersionId', items);
-        }
-        if (this.rfrLogLevelList.length === 1) {
-          this.selectedrfrLogLevelId = this.rfrLogLevelList[0]?.key;
-        } else {
-          const items = this.getDropdownValues(this.rfrLogLevelList);
-          this.assignDropdownValues('selectedrfrLogLevelId', items);
-        }
-        break;
-      }
-      case 2: {
-        this.runNameForm = new FormGroup({
-          runName: new FormControl(this.testDetails.runName, [
-            Validators.required,
-            Validators.pattern(/^(\s+\S+\s*)*(?!\s).*$/),
-          ]),
-        });
-        this.runNameForm.controls['runName'].valueChanges
-          .pipe(
+        case 2: {
+          this.runNameForm = new FormGroup({
+            runName: new FormControl(this.testDetails.runName, [
+              Validators.required,
+              Validators.pattern(/^(\s+\S+\s*)*(?!\s).*$/),
+            ]),
+          });
+          this.runNameForm.controls['runName'].valueChanges
+            .pipe(
             debounceTime(500),
             distinctUntilChanged(),
             switchMap((testName: string) => {
@@ -319,6 +267,8 @@ export class TestAddComponent implements OnInit {
     switch (this.activeIndex) {
       case 0:
         this.testDetails.regionId = this.fixtureForm.controls['regionId'].value;
+        this.testDetails.fixtureId = this.fixtureForm.controls['fixtureId'].value;
+        this.testDetails.supportedTestId = this.fixtureForm.controls['supportedTestId'].value;
         // Capture selected gateway IDs
         const selectedGatewayIds = this.fixtureForm.controls['selectedGatewayIds'].value;
         if (selectedGatewayIds && selectedGatewayIds.length > 0) {
@@ -328,16 +278,17 @@ export class TestAddComponent implements OnInit {
             // Store gateway IDs as array and names as string in testDetails
             this.testDetails.gateWayId = selectedGatewayIds;
             this.testDetails.gateWayName = selectedGateways.map(gateway => gateway.name).join(', ');
-            console.log('Selected Gateways:', selectedGateways);
           }
         }
         if (this.testDetails.regionId) {
           this.testDetails.regionName = this.regionList.find(
             (x: any) => x.id == this.testDetails.regionId
           ).name;
+          const selectedIds = this.getSelectedGatewaysReaders();
+          console.log('Selected Gateway IDs:', selectedIds);
           const GetRFModes = this.executorService.getRFModes(
             this.testDetails.supportedTestId,
-            this.testDetails.readerId,
+            selectedIds,
             this.testDetails.regionId,
             this.testDetails.fixtureId
           );
@@ -347,47 +298,16 @@ export class TestAddComponent implements OnInit {
             this.testDetails.regionId,
             this.testDetails.fixtureId
           );
-          const GetPowerList = this.executorService.getPowers(
-            this.testDetails.supportedTestId,
-            this.testDetails.readerId,
-            this.testDetails.regionId,
-            this.testDetails.fixtureId
-          );
-          this.loading = true;
-          const testType = (this.testDetails.supportedTestId || '').split('.')[0];
-          const GetTimesList = this.executorService.getTimes(
-            this.testDetails.supportedTestId,
-            this.testDetails.readerId,
-            this.testDetails.regionId,
-            this.testDetails.fixtureId
-          );
-          const GetBLFList = this.executorService.getBLF(
-            this.testDetails.supportedTestId,
-            this.testDetails.readerId,
-            this.testDetails.regionId,
-            this.testDetails.fixtureId
-          );
+
           forkJoin([
             GetRFModes,
             GetChannels,
-            GetPowerList,
-            GetTimesList,
-            GetBLFList,
           ]).subscribe({
             next: (data) => {
+              console.log('RF Modes data:', data[0]); // Debug log for RF Modes
+              console.log('Channels data:', data[1]); // Debug log for Channels
               this.rfModeList = this.executorService.isEmpty(data[0]);
               this.channelList = this.executorService.isEmpty(data[1]);
-              this.powerList = this.executorService.isEmpty(data[2]);
-              this.timesList = this.executorService.isEmpty(data[3]);
-              this.blfList = this.executorService.isEmpty(data[4]);
-              this.rfrLogLevelList = [
-                {
-                  'key': 'INFO',
-                },
-                {
-                  'key': 'DEBUG',
-                },
-              ];
             },
             error: () => {
               this.loading = false;
@@ -403,8 +323,8 @@ export class TestAddComponent implements OnInit {
         break;
       case 1: {
         this.testDetails.rfModeId = this.channelForm.controls['rfModeId'].value;
+        this.testDetails.rfModeName = this.channelForm.controls['rfModeId'].value;
         this.testDetails.channelId = this.channelForm.controls['channelId'].value;
-        this.testDetails.powerId = this.channelForm.controls['powerId'].value;
         this.testDetails.rfModeName = this.getSelectedNames(
           this.testDetails.rfModeId,
           this.rfModeList
@@ -413,11 +333,6 @@ export class TestAddComponent implements OnInit {
           this.testDetails.channelId,
           this.channelList
         );
-        this.testDetails.powerName = this.getSelectedNames(
-          this.testDetails.powerId,
-          this.powerList
-        );
-        this.testDetails.rfrLogLevel = this.rfrLogLevelList[0].key;
         this.testDetails.runComment = this.channelForm.controls['runComment'].value;
         this.testDetails.inventoryTypes = this.channelForm.controls['inventoryTypes'].value;
         this.testDetails.inventoryTypesName = (this.testDetails.inventoryTypes || []).join(', ');
@@ -443,19 +358,6 @@ export class TestAddComponent implements OnInit {
         this.viewCalendar = true;
         this.visible = false;
         this.showCalendar = false;
-        if (this.isBERTest()) {
-          this.testDetails.timesId = this.channelForm.controls['timesId'].value;
-          this.testDetails.blfId = this.channelForm.controls['blfId'].value;
-          this.testDetails.timesName = this.getSelectedNames(
-            this.testDetails.timesId,
-            this.timesList
-          );
-          this.testDetails.blfName = this.getSelectedNames(this.testDetails.blfId, this.blfList);
-        }
-        this.testDetails.versionName = this.getSelectedNames(
-          this.testDetails.versionId,
-          this.versionList
-        );
         this.loading = true;
         this.loadingRunName = true;
         this.fixtureControlListingService
@@ -492,13 +394,7 @@ export class TestAddComponent implements OnInit {
           });
         const data = {
           test: this.testDetails.supportedTestName,
-          reader: this.testDetails.readerName,
           region: this.testDetails.regionName,
-          rf_mode: this.testDetails.rfModeName,
-          channel: this.testDetails.channelName,
-          tx_power: this.testDetails.powerName,
-          t1_times: this.testDetails.timesName,
-          blf_errors: this.testDetails.blfName,
         };
         this.executorService
           .getRunName(data)
@@ -671,16 +567,6 @@ export class TestAddComponent implements OnInit {
         },
       });
   }
-  onTimesChange() {
-    this.testDetails.timesId = this.channelForm.controls['timesId'].value;
-    console.log('timesId', this.testDetails.timesId);
-  }
-  onBlfChange() {
-    this.testDetails.blfId = this.channelForm.controls['blfId'].value;
-  }
-  onVersionChange() {
-    this.testDetails.versionId = this.channelForm.controls['versionId'].value;
-  }
   onTestSaveChange(event: any) {
     if (event.checked) {
       this.testDetails.is_saved = true;
@@ -778,12 +664,10 @@ export class TestAddComponent implements OnInit {
     if (!Ids || !Ids.length) return '';
     const arr: string[] = [];
     list.forEach((el: any) => {
-      el.items.forEach((item: any) => {
-        if (Ids.includes(item.key)) {
-          arr.push(item.label);
+      if (Ids.includes(el.id)) {
+          arr.push(el.name);
         }
       });
-    });
     return arr.join();
   }
   isBERTest() {
@@ -866,22 +750,22 @@ export class TestAddComponent implements OnInit {
     // Don't reset gateway selections when resetting other fields
   }
   resetSupportedTestFields() {
-    this.selectedSupportedTestId = '';
+    // this.selectedSupportedTestId = '';
     this.selectedReaderId = '';
-    this.selectedRegionId = '';
+    // this.selectedRegionId = '';
     // Reset gateway selections when changing supported test
-    this.resetGatewayFields();
+    // this.resetGatewayFields();
   }
   resetReaderFields() {
     this.selectedReaderId = '';
-    this.selectedRegionId = '';
+    // this.selectedRegionId = '';
     // Reset gateway selections when changing reader
     this.resetGatewayFields();
   }
   resetRegionFields() {
-    this.selectedRegionId = '';
+    // this.selectedRegionId = '';
     // Reset gateway selections when changing region
-    this.resetGatewayFields();
+    // this.resetGatewayFields();
   }
   resetGatewayFields() {
     this.testDetails.gateWayId = [];
@@ -891,49 +775,37 @@ export class TestAddComponent implements OnInit {
     }
   }
   getSupportedTestList() {
-    console.log('getSupportedTestList called');
     this.testDetails.fixtureId = this.fixtureForm.controls['fixtureId'].value;
-    console.log('Selected fixtureId:', this.testDetails.fixtureId);
         if (this.testDetails.fixtureId) {
           const fixture = this.fixtureList.find((x: any) => x.id == this.testDetails.fixtureId);
-          this.testDetails.fixtureName = fixture.label;
+          this.testDetails.fixtureName = fixture.name;
           this.loading = true;
           this.supportedTestList = fixture.test_types || [];
-          console.log('supportedTestList', this.supportedTestList);
           if (this.supportedTestList.length === 1) {
-            console.log('Only one supported test available:', this.supportedTestList[0]?.id);
             this.selectedSupportedTestId = this.supportedTestList[0]?.id;
-            console.log('Auto-selected supportedTestId:', this.selectedSupportedTestId);
-            this.fixtureForm.controls['supportedTestId'].setValue(this.selectedSupportedTestId);
+            // this.fixtureForm.controls['supportedTestId'].setValue(this.selectedSupportedTestId);
           } else {
             const items = this.getDropdownValues(this.supportedTestList);
             this.assignDropdownValues('selectedSupportedTestId', items);
           }
+          // const items = this.getDropdownValues(this.supportedTestList);
+          // this.assignDropdownValues('selectedSupportedTestId', items);
           this.loading = false;
         }
   }
   getReaderList() {
-    this.testDetails.supportedTestId = this.fixtureForm.controls['supportedTestId'].value;
-        if (this.testDetails.supportedTestId) {
-          this.testDetails.supportedTestName = this.supportedTestList
-            .find((x: any) => x.items.find((e: any) => e.key == this.testDetails.supportedTestId))
-            .items.find((e: any) => e.key == this.testDetails.supportedTestId).label;
-          this.testDetails.supportedTestGroup = this.supportedTestList.find((x: any) =>
-            x.items.find((e: any) => e.key == this.testDetails.supportedTestId)
-          ).value;
+    this.testDetails.regionId = this.fixtureForm.controls['regionId'].value;
+        if (this.testDetails.regionId) {
+          this.testDetails.regionName = this.regionList.find((x: any) => x.id == this.testDetails.regionId).name;
+          this.testDetails.supportedTestName = this.supportedTestList.find((x: any) => x.id == this.testDetails.supportedTestId).name;
           this.loading = true;
           this.executorService
-            .getReader(this.testDetails.supportedTestId, this.testDetails.fixtureId)
+            .getReader(this.testDetails.regionId, this.testDetails.fixtureId)
             .pipe(take(1))
             .subscribe({
               next: (data: any) => {
-                this.readerList = data;
-                if (this.readerList.length === 1 && this.readerList[0]?.items?.length === 1) {
-                  this.selectedReaderId = this.readerList[0]?.items[0]?.key;
-                } else {
-                  const items = this.getDropdownValues(this.readerList);
-                  this.assignDropdownValues('selectedReaderId', items);
-                }
+                // this.readerList = data.data || [];
+                this.gateways = data.data || [];
                 this.loading = false;
               },
               error: () => {
@@ -944,7 +816,10 @@ export class TestAddComponent implements OnInit {
         }
   }
   getRegionList() {
-    console.log('getRegionList called');
+    console.log('Getting Region List');
+    this.testDetails.supportedTestId = this.fixtureForm.controls['supportedTestId'].value;
+    this.testDetails.fixtureName = this.fixtureList.find((x: any) => x.id == this.testDetails.fixtureId).name;
+    this.testDetails.supportedTestName = this.supportedTestList.find((x: any) => x.id == this.testDetails.supportedTestId).name;
     this.testDetails.fixtureId = this.fixtureForm.controls['fixtureId'].value;
         if (this.testDetails.fixtureId) {
           this.loading = true;
@@ -957,12 +832,14 @@ export class TestAddComponent implements OnInit {
             .pipe(take(1))
             .subscribe({
               next: (data: any) => {
-                console.log('Region data:', data);
                 this.regionList = data.data || [];
+                console.log('Region List:', this.regionList);
                 if (this.regionList.length === 1) {
                   this.selectedRegionId = this.regionList[0]?.id;
                 } else {
+                  console.log('Multiple Regions Found');
                   const items = this.getDropdownValues(this.regionList);
+                  console.log('Region Items:', items);
                   this.assignDropdownValues('selectedRegionId', items);
                 }
                 this.loading = false;
@@ -980,14 +857,19 @@ export class TestAddComponent implements OnInit {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const _this: any = this;
     const value = _this[key];
-    console.log(`Assigning value for ${key}:`, value);
-    console.log(`Available items for ${key}:`, items);
+    console.log(`Assigning values for ${key}:`, value, items);
     if (value) {
       const previousSelectedValue = Array.isArray(value) ? value : [value];
       const hasPreviousValue = (items || []).some((value: any) =>
         previousSelectedValue.includes(value)
       );
+      console.log('Previously Selected Gateway IDs:', previousSelectedValue);
+      console.log('Retaining Previous Value:', previousSelectedValue);
+        console.log('Available Items:', items);
+        console.log('key:', key);
+      console.log('hasPreviousValue:', hasPreviousValue);
       if (hasPreviousValue && previousSelectedValue.length > 0) {
+        
         _this[key] = value;
       } else {
         if (
@@ -1003,6 +885,7 @@ export class TestAddComponent implements OnInit {
         }
       }
     } else {
+
       if (
         key === 'selectedRfModeId' ||
         key === 'selectedChannelId' ||
@@ -1018,7 +901,6 @@ export class TestAddComponent implements OnInit {
   }
 
   getDropdownValues(values: any = []) {
-    console.log('getDropdownValues called with:', values);
     const inputArray = Array.isArray(values) ? values : [values];
     return inputArray.reduce((prev: any, curr: any) => {
       if (curr?.items) {
@@ -1039,6 +921,10 @@ export class TestAddComponent implements OnInit {
   getSelectedGateways(): any[] {
     const selectedIds = this.getSelectedGatewayIds();
     return selectedIds.length > 0 ? this.gateways.filter(gateway => selectedIds.includes(gateway.id)) : [];
+  }
+
+  getSelectedGatewaysReaders(): any[] {
+    return [...new Set(this.getSelectedGateways().map(gateway => gateway.reader_id))];
   }
 
   // Method to handle checkbox selection
@@ -1132,15 +1018,35 @@ export class TestAddComponent implements OnInit {
     const timesControl = this.channelForm.get('timesId');
     const blfControl = this.channelForm.get('blfId');
     
+    // Collapsible section controls
+    const inventoryTypesControl = this.channelForm.get('inventoryTypes');
+    const searchTargetsControl = this.channelForm.get('searchTargets');
+    const sessionsControl = this.channelForm.get('sessions');
+    const qAlgosControl = this.channelForm.get('qAlgos');
+    const rxFilterControlsControl = this.channelForm.get('rxFilterControls');
+    const beamConfigurationsControl = this.channelForm.get('beamConfigurations');
+    const captureDurationsControl = this.channelForm.get('captureDurations');
+    const tagReportsControl = this.channelForm.get('tagReports');
+    
     if (this.customInputEnabled) {
-      // When custom input is enabled, remove required validators from other fields
+      // When custom input is enabled, remove required validators from all collapsible section fields
       rfModeControl?.clearValidators();
       channelControl?.clearValidators();
       powerControl?.clearValidators();
       if (timesControl) timesControl.clearValidators();
       if (blfControl) blfControl.clearValidators();
+      
+      // Clear validators for collapsible section fields
+      inventoryTypesControl?.clearValidators();
+      searchTargetsControl?.clearValidators();
+      sessionsControl?.clearValidators();
+      qAlgosControl?.clearValidators();
+      rxFilterControlsControl?.clearValidators();
+      beamConfigurationsControl?.clearValidators();
+      captureDurationsControl?.clearValidators();
+      tagReportsControl?.clearValidators();
     } else {
-      // When custom input is disabled, restore required validators
+      // When custom input is disabled, restore required validators for key fields only
       rfModeControl?.setValidators([Validators.required]);
       channelControl?.setValidators([Validators.required]);
       powerControl?.setValidators([Validators.required]);
@@ -1148,14 +1054,27 @@ export class TestAddComponent implements OnInit {
         if (timesControl) timesControl.setValidators([Validators.required]);
         if (blfControl) blfControl.setValidators([Validators.required]);
       }
+      
+      // Note: Collapsible section fields remain optional even when custom input is disabled
+      // as they are additional configuration options, not core requirements
     }
     
-    // Update form validation status
+    // Update form validation status for all controls
     rfModeControl?.updateValueAndValidity();
     channelControl?.updateValueAndValidity();
     powerControl?.updateValueAndValidity();
     if (timesControl) timesControl.updateValueAndValidity();
     if (blfControl) blfControl.updateValueAndValidity();
+    
+    // Update collapsible section controls
+    inventoryTypesControl?.updateValueAndValidity();
+    searchTargetsControl?.updateValueAndValidity();
+    sessionsControl?.updateValueAndValidity();
+    qAlgosControl?.updateValueAndValidity();
+    rxFilterControlsControl?.updateValueAndValidity();
+    beamConfigurationsControl?.updateValueAndValidity();
+    captureDurationsControl?.updateValueAndValidity();
+    tagReportsControl?.updateValueAndValidity();
   }
 
   // Method to toggle reader configuration collapse state

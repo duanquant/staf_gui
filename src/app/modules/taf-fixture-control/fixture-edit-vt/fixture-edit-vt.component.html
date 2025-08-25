@@ -1,5 +1,5 @@
 <div class="container">
-  <h3>Fixture Creation Details</h3>
+  <h3>Fixture Details</h3>
   <div class="mb-3">
     <strong>Fixture:</strong> {{ fixture.name }} <br>
     <strong>Test Bench Version:</strong> {{ fixture.testBenchVersion }} <br>
@@ -45,16 +45,49 @@
 
         <td>{{ reader.name }}</td>
 
-        <td>
-          <input type="text" [(ngModel)]="reader.ip" class="form-control" />
+        <td class="ip-cell">
+          <div class="d-flex align-items-center gap-2">
+            <input
+              type="text"
+              class="form-control"
+              [readonly]="!reader.isEditing"
+              [(ngModel)]="reader.tempIp"
+            />
+            <button
+              pButton
+              type="button"
+              class="p-button-rounded p-button-text"
+              [disabled]="reader.saving"
+              [icon]="reader.saving ? 'pi pi-spin pi-spinner' : (reader.isEditing ? 'pi pi-check' : 'pi pi-pencil')"
+              (click)="reader.isEditing ? saveIp(reader) : startEditIp(reader)"
+              title="{{ reader.isEditing ? 'Save' : 'Edit' }}"
+            ></button>
+          </div>
         </td>
 
-        <td>
-          <p-toggleButton 
-            [(ngModel)]="reader.interferer" 
-            onLabel="Yes" offLabel="No">
-          </p-toggleButton>
+        <td class="interf-cell">
+          <div class="interf-wrapper">
+            <div class="interf-toggle">
+              <p-inputSwitch
+                [(ngModel)]="reader.tempInterferer"
+                [disabled]="!reader.isInterfEditing">
+              </p-inputSwitch>
+            </div>
+
+            <div class="interf-btn">
+              <button
+                pButton
+                type="button"
+                class="p-button-rounded p-button-text"
+                [disabled]="reader.savingInterf"
+                [icon]="reader.savingInterf ? 'pi pi-spin pi-spinner' : (reader.isInterfEditing ? 'pi pi-check' : 'pi pi-pencil')"
+                (click)="reader.isInterfEditing ? saveInterferer(reader) : startEditInterferer(reader)"
+                [title]="reader.isInterfEditing ? 'Save' : 'Edit'">
+              </button>
+            </div>
+          </div>
         </td>
+
       </tr>
 
       <!-- "no results" row -->

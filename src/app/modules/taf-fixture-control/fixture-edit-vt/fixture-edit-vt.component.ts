@@ -3,15 +3,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FixtureControlService } from 'src/app/services/fixture-control.service';
 
 @Component({
-  selector: 'app-fixture-edit',
+  selector: 'staf-fixture-edit-vt',
   templateUrl: './fixture-edit-vt.component.html',
-  // styleUrls: ['./fixture-edit-vt.component.css']
+  styleUrls: ['./fixture-edit-vt.component.css']
 })
 
 export class FixtureEditVTComponent {
   fixtureName = '';
-  fixtureID = 1;
-  // loading = true;
+  fixtureID = 3; // hardcoded
 
   fixture: {
     name: string;
@@ -60,6 +59,19 @@ export class FixtureEditVTComponent {
       }
     });
   }
+  
+  handleFileUpload(event: any): void {
+    const file = event.target.files?.[0];
+    if (file) {
+      this.fixtureService.uploadTags(this.fixtureName, file).subscribe({
+        next: () => alert('Tag file uploaded successfully.'),
+        error: err => {
+          console.error('Upload failed:', err);
+          alert('Failed to upload tag file.');
+        }
+      });
+    }
+  }
 
   loadAllReaders(): void {
     this.fixtureService.getAllFixtureReaders().subscribe({
@@ -78,6 +90,16 @@ export class FixtureEditVTComponent {
           name: r.name ?? '(unnamed)',
           ip: r.hostaddress ?? '',
           interferer: r?.is_interferer === true,
+
+          // IP edit state
+          isEditing: false,
+          tempIp: r.hostaddress ?? '',
+          saving: false,
+
+          // interferer edit state
+          isInterfEditing: false,
+          tempInterferer: r?.is_interferer === true,
+          savingInterf: false,
         }));
 
         // build unique region list for the filter dropdown
@@ -99,23 +121,65 @@ export class FixtureEditVTComponent {
     );
   }
 
-  /* 
-  toggleInterferer(reader: any) {
-    reader.interferer = !reader.interferer;
+  startEditIp(row: any) {
+    row.tempIp = row.ip;
+    row.isEditing = true;
   }
-  */
 
-  handleFileUpload(event: any): void {
-    const file = event.target.files?.[0];
-    if (file) {
-      this.fixtureService.uploadTags(this.fixtureName, file).subscribe({
-        next: () => alert('Tag file uploaded successfully.'),
-        error: err => {
-          console.error('Upload failed:', err);
-          alert('Failed to upload tag file.');
-        }
-      });
+  saveIp(row: any) {
+    // normalize + short-circuit if unchanged
+    const newIp = (row.tempIp || '').trim();
+    if (newIp === row.ip) {
+      row.isEditing = false;
+      return;
     }
+
+    row.saving = true;
+    console.log(row.id, newIp);
+    this.fixtureService.updateFixtureReader(row.id, { hostaddress: newIp }).subscribe({
+      next: () => {
+        row.ip = newIp;
+        row.isEditing = false;
+        row.saving = false;
+      },
+      error: (err) => {
+        console.error('Failed to save IP:', err);
+        // revert
+        row.tempIp = row.ip;
+        row.isEditing = false;
+        row.saving = false;
+        alert('Failed to save IP address.');
+      }
+    });
+  }
+
+  startEditInterferer(row: any) {
+    row.tempInterferer = !!row.interferer;
+    row.isInterfEditing = true;
+  }
+
+  saveInterferer(row: any) {
+    const newVal = !!row.tempInterferer;
+    if (newVal === row.interferer) { // nothing changed
+      row.isInterfEditing = false;
+      return;
+    }
+
+    row.savingInterf = true;
+    this.fixtureService.updateFixtureReader(row.id, { is_interferer: newVal }).subscribe({
+      next: () => {
+        row.interferer = newVal;
+        row.isInterfEditing = false;
+        row.savingInterf = false;
+      },
+      error: (err) => {
+        console.error('Failed to save interferer:', err);
+        row.tempInterferer = row.interferer; // revert UI value
+        row.isInterfEditing = false;
+        row.savingInterf = false;
+        alert('Failed to save interferer status.');
+      }
+    });
   }
 
   goBack(): void {

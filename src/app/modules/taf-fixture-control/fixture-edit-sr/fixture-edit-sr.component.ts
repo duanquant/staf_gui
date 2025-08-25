@@ -34,7 +34,7 @@ interface SwitchRow {
 
 export class FixtureEditSRComponent {
   fixtureName = '';
-  fixtureID = 3; // hardcoded
+  fixtureID = 1; // hardcoded
   
   fixture: {
     name: string;
@@ -52,7 +52,23 @@ export class FixtureEditSRComponent {
   selectedRegion = '';
   searchQuery = '';
   regions: string[] = [];
-  readersTable: any[] = [];
+  
+  readersTable: Array<{
+    id: number;                 // fixture_reader.id
+    regions: string[];
+    location: number | null;
+    name: string;
+    ip: string;                 // persisted IP
+    interferer: boolean | null; // persisted interferer (can be null)
+    // IP editing state
+    tempIp: string;
+    isEditing: boolean;
+    saving: boolean;
+    // Interferer editing state
+    tempInterferer: boolean;
+    isInterfEditing: boolean;
+    savingInterf: boolean;
+  }> = [];
 
   // dropdown options used in RFSW tab
   readers: ReaderOption[] = [];
@@ -126,47 +142,27 @@ export class FixtureEditSRComponent {
         this.readers = items;
 
         // for readers tab table
-        this.readersTable = items.map(i => ({
-          id: i.fixtureReaderId,
-          regions: i.regions,
-          location: i['location'],
-          name: i.name,
-          ip: i.ip,
-          interferer: false
-        }));
+        this.readersTable = items.map((i) => ({
+            id: i.fixtureReaderId,
+            regions: i.regions,
+            location: i.location,
+            name: i.name,
+            ip: i.ip,
+            interferer: i.interferer,
+            // IP edit state
+            tempIp: i.ip,
+            isEditing: false,
+            saving: false,
+            // Interferer edit state
+            tempInterferer: !!i.interferer,
+            isInterfEditing: false,
+            savingInterf: false,
+          }));
+        
         this.makeRegionList();
       },
       error: err => console.error('Failed to load readers:', err)
     });
-    /*
-    this.fixtureService.getAllFixtureReaders().subscribe({
-      next: (rows) => {
-        // filter readers to this fixture
-        const mine = (rows || []).filter((r: any) => r.fixture_id === this.fixtureID);
-
-        // map readers → gateways
-        this.readersTable = mine.map((r: any) => ({
-          id: r.id,
-          // <-- map to an array of names
-          regions: Array.isArray(r?.reader?.regions)
-            ? r.reader.regions.map((t: any) => t?.name).filter(Boolean)
-            : [],
-          location: r?.location_id ?? null,
-          name: r.name ?? '(unnamed)',
-          ip: r.hostaddress ?? '',
-          interferer: r?.is_interferer === true,
-        }));
-
-        // build unique region list for the filter dropdown
-        const regionSet = new Set<string>();
-        this.readers.forEach(g => (g.regions || []).forEach((nm: string) => regionSet.add(nm)));
-        this.regions = Array.from(regionSet).sort();
-      },
-      error: (err) => {
-        console.error('Failed to load readers:', err);
-      }
-    });
-    */
   }
 
   filterReaders() {
@@ -175,6 +171,67 @@ export class FixtureEditSRComponent {
       (!this.selectedRegion || (g.regions || []).includes(this.selectedRegion)) &&
       (!q || (g.name || '').toLowerCase().includes(q))
     );
+  }
+
+  startEditIp(row: any) {
+    row.tempIp = row.ip;
+    row.isEditing = true;
+  }
+
+  saveIp(row: any) {
+    // normalize + short-circuit if unchanged
+    const newIp = (row.tempIp || '').trim();
+    if (newIp === row.ip) {
+      row.isEditing = false;
+      return;
+    }
+
+    row.saving = true;
+    console.log(row.id, newIp);
+    this.fixtureService.updateFixtureReader(row.id, { hostaddress: newIp }).subscribe({
+      next: () => {
+        row.ip = newIp;
+        row.isEditing = false;
+        row.saving = false;
+      },
+      error: (err) => {
+        console.error('Failed to save IP:', err);
+        // revert
+        row.tempIp = row.ip;
+        row.isEditing = false;
+        row.saving = false;
+        alert('Failed to save IP address.');
+      }
+    });
+  }
+
+  startEditInterferer(row: any) {
+    row.tempInterferer = !!row.interferer;
+    row.isInterfEditing = true;
+  }
+
+  saveInterferer(row: any) {
+    const newVal = !!row.tempInterferer;
+    if (newVal === row.interferer) { // nothing changed
+      row.isInterfEditing = false;
+      return;
+    }
+
+    row.savingInterf = true;
+    this.fixtureService.updateFixtureReader(row.id, { is_interferer: newVal }).subscribe({
+      next: () => {
+        row.interferer = newVal;
+        row.isInterfEditing = false;
+        row.savingInterf = false;
+      },
+      error: (err) => {
+        console.error('Failed to save interferer:', err);
+        row.tempInterferer = row.interferer; // revert UI value
+        row.isInterfEditing = false;
+        row.savingInterf = false;
+        alert('Failed to save interferer status.');
+      }
+    });
   }
 
 
@@ -226,37 +283,6 @@ export class FixtureEditSRComponent {
       },
       error: err => console.error('Failed to load reader switches:', err),
     });
-    /*
-    this.fixtureService.getAllFixtureReaderSwitches().subscribe({
-      next: (rows) => {
-        // filter by fixture and by switch type (SP6T = 1)
-        const mine = (rows || []).filter(
-          (r: any) => r.fixture_id === this.fixtureID && r.switch_type_id === 1
-        );
-
-        // Map API rows to UI rows
-        const mapped = mine.map((s: any, idx: number) => ({
-          id: s.id,
-          location: idx + 1, // you can replace with s.location_id if you want to display real location
-          switchType: this.switchTypeMap[s.switch_type_id] || `Type ${s.switch_type_id}`,
-          name: s.name ?? `Switch-${idx + 1}`,
-          ip: s.hostaddress ?? '',
-          expanded: false,
-          ports: Array.from({ length: 6 }, (_, j) => ({
-            number: j + 1,
-            reader: null, // TODO: prefill from API if/when backend provides port-reader mapping
-          })),
-        }));
-
-        // Ensure exactly 2 rows for SR (pad placeholders if fewer)
-        // ummm
-
-        // If API returns more than 2, keep the first 2 (or change to however many you want to show)
-        this.readerSwitchRows = mapped.slice(0, 2);
-      },
-      error: (err) => console.error('Failed to load reader switches:', err),
-    });
-    */
   }
 
   // fill row.ports from fixture_reader_switch_paths

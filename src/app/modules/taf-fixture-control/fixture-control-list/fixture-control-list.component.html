@@ -1,41 +1,17 @@
 <div class="container mt-4">
-  <h3>Fixture Control</h3>
-
-  <table class="table table-bordered mt-3">
-    <thead>
-      <tr>
-        <th>All Fixtures</th>
-        <th>Available</th>
-        <th>Edit</th>
-      </tr>
-    </thead>
-    <tbody *ngIf="fixtures.length > 0; else noFixtures">
-      <tr *ngFor="let fixture of fixtures">
-        <td>{{ fixture.name }}</td>
-        <td>
-          <i
-            class="pi"
-            [ngClass]="{
-              'pi-check-circle text-success': fixture.available,
-              'pi-times-circle text-danger': !fixture.available
-            }"
-          ></i>
-        </td>
-        <td>
-          <button 
-            pButton 
-            icon="pi pi-pencil" 
-            class="p-button-text"
-            [routerLink]="getEditRoute(fixture.name)">
-        </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <ng-template #noFixtures>
-    <tr>
-      <td colspan="3">NO fixtures at this time.</td>
-    </tr>
-  </ng-template>
+  <div class="col-lg-12">
+    <div class="card px-5 pb-5 pt-4">
+      <div class="row">
+        <div class="page-title flex-shrink-0 order-0">
+          <h2>{{ pageTitle }}</h2>
+        </div>
+      </div>
+      <div class="row">
+        <staf-status-grid></staf-status-grid>
+      </div>
+      <div class="row">
+        <staf-reservation-grid></staf-reservation-grid>
+      </div>
+    </div>
+  </div>
 </div>

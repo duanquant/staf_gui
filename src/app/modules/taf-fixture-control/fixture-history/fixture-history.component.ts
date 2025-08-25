@@ -67,13 +67,20 @@ export class FixtureHistoryComponent implements OnInit {
     }
   }
   getFixtureAvailabilityStatus() {
+    // for debug
+    console.log(this.fixture_id)
+
+
     this.fixtureControlListingService
       .getFixtureAvailabilityStatus(this.fixture_id)
+      // .getFixtureAvailabilityStatus("3") here as well, we need something like this instead
+      
       .pipe(take(1))
       .subscribe({
         next: (data: any) => {
           this.loading = false;
           this.fixture_name = data.fixture;
+
           this.pageTitle = data.fixture;
           this.availabilityFlag = data.is_available;
           if (!data.is_available) {

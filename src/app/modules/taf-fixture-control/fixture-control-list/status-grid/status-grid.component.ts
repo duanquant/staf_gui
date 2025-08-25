@@ -18,12 +18,12 @@ export class StatusGridComponent implements OnInit {
   // raw API model
   fixtureList: FixtureModel[] =[];
 
-  // current hard coded fixtures to access VT, MR, and SR
+  // current hard coded fixtures in order to access different pages for VT, MR, and SR
   fixtures = [
-      { name: 'STAF - VT - SD', available: true },
-      { name: 'STAF - VT - BH', available: false },
-      { name: 'STAF - MR - SD', available: true },
-      { name: 'STAF - SR - SD', available: true }
+      { name: 'STAF - VT - SD', id: 3, available: true }, // fixture IDs are hardcoded currently
+      { name: 'STAF - VT - BH', id: 1, available: false },
+      { name: 'STAF - MR - SD', id: 1, available: true },
+      { name: 'STAF - SR - SD', id: 2, available: true }
     ];
   
   constructor(

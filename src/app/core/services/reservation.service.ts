@@ -13,10 +13,10 @@ export class ReservationService {
   constructor(private http: HttpClient) {}
   
   addEvent(event:any) {
-    return this.http.post(`${environment.baseUrl}/executor/reservation`, event);
+    return this.http.post(`${environment.baseUrl}/executor/api/reservation`, event);
   }
   updateEvent(event:any) {
-    return this.http.put(`${environment.baseUrl}/executor/reservation/${event.id}`, {
+    return this.http.put(`${environment.baseUrl}/executor/api/reservation/${event.id}`, {
       'reserved_from': event.start,
       'reserved_to': event.end,
     });

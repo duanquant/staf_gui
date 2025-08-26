@@ -26,15 +26,15 @@
           <div class="col-md-6 py-3">
             <div class="info-card p-3 bg-white shadow-sm rounded">
               <h6 class="mb-2"><strong>Tag Details:</strong></h6>
-              <input type="file" (change)="handleFileUpload($event)" accept=".csv, .xlsx" />
-              <small class="text-muted d-block mt-1">Accepted: .csv, .xlsx</small>
+              <input type="file" (change)="handleFileUpload($event)" accept=".csv" />
+              <small class="text-muted d-block mt-1">Accepted: .csv</small>
             </div>
           </div>
         </div>
       </div>
 
       <!-- gateways -->
-      <div class="test-list-category mt-4 px-3 pt-3 pb-4">
+      <div class="test-list-category mt-4 px-3 pt-3 pb-5">
         <div class="row m-3">
           <div class="page-title flex-shrink-0 order-0">
             <h4>Gateways</h4>
@@ -60,75 +60,71 @@
         <!-- table -->
         <div class="row mx-3">
           <div class="col-12">
-            <div class="table-responsive">
-              <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                  <tr>
-                    <th>Region</th>
-                    <th>Location</th>
-                    <th>Gateway</th>
-                    <th style="width: 360px;">IP Address</th>
-                    <th style="width: 180px;">Interferer</th>
-                  </tr>
-                </thead>
+            <p-table [value]="filterGateways()" responsiveLayout="scroll">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>Region</th>
+                  <th>Location</th>
+                  <th>Gateway</th>
+                  <th>IP Address</th>
+                  <th>Interferer</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-reader>
+                <tr>
+                  <td>
+                    <ng-container *ngIf="reader.regions?.length; else noRegion">
+                      {{ reader.regions.join(', ') }}
+                    </ng-container>
+                    <ng-template #noRegion>Unknown</ng-template>
+                  </td>
 
-                <tbody>
-                  <tr *ngFor="let reader of filterGateways()">
-                    <td>
-                      <ng-container *ngIf="reader.regions?.length; else noRegion">
-                        {{ reader.regions.join(', ') }}
-                      </ng-container>
-                      <ng-template #noRegion>Unknown</ng-template>
-                    </td>
+                  <td>{{ reader.location ?? '—' }}</td>
 
-                    <td>{{ reader.location ?? '—' }}</td>
-                    <td>{{ reader.name }}</td>
+                  <td>{{ reader.name }}</td>
 
-                    <!-- editable IP -->
-                    <td class="ip-cell">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="text" class="form-control" [readonly]="!reader.isEditing"
-                          [(ngModel)]="reader.tempIp" />
-                        <button pButton type="button" class="p-button-rounded p-button-text" [disabled]="reader.saving"
-                          [icon]="reader.saving ? 'pi pi-spin pi-spinner' : (reader.isEditing ? 'pi pi-check' : 'pi pi-pencil')"
-                          (click)="reader.isEditing ? saveIp(reader) : startEditIp(reader)"
-                          [title]="reader.isEditing ? 'Save' : 'Edit'">
+                  <!-- editable IP -->
+                  <td class="ip-cell">
+                    <div class="d-flex align-items-center gap-4">
+                      <input type="text" class="form-control flex-grow-0" [readonly]="!reader.isEditing"
+                        [(ngModel)]="reader.tempIp" />
+                      <button pButton type="button" class="p-button-rounded p-button-text" [disabled]="reader.saving"
+                        [icon]="reader.saving ? 'pi pi-spin pi-spinner' : (reader.isEditing ? 'pi pi-check' : 'pi pi-pencil')"
+                        (click)="reader.isEditing ? saveIp(reader) : startEditIp(reader)"
+                        title="{{ reader.isEditing ? 'Save' : 'Edit' }}"></button>
+                    </div>
+                  </td>
+
+                  <!-- interferer toggle + edit/save -->
+                  <td class="interf-cell">
+                    <div class="interf-wrapper">
+                      <div class="interf-toggle">
+                        <p-inputSwitch [(ngModel)]="reader.tempInterferer" [disabled]="!reader.isInterfEditing">
+                        </p-inputSwitch>
+                      </div>
+
+                      <div class="interf-btn">
+                        <button pButton type="button" class="p-button-rounded p-button-text"
+                          [disabled]="reader.savingInterf"
+                          [icon]="reader.savingInterf ? 'pi pi-spin pi-spinner' : (reader.isInterfEditing ? 'pi pi-check' : 'pi pi-pencil')"
+                          (click)="reader.isInterfEditing ? saveInterferer(reader) : startEditInterferer(reader)"
+                          [title]="reader.isInterfEditing ? 'Save' : 'Edit'">
                         </button>
                       </div>
-                    </td>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
 
-                    <!-- interferer toggle + edit/save -->
-                    <td class="interf-cell">
-                      <div class="interf-wrapper">
-                        <div class="interf-toggle">
-                          <p-inputSwitch [(ngModel)]="reader.tempInterferer" [disabled]="!reader.isInterfEditing">
-                          </p-inputSwitch>
-                        </div>
-                        <div class="interf-btn">
-                          <button pButton type="button" class="p-button-rounded p-button-text"
-                            [disabled]="reader.savingInterf"
-                            [icon]="reader.savingInterf ? 'pi pi-spin pi-spinner' : (reader.isInterfEditing ? 'pi pi-check' : 'pi pi-pencil')"
-                            (click)="reader.isInterfEditing ? saveInterferer(reader) : startEditInterferer(reader)"
-                            [title]="reader.isInterfEditing ? 'Save' : 'Edit'">
-                          </button>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-
-                  <!-- no results -->
-                  <tr *ngIf="!filterGateways()?.length">
-                    <td colspan="5" class="text-center text-muted">
-                      No gateways match your filters.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
+              <!-- no results -->
+              <ng-template pTemplate="emptymessage" let-columns>
+                <tr>
+                  <td colspan="5">No gateways match your filters.</td>
+                </tr>
+              </ng-template>
+            </p-table>
           </div>
         </div>
-
       </div>
 
       <div class="col-sm-2 py-2">

@@ -26,15 +26,15 @@
           <div class="col-md-6 py-3">
             <div class="info-card p-3 bg-white shadow-sm rounded">
               <h6 class="mb-2"><strong>Tag Details:</strong></h6>
-              <input type="file" (change)="handleFileUpload($event)" accept=".csv, .xlsx" />
-              <small class="text-muted d-block mt-1">Accepted: .csv, .xlsx</small>
+              <input type="file" (change)="handleFileUpload($event)" accept=".csv" />
+              <small class="text-muted d-block mt-1">Accepted: .csv</small>
             </div>
           </div>
         </div>
       </div>
 
       <!-- tabs -->
-      <div class="test-list-category mt-4 px-3 py-4">
+      <div class="test-list-category mt-4 px-5 py-5">
         <p-tabView>
 
           <!-- readers tab -->
@@ -57,17 +57,17 @@
             </div>
 
             <!-- table -->
-            <table class="table table-bordered">
-              <thead>
+            <p-table [value]="filterReaders()" responsiveLayout="scroll">
+              <ng-template pTemplate="header">
                 <tr>
                   <th>Region</th>
                   <th>Location</th>
                   <th>Reader</th>
                   <th>IP Address</th>
                 </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let reader of filterReaders()">
+              </ng-template>
+              <ng-template pTemplate="body" let-reader>
+                <tr>
                   <td>
                     <ng-container *ngIf="reader.regions?.length; else noRegion">
                       {{ reader.regions.join(', ') }}
@@ -79,9 +79,10 @@
 
                   <td>{{ reader.name }}</td>
 
+                  <!-- editable IP -->
                   <td class="ip-cell">
-                    <div class="d-flex align-items-center gap-2">
-                      <input type="text" class="form-control" [readonly]="!reader.isEditing"
+                    <div class="d-flex align-items-center gap-4">
+                      <input type="text" class="form-control flex-grow-0" style="width: 180px;" [readonly]="!reader.isEditing"
                         [(ngModel)]="reader.tempIp" />
                       <button pButton type="button" class="p-button-rounded p-button-text" [disabled]="reader.saving"
                         [icon]="reader.saving ? 'pi pi-spin pi-spinner' : (reader.isEditing ? 'pi pi-check' : 'pi pi-pencil')"
@@ -90,13 +91,15 @@
                     </div>
                   </td>
                 </tr>
+              </ng-template>
 
-                <!-- "no results" row -->
-                <tr *ngIf="!filterReaders()?.length">
-                  <td colspan="5" class="text-center text-muted">No readers match your filters.</td>
+              <!-- no results -->
+              <ng-template pTemplate="emptymessage" let-columns>
+                <tr>
+                  <td colspan="5">No readers match your filters.</td>
                 </tr>
-              </tbody>
-            </table>
+              </ng-template>
+            </p-table>
           </p-tabPanel>
 
           <!-- RFSW tab -->

@@ -6,7 +6,7 @@ import { map, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class FixtureControlService {
-  private baseUrl = 'http://taf-staging-sd.impinj.com:8006';
+  private baseUrl = 'http://taf-staging-sd.impinj.com:8000';
 
   constructor(private http: HttpClient) {}
 

@@ -213,4 +213,8 @@ export class FixtureHistoryComponent implements OnInit {
         },
       });
   }
+
+  goBack(): void {
+    this.router.navigate(['/fixture-control']);
+  }
 }

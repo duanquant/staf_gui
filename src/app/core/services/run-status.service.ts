@@ -18,7 +18,7 @@ export class RunStatusService {
     return this.http.get(`${environment.baseUrl}/executor/api/test_details/${test_run_name}`);
   }
   stopTestRun(test_id: number) {
-    return this.http.post(`${environment.baseUrl}/runner/api/cancel_run/${test_id}`, null);
+    return this.http.post(`${environment.baseUrl}/taf_runner/cancel_run/${test_id}`, null);
   }
   getReservationList(reservation_id: number) {
     return this.http.get(`${environment.baseUrl}/executor/api/reservation/${reservation_id}`);

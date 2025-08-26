@@ -18,7 +18,7 @@
                                 </tr>
                             </ng-template>
 
-                            <ng-template pTemplate="body" let-fixture *ngIf="fixtures.length > 0">
+                            <ng-template pTemplate="body" let-fixture>
                                 <tr>
                                     <!-- fixture name -->
                                     <td>
@@ -47,29 +47,12 @@
                                     <td>
                                         <button pButton icon="pi pi-pencil" 
                                             class="p-button-rounded p-button-text"
-                                            [routerLink]="getEditRoute(fixture.name)" 
+                                            [routerLink]="getEditRoute(fixture)" 
                                             [disabled]="!fixture.available">
                                         </button>
                                     </td>
                                 </tr>
                             </ng-template>
-
-                            <!-- original status grid from TAF
-                            <ng-template pTemplate="body" let-product>
-                                <tr>
-                                    <td>
-                                        <a routerLink="/fixture-control/history/{{product.fixture_id}}" class="nav-item run-link"
-                                            routerLinkActive="active">
-                                            {{product.label}}
-                                        </a>
-                                    </td>
-                                    <td *ngIf="product.is_available"><i class="fa-solid fa-circle-check fa-xl" pTooltip="Available"
-                                            style="color:green;"></i></td>
-                                    <td *ngIf="!product.is_available"><i class="fa-solid fa-circle-xmark fa-xl"
-                                            pTooltip="In use ({{product.user}})" style="color:red;"></i></td>
-                                </tr>
-                            </ng-template>
-                            -->
                             
                             <ng-template pTemplate="emptymessage" let-columns>
                                 <tr><td colspan="3">NO fixtures at this time.</td></tr>

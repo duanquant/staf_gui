@@ -12,7 +12,7 @@ export class FixtureControlService {
 
 
   getAllFixtures(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/fixtures`);
+    return this.http.get<any[]>(`${this.baseUrl}/admin/api/fixtures`);
   }
 
   getFixtureDetails(fixtureID: number): Observable<any> {

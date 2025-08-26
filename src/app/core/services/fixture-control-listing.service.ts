@@ -2,6 +2,7 @@ import {DatePipe} from '@angular/common';
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {environment} from 'src/environments/environment';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +13,13 @@ export class FixtureControlListingService {
   getFixtureAvailabilityList() {
     return this.http.get(`${environment.baseUrl}/reservation/fixtures`);
   }
+  
+  getAllFixtures() {
+    return this.http
+      .get<{ data: any[] }>(`${environment.baseUrl}/admin/api/fixtures`)
+      .pipe(map(resp => resp?.data ?? []));
+  }
+
   getMyReservationList(
     start: number,
     limit: number,
@@ -77,10 +85,10 @@ export class FixtureControlListingService {
     });
   }
   deleteReservation(id: number) {
-    return this.http.delete(`${environment.baseUrl}/executor/reservation/${id}`);
+    return this.http.delete(`${environment.baseUrl}/executor/api/reservation/${id}`);
   }
   getReservationDetails(id: number) {
-    return this.http.get(`${environment.baseUrl}/executor/reservation_details/${id}`);
+    return this.http.get(`${environment.baseUrl}/executor/api/reservation_details/${id}`);
   }
   getFixtureHistoryList(
     start: number,

@@ -38,13 +38,13 @@
                                             <th width="30%">Name</th>
                                             <th width="30%">IP Address</th>
                                             <th width="20%">Interferer</th>
-                                            <th width="20%">Status</th>
+                                            <th width="20%">location</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr *ngFor="let gateway of getSelectedGateways()">
                                             <td>{{ gateway.name }}</td>
-                                            <td>{{ gateway.ip }}</td>
+                                            <td>{{ gateway.hostaddress }}</td>
                                             <td>
                                                 <span class="badge badge-sm" 
                                                       [class.bg-warning]="gateway.interferer" 
@@ -53,10 +53,10 @@
                                                 </span>
                                             </td>
                                             <td>
-                                                <span class="badge badge-sm" 
-                                                      [class.bg-success]="gateway.enabled" 
-                                                      [class.bg-secondary]="!gateway.enabled">
-                                                    {{ gateway.enabled ? 'Enabled' : 'Disabled' }}
+                                               <span class="badge" 
+                                                        [class.bg-warning]="!gateway.location" 
+                                                        [class.bg-success]="gateway.location">
+                                                    {{ gateway.location ? gateway.location.name : 'Unassigned' }}
                                                 </span>
                                             </td>
                                         </tr>

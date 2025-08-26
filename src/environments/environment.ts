@@ -7,8 +7,10 @@ export const environment = {
   apiUrl: 'https://www.primefaces.org/data/customers',
   // baseUrl: 'https://taf-staging-sd.impinj.com/backend',
   // baseUrl: 'http://taf-staging-sd.impinj.com:5001/admin/',
-  baseUrl: 'http://taf-staging-sd.impinj.com:8006',
-  webSocketUrl: 'wss://taf-staging-sd.impinj.com',
+  // baseUrl: 'http://taf-staging-sd.impinj.com:8006',
+  // webSocketUrl: 'wss://taf-staging-sd.impinj.com',
+  baseUrl: 'http://localhost:8006',
+  webSocketUrl: 'http://localhost:8006',
 };
 
 /*

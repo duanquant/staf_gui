@@ -643,7 +643,7 @@ export class TestAddComponent implements OnInit {
             detail: 'Test created successfully!',
           });
           setTimeout(() => {
-            this.router.navigate(['taf/test_run/', this.testDetails.runName]);
+            this.router.navigate(['staf/test_run/', this.testDetails.runName]);
           }, 1000);
         },
         error: () => {

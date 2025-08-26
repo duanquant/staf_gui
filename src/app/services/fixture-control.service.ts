@@ -6,13 +6,13 @@ import { map, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class FixtureControlService {
-  private baseUrl = 'http://taf-staging-sd.impinj.com:8006';
+  private baseUrl = 'http://taf-staging-sd.impinj.com:8000';
 
   constructor(private http: HttpClient) {}
 
 
   getAllFixtures(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/fixtures`);
+    return this.http.get<any[]>(`${this.baseUrl}/admin/api/fixtures`);
   }
 
   getFixtureDetails(fixtureID: number): Observable<any> {

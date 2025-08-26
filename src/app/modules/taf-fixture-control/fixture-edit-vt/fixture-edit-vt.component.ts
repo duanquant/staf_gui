@@ -9,6 +9,7 @@ import { FixtureControlService } from 'src/app/services/fixture-control.service'
 })
 
 export class FixtureEditVTComponent {
+  pageTitle = "Fixture Details"; 
   fixtureName = '';
   fixtureID = 3; // hardcoded
 

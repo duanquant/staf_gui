@@ -33,6 +33,7 @@ interface SwitchRow {
 })
 
 export class FixtureEditMRComponent {
+  pageTitle = "Fixture Details"; 
   fixtureName = '';
   fixtureID = 2; // hardcoded
   

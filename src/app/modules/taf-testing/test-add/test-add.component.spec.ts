@@ -1099,7 +1099,7 @@ describe('TestAddComponent', () => {
     spyOn(exService, 'createRun').and.returnValue(of({id: '1'}));
     component.submit();
     tick(1000);
-    expect(navigateSpy).toHaveBeenCalledWith(['staf/test_run/', 'run_name']);
+    expect(navigateSpy).toHaveBeenCalledWith(['taf/test_run/', 'run_name']);
     exService.createRun = jasmine.createSpy().and.returnValue(throwError(() => new Error('Error')));
     spyOn(component, 'handleError');
     component.submit();

@@ -345,6 +345,7 @@ export class ReservationCalendarComponent implements OnInit {
             this.reservationService
               .addEvent({
                 'fixture': this.fixture_id,
+                'fixture_name': this.fixture_name,
                 'user_id': this.user_id,
                 'reserved_from': this.datePipe.transform(new Date(from), 'yyyy-MM-dd HH:mm:ss'),
                 'reserved_to': this.datePipe.transform(new Date(to), 'yyyy-MM-dd HH:mm:ss'),

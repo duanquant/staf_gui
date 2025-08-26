@@ -24,6 +24,7 @@ export class PendingRunStatusComponent implements OnInit {
   testRunLog: any = {};
   elapsed = '';
   debugMode = false;
+
   reservation: any = [];
   reserved_from: any;
   reserved_to: any;
@@ -125,21 +126,21 @@ export class PendingRunStatusComponent implements OnInit {
               minimumIntegerDigits: 2,
             });
           this.testRunLog = data;
-          const test_type = data.test_type;
-          const reader = data.reader;
-          const region = data.region;
-          this.testRunLog.fixtureName = data.fixture_name;
-          this.testRunLog.supportedTestGroup = '' + test_type.split('.')[0];
-          this.testRunLog.supportedTestName = '' + test_type.split('.')[1];
-          this.testRunLog.readerName = '' + reader.split('.')[1];
-          this.testRunLog.regionName = '' + region.split('.')[1];
-          this.testRunLog.rfModeName = this.getSecondPartArrayJoin(data.rf_mode);
-          this.testRunLog.channelName = this.getSecondPartArrayJoin(data.channel);
-          this.testRunLog.powerName = data.tx_power.map((num: number) => num / 100).join();
-          this.testRunLog.blfName = this.getSecondPartArrayJoin(data.blf_offset);
-          this.testRunLog.timesName = this.getSecondPartArrayJoin(data.t1_time);
-          this.testRunLog.versionName = data.fw_version;
-          this.testRunLog.runStatus = data.test_run_status[0];
+          const test_type = data.test_type_name;
+          // const reader = data.reader;
+          const region = data.region_name;
+          // this.testRunLog.fixtureName = data.fixture_name;
+          // this.testRunLog.supportedTestGroup = '' + test_type.split('.')[0];
+          // this.testRunLog.supportedTestName = '' + test_type.split('.')[1];
+          // this.testRunLog.readerName = '' + reader.split('.')[1];
+          // this.testRunLog.regionName = '' + region.split('.')[1];
+          // this.testRunLog.rfModeName = this.getSecondPartArrayJoin(data.rf_mode);
+          // this.testRunLog.channelName = this.getSecondPartArrayJoin(data.channel);
+          // this.testRunLog.powerName = data.tx_power.map((num: number) => num / 100).join();
+          // this.testRunLog.blfName = this.getSecondPartArrayJoin(data.blf_offset);
+          // this.testRunLog.timesName = this.getSecondPartArrayJoin(data.t1_time);
+          // this.testRunLog.versionName = data.fw_version;
+          // this.testRunLog.runStatus = data.test_run_status[0];
         },
         error: (error) => {
           this.handleError('Error loading test run status!');
@@ -159,7 +160,7 @@ export class PendingRunStatusComponent implements OnInit {
   }
   getReservationList(reservation_id: number) {
     this.runStatusService
-      .getReservationList(reservation_id)
+      .getReservationListDetails(reservation_id)
       .pipe(take(1))
       .subscribe({
         next: (data: any) => {
@@ -168,6 +169,7 @@ export class PendingRunStatusComponent implements OnInit {
           this.reserved_to = data.reserved_to;
         },
         error: (error) => {
+          console.log(error);
           this.handleError('Error loading test reservation!');
         },
       });
@@ -179,9 +181,9 @@ export class PendingRunStatusComponent implements OnInit {
       summary: 'Error',
       detail: msg,
     });
-    setTimeout(() => {
-      this.router.navigate(['staf']);
-    }, 3000);
+    // setTimeout(() => {
+    //   this.router.navigate(['staf']);
+    // }, 3000);
   }
   cancelRun() {
     this.confirmationService.confirm({

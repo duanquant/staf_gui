@@ -6,7 +6,7 @@ import { map, Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-export class FixtureControlService {
+export class EditFixtureControlService {
   // private baseUrl = 'http://taf-staging-sd.impinj.com:8000';
 
   constructor(private http: HttpClient) {}

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FixtureControlService } from 'src/app/services/fixture-control.service';
+import { EditFixtureControlService } from 'src/app/core/services/edit-fixture-control.service';
 
 @Component({
   selector: 'staf-fixture-edit-vt',
@@ -33,7 +33,7 @@ export class FixtureEditVTComponent {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private fixtureService: FixtureControlService
+    private fixtureService: EditFixtureControlService
   ) {}
 
   ngOnInit(): void {

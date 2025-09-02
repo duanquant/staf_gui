@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FixtureControlService } from 'src/app/services/fixture-control.service';
+import { EditFixtureControlService } from 'src/app/core/services/edit-fixture-control.service';
 import { map } from 'rxjs/operators';
 
 interface ReaderOption {
@@ -81,7 +81,7 @@ export class FixtureEditSRComponent {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private fixtureService: FixtureControlService
+    private fixtureService: EditFixtureControlService
   ) {}
 
   ngOnInit(): void {

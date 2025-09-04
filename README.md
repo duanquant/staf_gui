@@ -10,7 +10,7 @@ _2025-09-01 Sara Duan_
 
 ## 2. Repository Structure
 
-A full tree of the repository is provided in a separate file for convenience (see link below). Key structure:
+Key structure:
 
 ```
 staf_doc_extract/
@@ -213,10 +213,27 @@ staf_doc_extract/
 │   │   │   │   │   │   ├── test-profile.component.css
 │   │   │   │   │   │   ├── test-profile.component.html
 │   │   │   │   │   │   ├── test-profile.component.spec.ts
-... (see full tree file for the rest)
+│   │   │   │   │   │   └── test-profile.component.ts
+│   │   │   │   │   ├── test-profile-list/
+│   │   │   │   │   │   ├── test-profile-list.component.css
+│   │   │   │   │   │   ├── test-profile-list.component.html
+│   │   │   │   │   │   ├── test-profile-list.component.spec.ts
+│   │   │   │   │   │   └── test-profile-list.component.ts
+│   │   │   │   │   ├── test-suite-run/
+│   │   │   │   │   │   ├── test-suite-run.component.css
+│   │   │   │   │   │   ├── test-suite-run.component.html
+│   │   │   │   │   │   ├── test-suite-run.component.spec.ts
+│   │   │   │   │   │   └── test-suite-run.component.ts
+│   │   ├── assets/
+│   │   │   ├── .gitkeep
+│   │   │   └── TAF services API documentation.xlsx
+│   │   │   ├── images/
+│   │   │   │   └── logo-impinj.png
+│   │   ├── environments/
+│   │   │   ├── environment.prod.ts
+│   │   │   ├── environment.stag.ts
+│   │   │   └── environment.ts
 ```
-
-- Full tree: `/mnt/data/STAF_GUI_Repo_Tree.txt`
 
 ## 3. Angular Workspace / Projects
 

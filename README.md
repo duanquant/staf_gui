@@ -383,8 +383,7 @@ staf_doc_extract/
 
 **Build (prod):** `ng build --configuration production`
 
-If the project uses environment files, ensure correct `fileReplacements` in `angular.json` and define any required environment variables.
-
+Ensure any links (i.e. your baseUrl) used in `environment.ts` are accurate.
 
 
 ## 10. Key Dependencies

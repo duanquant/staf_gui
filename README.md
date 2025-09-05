@@ -8,6 +8,10 @@ _2025-09-01 Sara Duan_
 
 **STAF GUI (Solution Testing Automation Framework GUI)** is an Angular application designed to modernize and streamline test automation workflows, including fixture control, reservation/scheduling, login/auth, and support for OTA/VT/MR testing. It builds upon prior TAF webapp patterns and introduces a modular Angular architecture for maintainability and scalability.
 
+## 2. STAF GUI Workflow (UML Activity Diagram)
+
+![STAF GUI Activity Diagram](src/assets/images/STAF_GUI_Activity_Diagram.png)
+
 ## 2. Repository Structure
 
 Key structure:

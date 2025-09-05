@@ -12,7 +12,7 @@ _2025-09-01 Sara Duan_
 
 ![STAF GUI Activity Diagram](src/assets/images/STAF_GUI_Activity_Diagram.png)
 
-## 2. Repository Structure
+## 3. Repository Structure
 
 Key structure:
 
@@ -239,15 +239,15 @@ staf_doc_extract/
 │   │   │   └── environment.ts
 ```
 
-## 3. Angular Workspace / Projects
+## 4. Angular Workspace / Projects
 
 | Project | Type | Source Root |
 | --- | --- | --- |
-| TAF_GUI | application | src |
+| STAF_GUI | application | src |
 
-## 4. Key Dependencies
+## 5. Key Dependencies
 
-### 4.1 Runtime Dependencies (from package.json)
+### 5.1 Runtime Dependencies (from package.json)
 
 | Package | Version |
 | --- | --- |
@@ -289,7 +289,7 @@ staf_doc_extract/
 | yarn | ^1.22.17 |
 | zone.js | ~0.11.4 |
 
-### 4.2 Dev Dependencies
+### 5.2 Dev Dependencies
 
 | Package | Version |
 | --- | --- |
@@ -313,7 +313,7 @@ staf_doc_extract/
 | typescript | ~4.5.2 |
 
 
-## 5. Angular Modules
+## 6. Angular Modules
 
 | NgModule                   | Declarations (sample)                                                                                                                                             | Imports (sample)                                                                                                                                                                                                                                                                        | Exports (sample)               | Providers (sample)                                                                                                                                                                                                                     | File                                                                                                       |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
@@ -325,7 +325,7 @@ staf_doc_extract/
 | StafTestingModule           | TestListComponent, PendingRunGridComponent, CompletedRunGridComponent, CurrentRunGridComponent, TestAddComponent, RunStatusComponent ...                         | CommonModule, FormsModule, ReactiveFormsModule, CardModule, TableModule, ButtonModule ...                                                                                                                                                         |                                |                                                                                                      | staf_gui_frontend/src/app/modules/taf-testing/staf-testing.module.ts                                       |
 
 
-## 6. Components
+## 7. Components
 
 | Class | Description | Selector | templateUrl | styleUrls | File |
 | --- | --- | --- | --- | --- | --- |
@@ -356,7 +356,7 @@ staf_doc_extract/
 | TestSuiteRunComponent | Orchestrates execution of a test suite; tracks suite-level progress/ID. | app-test-suite-run | ./test-suite-run.component.html | './test-suite-run.component.css' | staf_gui_frontend/src/app/modules/taf-testing/test-suite-run/test-suite-run.component.ts |
 
 
-## 7. Routing & Navigation
+## 8. Routing & Navigation
 
 | path | component | children? | lazy load | routing file |
 | --- | --- | --- | --- | --- |
@@ -382,7 +382,7 @@ staf_doc_extract/
 - `children?` indicates a route has nested `children` routes.
 
 
-## 8. Services & HTTP Endpoints
+## 9. Services & HTTP Endpoints
 
 | Method | URL (as used in code) | Service File |
 | --- | --- | --- |
@@ -440,12 +440,12 @@ staf_doc_extract/
 | GET | ${environment.baseUrl}/taf_runner/test_profile | staf_gui_frontend/src/app/core/services/staf-listing.service.ts |
 | DELETE | ${environment.baseUrl}/executor/profile_delete/${profile_name} | staf_gui_frontend/src/app/core/services/staf-listing.service.ts |
 
-## 9. Environment Configuration
+## 10. Environment Configuration
 
 _No environment files detected._
 
 
-## 10. Build, Run, and Deploy
+## 11. Build, Run, and Deploy
 
 **Prerequisites:** Node.js LTS, npm or yarn.
 
@@ -458,7 +458,7 @@ _No environment files detected._
 If the project uses environment files, ensure correct `fileReplacements` in `angular.json` and define any required environment variables.
 
 
-## 11. References
+## 12. References
 
 - Angular docs: https://angular.io/
 

@@ -245,75 +245,7 @@ staf_doc_extract/
 | --- | --- | --- |
 | STAF_GUI | application | src |
 
-## 5. Key Dependencies
-
-### 5.1 Runtime Dependencies (from package.json)
-
-| Package | Version |
-| --- | --- |
-| @angular/animations | ~13.2.0 |
-| @angular/cdk | ^13.2.3 |
-| @angular/common | ~13.2.0 |
-| @angular/compiler | ~13.2.0 |
-| @angular/core | ~13.2.0 |
-| @angular/forms | ~13.2.0 |
-| @angular/platform-browser | ~13.2.0 |
-| @angular/platform-browser-dynamic | ~13.2.0 |
-| @angular/router | ~13.2.0 |
-| @auth0/angular-jwt | ^5.0.2 |
-| @azure/msal-angular | ^2.1.2 |
-| @azure/msal-browser | ^2.22.1 |
-| @fortawesome/fontawesome-free | ^6.0.0 |
-| @fullcalendar/angular | ^5.11.0 |
-| @fullcalendar/daygrid | ^5.11.0 |
-| @fullcalendar/interaction | ^5.10.1 |
-| @fullcalendar/list | ^5.10.1 |
-| @fullcalendar/resource-daygrid | ^5.11.0 |
-| @fullcalendar/resource-timegrid | ^5.11.0 |
-| @fullcalendar/timegrid | ^5.10.1 |
-| @okta/okta-angular | 5.2.0 |
-| @okta/okta-auth-js | 6.7.2 |
-| add | ^2.0.6 |
-| bootstrap | ^5.1.3 |
-| chart.js | ^4.4.0 |
-| jquery | ^3.6.0 |
-| json-server | ^0.17.4 |
-| jwt-decode | ^3.1.2 |
-| or | ^0.2.0 |
-| popper.js | ^1.16.1 |
-| primeicons | ^5.0.0 |
-| primeng | ^13.2.0 |
-| rxjs | ~7.5.0 |
-| socket.io-client | ^4.8.1 |
-| tslib | ^2.3.0 |
-| yarn | ^1.22.17 |
-| zone.js | ~0.11.4 |
-
-### 5.2 Dev Dependencies
-
-| Package | Version |
-| --- | --- |
-| @angular-devkit/build-angular | ~13.2.4 |
-| @angular/cli | ~13.2.4 |
-| @angular/compiler-cli | ~13.2.0 |
-| @types/jasmine | ~3.10.0 |
-| @types/node | ^12.11.1 |
-| @typescript-eslint/eslint-plugin | ^5.16.0 |
-| @typescript-eslint/parser | ^5.16.0 |
-| eslint | ^8.11.0 |
-| husky | ^7.0.0 |
-| jasmine-core | ~4.0.0 |
-| karma | ~6.3.0 |
-| karma-chrome-launcher | ~3.1.0 |
-| karma-coverage | ~2.1.0 |
-| karma-jasmine | ~4.0.0 |
-| karma-jasmine-html-reporter | ~1.7.0 |
-| lint-staged | ^12.3.7 |
-| prettier | ^2.6.1 |
-| typescript | ~4.5.2 |
-
-
-## 6. Angular Modules
+## 5. Angular Modules
 
 | NgModule                   | Declarations (sample)                                                                                                                                             | Imports (sample)                                                                                                                                                                                                                                                                        | Exports (sample)               | Providers (sample)                                                                                                                                                                                                                     | File                                                                                                       |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
@@ -325,7 +257,7 @@ staf_doc_extract/
 | StafTestingModule           | TestListComponent, PendingRunGridComponent, CompletedRunGridComponent, CurrentRunGridComponent, TestAddComponent, RunStatusComponent ...                         | CommonModule, FormsModule, ReactiveFormsModule, CardModule, TableModule, ButtonModule ...                                                                                                                                                         |                                |                                                                                                      | staf_gui_frontend/src/app/modules/taf-testing/staf-testing.module.ts                                       |
 
 
-## 7. Components
+## 6. Components
 
 | Class | Description | Selector | templateUrl | styleUrls | File |
 | --- | --- | --- | --- | --- | --- |
@@ -356,7 +288,7 @@ staf_doc_extract/
 | TestSuiteRunComponent | Orchestrates execution of a test suite; tracks suite-level progress/ID. | app-test-suite-run | ./test-suite-run.component.html | './test-suite-run.component.css' | staf_gui_frontend/src/app/modules/taf-testing/test-suite-run/test-suite-run.component.ts |
 
 
-## 8. Routing & Navigation
+## 7. Routing & Navigation
 
 | path | component | children? | lazy load | routing file |
 | --- | --- | --- | --- | --- |
@@ -382,7 +314,7 @@ staf_doc_extract/
 - `children?` indicates a route has nested `children` routes.
 
 
-## 9. Services & HTTP Endpoints
+## 8. Services & HTTP Endpoints
 
 | Method | URL (as used in code) | Service File |
 | --- | --- | --- |
@@ -440,12 +372,8 @@ staf_doc_extract/
 | GET | ${environment.baseUrl}/taf_runner/test_profile | staf_gui_frontend/src/app/core/services/staf-listing.service.ts |
 | DELETE | ${environment.baseUrl}/executor/profile_delete/${profile_name} | staf_gui_frontend/src/app/core/services/staf-listing.service.ts |
 
-## 10. Environment Configuration
 
-_No environment files detected._
-
-
-## 11. Build, Run, and Deploy
+## 9. Build, Run, and Deploy
 
 **Prerequisites:** Node.js LTS, npm or yarn.
 
@@ -458,7 +386,76 @@ _No environment files detected._
 If the project uses environment files, ensure correct `fileReplacements` in `angular.json` and define any required environment variables.
 
 
-## 12. References
+
+## 10. Key Dependencies
+
+### 10.1 Runtime Dependencies (from package.json)
+
+| Package | Version |
+| --- | --- |
+| @angular/animations | ~13.2.0 |
+| @angular/cdk | ^13.2.3 |
+| @angular/common | ~13.2.0 |
+| @angular/compiler | ~13.2.0 |
+| @angular/core | ~13.2.0 |
+| @angular/forms | ~13.2.0 |
+| @angular/platform-browser | ~13.2.0 |
+| @angular/platform-browser-dynamic | ~13.2.0 |
+| @angular/router | ~13.2.0 |
+| @auth0/angular-jwt | ^5.0.2 |
+| @azure/msal-angular | ^2.1.2 |
+| @azure/msal-browser | ^2.22.1 |
+| @fortawesome/fontawesome-free | ^6.0.0 |
+| @fullcalendar/angular | ^5.11.0 |
+| @fullcalendar/daygrid | ^5.11.0 |
+| @fullcalendar/interaction | ^5.10.1 |
+| @fullcalendar/list | ^5.10.1 |
+| @fullcalendar/resource-daygrid | ^5.11.0 |
+| @fullcalendar/resource-timegrid | ^5.11.0 |
+| @fullcalendar/timegrid | ^5.10.1 |
+| @okta/okta-angular | 5.2.0 |
+| @okta/okta-auth-js | 6.7.2 |
+| add | ^2.0.6 |
+| bootstrap | ^5.1.3 |
+| chart.js | ^4.4.0 |
+| jquery | ^3.6.0 |
+| json-server | ^0.17.4 |
+| jwt-decode | ^3.1.2 |
+| or | ^0.2.0 |
+| popper.js | ^1.16.1 |
+| primeicons | ^5.0.0 |
+| primeng | ^13.2.0 |
+| rxjs | ~7.5.0 |
+| socket.io-client | ^4.8.1 |
+| tslib | ^2.3.0 |
+| yarn | ^1.22.17 |
+| zone.js | ~0.11.4 |
+
+### 10.2 Dev Dependencies
+
+| Package | Version |
+| --- | --- |
+| @angular-devkit/build-angular | ~13.2.4 |
+| @angular/cli | ~13.2.4 |
+| @angular/compiler-cli | ~13.2.0 |
+| @types/jasmine | ~3.10.0 |
+| @types/node | ^12.11.1 |
+| @typescript-eslint/eslint-plugin | ^5.16.0 |
+| @typescript-eslint/parser | ^5.16.0 |
+| eslint | ^8.11.0 |
+| husky | ^7.0.0 |
+| jasmine-core | ~4.0.0 |
+| karma | ~6.3.0 |
+| karma-chrome-launcher | ~3.1.0 |
+| karma-coverage | ~2.1.0 |
+| karma-jasmine | ~4.0.0 |
+| karma-jasmine-html-reporter | ~1.7.0 |
+| lint-staged | ^12.3.7 |
+| prettier | ^2.6.1 |
+| typescript | ~4.5.2 |
+
+
+## 11. References
 
 - Angular docs: https://angular.io/
 
